@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>발표 도입 — 결제 문자 가계부</title>
+<style>
+  :root {
+    --ink: #111418;
+    --muted: #4b5563;
+    --line: #d8dce1;
+    --soft: #eef0f3;
+    --accent: #1f5f8b;
+    --accent-soft: #e8f0f6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; font-size: 24px; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d1b2a;
+    color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    flex: 0 0 auto;
+    margin: auto;
+    display: grid;
+    grid-template-rows: auto auto 200px auto auto;
+    gap: 8px;
+    padding: 22px 36px 12px;
+    background: var(--soft);
+    overflow: hidden;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .eyebrow, .date, .kicker, .subtitle, .person, .body,
+  .checks, .flow, .criteria-head p, .criterion-label,
+  .criterion-line, .criteria-note, .foot {
+    font-size: 24px;
+  }
+  .eyebrow {
+    margin: 0;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .date {
+    margin: 0;
+    color: var(--muted);
+  }
+  .hero { padding-top: 2px; }
+  .kicker {
+    margin: 0 0 6px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    margin: 6px 0 0;
+    max-width: 1000px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    min-height: 0;
+  }
+  .card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    line-height: 1.25;
+  }
+  .person {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .body {
+    margin: 0;
+    font-size: 24px;
+  }
+  .checks {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 24px;
+  }
+  .checks li {
+    margin: 0 0 8px;
+  }
+  .checks li:last-child {
+    margin-bottom: 0;
+  }
+  .card-accent {
+    background: var(--accent-soft);
+    border-color: #b9cfe0;
+  }
+  .flow {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .criteria {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 20px 12px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .criteria-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .criteria-head h2 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.25;
+  }
+  .criteria-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 24px;
+  }
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .criterion {
+    min-width: 0;
+    padding: 10px 12px 0;
+    border-top: 4px solid var(--accent);
+  }
+  .criterion-label {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .criterion-line {
+    margin: 0 0 6px;
+    font-size: 24px;
+  }
+  .criterion-line span {
+    font-weight: 700;
+  }
+  .criterion-goal {
+    margin: 0;
+    font-size: 28px;
+  }
+  .criterion-goal strong {
+    color: var(--accent);
+  }
+  .criteria-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 24px;
+  }
+  .foot {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 24px;
+  }
+</style>
+</head>
+<body>
+<main class="slide">
+  <header class="top">
+    <p class="eyebrow">발표 도입 · Day 5</p>
+    <p class="date">2026-12-28</p>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">현재 범위: 수동 입력</p>
+    <h1>결제 문자 이미지로 가계부 만들기</h1>
+    <p class="subtitle">한 건씩 직접 입력하고, 검증한 항목만 예산(budget.json)에 남겨요.</p>
+  </section>
+
+  <section class="grid" aria-label="현재 상황과 변화">
+    <article class="card">
+      <h2>누가 쓰나요</h2>
+      <p class="person">강신욱 · AX 컨설턴트 교육생</p>
+      <p class="body">지금은 결제 문자를 보며 csv에 직접 옮겨 적고, 주 30분을 써요.</p>
+    </article>
+
+    <article class="card">
+      <h2>무엇이 불편한가요</h2>
+      <ul class="checks">
+        <li>같은 정보를 반복해서 입력해요.</li>
+        <li>빠진 항목과 오타가 생겨요.</li>
+        <li>자동 추출은 현재 범위 밖이에요.</li>
+      </ul>
+    </article>
+
+    <article class="card card-accent">
+      <h2>무엇이 바뀌나요</h2>
+      <p class="flow">수동 입력 → 검증 → 예산 반영</p>
+      <p class="body">검증한 항목만 budget.json에 남기고, 달력·목록에서 확인해요.</p>
+    </article>
+  </section>
+
+  <section class="criteria" aria-labelledby="criteria-title">
+    <div class="criteria-head">
+      <h2 id="criteria-title">성공 기준: 지금 값과 목표 값</h2>
+      <p>주제 페이지 기준 · 자동 추출은 이번 범위 제외</p>
+    </div>
+    <div class="criteria-grid">
+      <article class="criterion">
+        <p class="criterion-label">5개 지표를 정확히 처리하는지</p>
+        <p class="criterion-line"><span>지금</span> 아직 · 범위 제외(수동 입력 기준)</p>
+        <p class="criterion-goal">목표 <strong>100%</strong></p>
+      </article>
+      <article class="criterion">
+        <p class="criterion-label">budget.json에 정확히 업데이트하는지</p>
+        <p class="criterion-line"><span>지금</span> 아직 · 현재 범위(수동 입력·검증·저장)</p>
+        <p class="criterion-goal">목표 <strong>100%</strong></p>
+      </article>
+    </div>
+    <p class="criteria-note">지금 값은 아직 공식 측정하지 않았어요.</p>
+  </section>
+
+  <footer class="foot">직접 입력의 반복을 줄이고, 검증한 항목만 예산에 남기는 가계부예요.</footer>
+</main>
+</body>
+</html>
