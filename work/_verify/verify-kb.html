@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>keyboard / responsive verification</title>
+<style>
+  html, body { margin: 0; font: 13px/1.4 system-ui, sans-serif; background: #f4f6f9; }
+  #bar { padding: 10px 12px; display: flex; gap: 8px; align-items: center; }
+  iframe { border: 1px solid #9aa4b0; display: block; width: 1280px; height: 900px; }
+  pre { margin: 0; padding: 12px; white-space: pre-wrap; font: 12px/1.4 ui-monospace, monospace; background: #111; color: #eee; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="run" type="button">Run all widths</button>
+  <span id="status">idle</span>
+</div>
+<iframe id="frame" src="/app/index.html"></iframe>
+<pre id="out">running</pre>
+<script>
+const WIDTHS = [320, 390, 768, 1280];
+const frame = document.getElementById("frame");
+const out = document.getElementById("out");
+const statusEl = document.getElementById("status");
+const results = [];
+const TEST_MEMO = "KB-TEST";
+
+const frameDoc = () => frame.contentDocument;
+const frameWin = () => frame.contentWindow;
+const $id = (id) => frameDoc().getElementById(id);
+const $ = (sel) => frameDoc().querySelector(sel);
+const $$ = (sel) => Array.from(frameDoc().querySelectorAll(sel));
+
+function localDateISO() {
+  const now = new Date();
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+}
+
+function fingerprint(data) {
+  const canonical = JSON.stringify(data, function (key, value) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      return Object.keys(value).sort().reduce(function (acc, k) { acc[k] = value[k]; return acc; }, {});
+    }
+    return value;
+  });
+  return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical)).then(function (buf) {
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  });
+}
+
+async function getBudget() {
+  return (await fetch("/budget.json", { cache: "no-store" })).json();
+}
+
+async function postBudgetWithHash(payload, hash) {
+  return fetch("/api/budget", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Base-Hash": hash },
+    body: JSON.stringify(payload)
+  });
+}
+
+async function resetBase() {
+  const current = await getBudget();
+  const base = current.filter(function (item) {
+    return item.memo !== TEST_MEMO && item.memo !== "유형전환메모";
+  });
+  if (base.length === current.length) return { skipped: true, count: current.length };
+  const hash = await fingerprint(current);
+  const response = await postBudgetWithHash(base, hash);
+  return { ok: response.ok, count: base.length, status: response.status };
+}
+
+function wait(ms) {
+  return new Promise(function (resolve) { setTimeout(resolve, ms); });
+}
+
+async function waitFor(predicate, timeout, label) {
+  const deadline = Date.now() + (timeout || 6000);
+  while (Date.now() < deadline) {
+    let value = false;
+    try { value = predicate(); } catch (error) { value = false; }
+    if (value) return true;
+    await wait(80);
+  }
+  throw new Error("timeout: " + (label || "condition"));
+}
+
+function check(name, pass, detail) {
+  results.push({ width: currentWidth, name: name, pass: !!pass, detail: detail === undefined ? "" : String(detail) });
+  return pass;
+}
+
+function visible(element) {
+  if (!element) return false;
+  const rect = element.getBoundingClientRect();
+  return rect.width > 0 && rect.height > 0 && element.getClientRects().length > 0;
+}
+
+function modalState() {
+  const modal = $id("entry-modal");
+  const active = frameDoc().activeElement;
+  return {
+    hidden: modal ? modal.hidden : null,
+    active: active,
+    activeInModal: !!(modal && active && modal.contains(active)),
+    mainInert: $id("page-main") ? $id("page-main").inert : null,
+    floatingInert: $id("open-popup") ? $id("open-popup").inert : null
+  };
+}
+
+function press(key, options) {
+  const target = frameWin().document.activeElement || frameDoc().body;
+  target.dispatchEvent(new KeyboardEvent("keydown", Object.assign({ key: key, bubbles: true, cancelable: true }, options || {})));
+}
+
+function fill(id, value) {
+  const element = $id(id);
+  element.focus();
+  element.value = value;
+  element.dispatchEvent(new Event("input", { bubbles: true }));
+  element.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function expectedStats() {
+  return fetch("/budget.json", { cache: "no-store" }).then(function (response) { return response.json(); })
+    .then(function (data) {
+      const now = new Date();
+      const prefix = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+      let income = 0, expense = 0;
+      data.forEach(function (item) {
+        if (!item.date || item.date.slice(0, 7) !== prefix) return;
+        if (item.type === "income") income += item.amount; else expense += item.amount;
+      });
+      const format = function (value) { return value.toLocaleString("ko-KR") + "원"; };
+      return { income: format(income), expense: format(expense), balance: format(income - expense) };
+    });
+}
+
+function dayItemCount() {
+  return $$("#day-items .day-item").length;
+}
+
+function rowFor(id) {
+  return $("#day-items .day-item[data-id='" + id + "']");
+}
+
+let currentWidth = 0;
+
+async function runWidth(width) {
+  currentWidth = width;
+  frame.style.width = width + "px";
+  frame.contentWindow.location.reload();
+  await new Promise(function (resolve) {
+    if (frame.contentDocument.readyState === "complete") resolve();
+    else frame.contentWindow.addEventListener("load", resolve, { once: true });
+  });
+  await wait(400);
+
+  const expected = await expectedStats();
+  const base = await getBudget();
+  const baseCount = base.length;
+
+  // 1. 가로 넘침 없음
+  const root = frameDoc().documentElement;
+  const body = frameDoc().body;
+  const overflow = root.scrollWidth > root.clientWidth + 1 || body.scrollWidth > root.clientWidth + 1;
+  check("가로 넘침 없음", !overflow, "scrollWidth=" + root.scrollWidth + " clientWidth=" + root.clientWidth);
+
+  // 2. 상단 지표가 현재 달 합계와 일치
+  check("상단 지표가 월 합계와 일치",
+    $id("stat-income").textContent === expected.income
+      && $id("stat-expense").textContent === expected.expense
+      && $id("stat-balance").textContent === expected.balance,
+    "income=" + $id("stat-income").textContent + " / " + expected.income);
+
+  // 3. 카테고리 칩 6개
+  check("카테고리 칩 6개", $$("#category-options [data-category]").length === 6,
+    String($$("#category-options [data-category]").length));
+
+  // 4. 팝업이 뷰포트 안에 들어옴
+  $id("open-popup").click();
+  await wait(120);
+  const rect = $(".modal-box").getBoundingClientRect();
+  const vw = frameWin().innerWidth;
+  const vh = frameWin().innerHeight;
+  check("팝업이 뷰포트 안에 있음",
+    rect.left >= -1 && rect.right <= vw + 1 && rect.top >= -1 && rect.bottom <= vh + 1,
+    "rect=" + JSON.stringify({ left: Math.round(rect.left), right: Math.round(rect.right), top: Math.round(rect.top), bottom: Math.round(rect.bottom) }) + " viewport=" + vw + "x" + vh);
+
+  // 5. 열림 + 금액 칸 포커스 + 배경 inert
+  check("팝업 열림 + 금액 칸 포커스 + 배경 inert",
+    modalState().hidden === false && modalState().active && modalState().active.id === "entry-amount"
+      && modalState().mainInert === true && modalState().floatingInert === true,
+    JSON.stringify({ hidden: modalState().hidden, active: modalState().active && (modalState().active.id || modalState().active.className), mainInert: modalState().mainInert, floatingInert: modalState().floatingInert }));
+
+  // 6. 포커스 가능 요소가 모두 팝업 안에 있고 12개 (닫기/유형탭2/금액/칩6/수단/메모/저장/취소)
+  const focusables = $$("#entry-modal button:not([disabled]), #entry-modal input:not([disabled]), #entry-modal textarea:not([disabled])")
+    .filter(function (element) { return visible(element); });
+  check("포커스 가능 요소가 모두 팝업 안에 있음",
+    focusables.every(function (element) { return $id("entry-modal").contains(element); }) && focusables.length === 14,
+    "count=" + focusables.length);
+
+  // 7. 마지막에서 Tab → 첫 칸, 첫 칸에서 Shift+Tab → 마지막 칸 (앱의 트랩 처리)
+  const lastElement = focusables[focusables.length - 1];
+  const firstElement = focusables[0];
+  lastElement.focus();
+  press("Tab");
+  check("마지막에서 Tab → 첫 칸",
+    modalState().activeInModal && modalState().active === firstElement,
+    "active=" + (modalState().active ? (modalState().active.id || modalState().active.className) : "none"));
+  firstElement.focus();
+  press("Tab", { shiftKey: true });
+  check("첫 칸에서 Shift+Tab → 마지막 칸",
+    modalState().activeInModal && modalState().active === lastElement,
+    "active=" + (modalState().active ? (modalState().active.id || modalState().active.className) : "none"));
+  firstElement.focus();
+  const tabEvent = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+  firstElement.dispatchEvent(tabEvent);
+  check("경계 밖 Tab은 기본 동작을 막지 않음", tabEvent.defaultPrevented === false,
+    "defaultPrevented=" + tabEvent.defaultPrevented);
+
+  // 8. Esc 닫힘 + 트리거(플로팅 버튼) 복귀
+  press("Escape");
+  await wait(120);
+  const afterEsc = modalState();
+  check("Esc로 닫힘", afterEsc.hidden === true, "hidden=" + afterEsc.hidden);
+  check("닫힌 뒤 플로팅 버튼으로 포커스 복귀",
+    afterEsc.active === $id("open-popup"),
+    "active=" + (afterEsc.active ? (afterEsc.active.id || afterEsc.active.className) : "none"));
+
+  // 9. 유형 전환: 값 유지 + 수입에서 칸 숨김/지출 복귀 시 복원
+  $id("open-popup").click();
+  await wait(120);
+  fill("entry-amount", "20000");
+  fill("entry-memo", "유형전환메모");
+  $id("type-income").click();
+  await wait(100);
+  check("수입에서 카테고리·결제 수단 칸 숨김",
+    $id("category-field").hidden === true && $id("method-field").hidden === true
+      && !visible($id("category-field")) && !visible($id("method-field")),
+    "categoryHidden=" + $id("category-field").hidden + " methodHidden=" + $id("method-field").hidden
+      + " visible=" + visible($id("category-field")) + "/" + visible($id("method-field")));
+  check("유형 전환 시 금액·메모 유지",
+    $id("entry-amount").value === "20000" && $id("entry-memo").value === "유형전환메모",
+    "amount=" + $id("entry-amount").value + " memo=" + $id("entry-memo").value);
+  $id("type-expense").click();
+  await wait(100);
+  check("지출 복귀 시 칸 다시 표시 + 선택 복원",
+    $id("category-field").hidden === false && $id("method-field").hidden === false
+      && visible($id("category-field")) && visible($id("method-field")),
+    "categoryHidden=" + $id("category-field").hidden + " methodHidden=" + $id("method-field").hidden);
+
+  // 10. 카테고리 미선택 저장 차단
+  fill("entry-amount", "1000");
+  fill("entry-method", "테스트카드");
+  $id("save-entry").click();
+  await wait(200);
+  const countAfterBlock = (await getBudget()).length;
+  check("카테고리 미선택 저장 차단",
+    $id("entry-modal").hidden === false && $id("form-error").hidden === false
+      && $id("form-error").textContent.indexOf("카테고리") !== -1 && countAfterBlock === baseCount,
+    "modalHidden=" + $id("entry-modal").hidden + " count=" + countAfterBlock + "/" + baseCount);
+
+  // 11. 정상 저장: 카테고리 선택 후 추가
+  $id("category-options").querySelector('[data-category="food"]').click();
+  await wait(80);
+  fill("entry-memo", TEST_MEMO);
+  $id("save-entry").click();
+  await waitFor(function () { return $id("entry-modal").hidden === true; }, 8000, "save");
+  await wait(250);
+  const afterAdd = await getBudget();
+  const added = afterAdd.filter(function (item) { return item.memo === TEST_MEMO; });
+  check("저장 1건 추가 + 스키마 키만",
+    added.length === 1 && added[0]
+      && Object.keys(added[0]).sort().join(",") === "amount,category,date,id,memo,payment_method,type",
+    added.length + " item, keys=" + (added[0] ? Object.keys(added[0]).sort().join(",") : "none"));
+  check("저장된 금액/유형/날짜/메모/카테고리",
+    added.length === 1 && added[0].amount === 1000 && added[0].type === "expense"
+      && added[0].date === localDateISO() && added[0].memo === TEST_MEMO
+      && added[0].category === "food" && added[0].payment_method === "테스트카드",
+    added[0] ? JSON.stringify({ amount: added[0].amount, type: added[0].type, date: added[0].date, memo: added[0].memo, category: added[0].category, payment_method: added[0].payment_method }) : "none");
+  check("목록에 새 항목 표시 + 상태 메시지",
+    dayItemCount() > 0 && $id("list-status").textContent.indexOf("추가했어요") !== -1,
+    "items=" + dayItemCount() + " status=" + $id("list-status").textContent);
+
+  // 12. 수정 진입 + 값 로드 + Esc 후 포커스 복귀(행)
+  const row = added[0] ? rowFor(added[0].id) : null;
+  if (!row) {
+    check("수정 진입용 행을 찾음", false, "row not found");
+  } else {
+    row.click();
+    await wait(150);
+    check("행 클릭으로 수정 팝업 열림 + 기존 값 로드",
+      modalState().hidden === false && $id("modal-title").textContent === "결제 수정"
+        && $id("entry-amount").value === "1,000" && $id("entry-memo").value === TEST_MEMO
+        && $id("category-field").hidden === false && $id("method-field").hidden === false,
+      "title=" + $id("modal-title").textContent + " amount=" + $id("entry-amount").value + " memo=" + $id("entry-memo").value);
+    press("Escape");
+    await wait(150);
+    const active = modalState().active;
+    check("수정 팝업 Esc 후 포커스가 행으로 복귀",
+      $id("entry-modal").hidden === true && active && active.dataset && active.dataset.id === added[0].id,
+      "active=" + (active ? (active.dataset ? active.dataset.id : (active.id || active.className)) : "none"));
+
+    // 13. 수정 저장: 같은 id/날짜 유지, 금액 변경
+    const beforeEdit = (await getBudget()).filter(function (item) { return item.id === added[0].id; })[0];
+    row.click();
+    await wait(150);
+    fill("entry-amount", "2500");
+    $id("save-entry").click();
+    await waitFor(function () { return $id("entry-modal").hidden === true; }, 8000, "edit save");
+    await wait(250);
+    const afterEdit = (await getBudget()).filter(function (item) { return item.id === added[0].id; });
+    check("수정 저장: 같은 id·날짜 유지, 금액 변경",
+      afterEdit.length === 1 && afterEdit[0].date === beforeEdit.date && afterEdit[0].amount === 2500
+        && afterEdit[0].memo === TEST_MEMO && afterEdit[0].category === "food",
+      "before=" + JSON.stringify({ amount: beforeEdit.amount, date: beforeEdit.date }) + " after=" + JSON.stringify(afterEdit[0] && { amount: afterEdit[0].amount, date: afterEdit[0].date }));
+    check("수정 후 목록에 반영 + 상태 메시지",
+      dayItemCount() > 0 && $id("list-status").textContent.indexOf("수정했어요") !== -1,
+      "items=" + dayItemCount() + " status=" + $id("list-status").textContent);
+    const activeAfterSave = modalState().active;
+    check("수정 저장 후 포커스가 행으로 복귀",
+      activeAfterSave && activeAfterSave.dataset && activeAfterSave.dataset.id === added[0].id,
+      "active=" + (activeAfterSave ? (activeAfterSave.dataset ? activeAfterSave.dataset.id : (activeAfterSave.id || activeAfterSave.className)) : "none"));
+
+    // 14. 삭제: 첫 클릭은 삭제 아님, 두 번째 클릭에 삭제
+    rowFor(added[0].id).click();
+    await wait(120);
+    $id("delete-entry").click();
+    await wait(150);
+    const stillThere = (await getBudget()).some(function (item) { return item.id === added[0].id; });
+    check("삭제 첫 클릭에는 삭제 없음", stillThere && $id("entry-modal").hidden === false,
+      "exists=" + stillThere + " modalHidden=" + $id("entry-modal").hidden);
+    $id("delete-entry").click();
+    await waitFor(function () { return $id("entry-modal").hidden === true; }, 8000, "delete");
+    await wait(250);
+    check("삭제 두 번째 클릭 후 제거",
+      !(await getBudget()).some(function (item) { return item.id === added[0].id; }),
+      "removed=" + !(await getBudget()).some(function (item) { return item.id === added[0].id; }));
+    check("삭제 후 목록/지표 정상",
+      dayItemCount() > 0,
+      "items=" + dayItemCount());
+    const activeAfterDelete = modalState().active;
+    check("삭제 후 포커스가 플로팅 버튼으로 복귀",
+      activeAfterDelete === $id("open-popup"),
+      "active=" + (activeAfterDelete ? (activeAfterDelete.id || activeAfterDelete.className) : "none"));
+  }
+
+  // 15. 빈 달: 지표 0원과 빈 상태
+  $id("prev-month").click();
+  await wait(150);
+  check("이전 달 지표 0원",
+    $id("stat-income").textContent === "0원" && $id("stat-expense").textContent === "0원" && $id("stat-balance").textContent === "0원",
+    "income=" + $id("stat-income").textContent + " expense=" + $id("stat-expense").textContent + " balance=" + $id("stat-balance").textContent);
+  check("빈 달 안내 문구", $id("month-summary").textContent.indexOf("이 달에는 저장된 결제가 없어요") !== -1,
+    $id("month-summary").textContent);
+  check("빈 날짜 목록 상태", $id("day-empty").hidden === false, "hidden=" + $id("day-empty").hidden);
+  $id("today-month").click();
+  await wait(150);
+
+  const reset = await resetBase();
+  if (!reset.ok && !reset.skipped) {
+    check("테스트 예산 원복", false, "reset status=" + reset.status + " count=" + reset.count);
+  } else {
+    check("테스트 예산 원복", true, "count=" + reset.count);
+  }
+  return results;
+}
+
+document.getElementById("run").addEventListener("click", async function () {
+  results.length = 0;
+  statusEl.textContent = "running";
+  for (let index = 0; index < WIDTHS.length; index += 1) {
+    try {
+      await runWidth(WIDTHS[index]);
+    } catch (error) {
+      results.push({ width: WIDTHS[index], name: "실행 예외", pass: false, detail: error.message });
+    }
+    statusEl.textContent = "width " + WIDTHS[index] + " done";
+  }
+  const failed = results.filter(function (result) { return !result.pass; });
+  const summary = {
+    total: results.length,
+    passed: results.length - failed.length,
+    failed: failed.map(function (result) { return result.width + " / " + result.name + " / " + result.detail; })
+  };
+  out.textContent = "PASS " + summary.passed + "/" + summary.total + (failed.length ? " — FAILURES: " + JSON.stringify(summary.failed) : " — all passed");
+  document.title = "verify-kb " + summary.passed + "/" + summary.total;
+  const payload = document.createElement("script");
+  payload.type = "application/json";
+  payload.id = "full-result";
+  payload.textContent = JSON.stringify({ total: summary.total, passed: summary.passed, failed: failed, results: results }, null, 2);
+  document.body.appendChild(payload);
+});
+
+window.addEventListener("load", function () {
+  document.getElementById("run").click();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "t-food-1",
+    "date": "2026-12-28",
+    "amount": 12000,
+    "type": "expense",
+    "memo": "점심",
+    "payment_method": "카카오페이머니",
+    "category": "food"
+  },
+  {
+    "id": "t-income-1",
+    "date": "2026-12-28",
+    "amount": 30000,
+    "type": "income",
+    "memo": "용돈"
+  },
+  {
+    "id": "t-transport-1",
+    "date": "2026-12-29",
+    "amount": 5000,
+    "type": "expense",
+    "memo": "버스",
+    "payment_method": "교통카드",
+    "category": "transport"
+  },
+  {
+    "id": "t-other-1",
+    "date": "2026-12-30",
+    "amount": 7000,
+    "type": "expense",
+    "memo": "기타 테스트",
+    "payment_method": "테스트카드",
+    "category": "other"
+  },
+  {
+    "id": "89e68205-9206-4e40-acec-1a00b0026acb",
+    "date": "2026-12-28",
+    "amount": 3333,
+    "type": "expense",
+    "memo": "영속성 테스트",
+    "payment_method": "영속카드",
+    "category": "food"
+  }
+]
