@@ -1,0 +1,10 @@
+[
+  {"id": "inc-memo-01", "date": "2026-12-01", "amount": 200000, "type": "income", "memo": "중고 판매"},
+  {"id": "inc-nomemo-01", "date": "2026-12-01", "amount": 50000, "type": "income"},
+  {"id": "exp-memo-01", "date": "2026-12-01", "amount": 12000, "type": "expense", "memo": "점심", "payment_method": "카카오페이머니", "category": "food"},
+  {"id": "exp-nomemo-01", "date": "2026-12-01", "amount": 48000, "type": "expense", "payment_method": "신용카드", "category": "food"},
+  {"id": "exp-memo-02", "date": "2026-12-02", "amount": 15000, "type": "expense", "memo": "버스", "payment_method": "캐시비", "category": "transport"},
+  {"id": "inc-nomemo-02", "date": "2026-12-02", "amount": 300000, "type": "income"},
+  {"id": "inc-memo-03", "date": "2027-01-05", "amount": 1000000, "type": "income", "memo": "1월 급여"},
+  {"id": "exp-nomemo-03", "date": "2027-01-10", "amount": 30000, "type": "expense", "payment_method": "신용카드", "category": "leisure"}
+]

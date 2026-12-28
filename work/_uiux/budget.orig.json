@@ -1,0 +1,201 @@
+[
+  {
+    "id": "inc-001",
+    "date": "2026-12-05",
+    "amount": 150000,
+    "type": "income",
+    "memo": "외주 프로젝트 정산"
+  },
+  {
+    "id": "inc-002",
+    "date": "2026-12-28",
+    "amount": 3200000,
+    "type": "income",
+    "memo": "12월 급여"
+  },
+  {
+    "id": "e-001",
+    "date": "2026-11-18",
+    "amount": 8900,
+    "type": "expense",
+    "memo": "커피",
+    "payment_method": "카카오페이머니",
+    "category": "food"
+  },
+  {
+    "id": "e-002",
+    "date": "2026-12-01",
+    "amount": 12000,
+    "type": "expense",
+    "memo": "점심",
+    "payment_method": "카카오페이머니",
+    "category": "food"
+  },
+  {
+    "id": "e-003",
+    "date": "2026-12-01",
+    "amount": 48000,
+    "type": "expense",
+    "memo": "온라인 결제",
+    "payment_method": "신용카드",
+    "category": "food"
+  },
+  {
+    "id": "e-004",
+    "date": "2026-12-02",
+    "amount": 1500,
+    "type": "expense",
+    "memo": "버스",
+    "payment_method": "캐시비",
+    "category": "transport"
+  },
+  {
+    "id": "e-005",
+    "date": "2026-12-03",
+    "amount": 23000,
+    "type": "expense",
+    "memo": "지하철 5일권",
+    "payment_method": "현금",
+    "category": "transport"
+  },
+  {
+    "id": "e-006",
+    "date": "2026-12-05",
+    "amount": 18000,
+    "type": "expense",
+    "memo": "장보기",
+    "payment_method": "체크카드",
+    "category": "household"
+  },
+  {
+    "id": "e-007",
+    "date": "2026-12-06",
+    "amount": 32000,
+    "type": "expense",
+    "memo": "영화",
+    "payment_method": "신용카드",
+    "category": "leisure"
+  },
+  {
+    "id": "e-008",
+    "date": "2026-12-07",
+    "amount": 6500,
+    "type": "expense",
+    "memo": "간식",
+    "payment_method": "카카오페이머니",
+    "category": "food"
+  },
+  {
+    "id": "e-009",
+    "date": "2026-12-10",
+    "amount": 450000,
+    "type": "expense",
+    "memo": "월세",
+    "payment_method": "계좌이체",
+    "category": "housing_fixed"
+  },
+  {
+    "id": "e-010",
+    "date": "2026-12-12",
+    "amount": 7800,
+    "type": "expense",
+    "memo": "휴대폰 요금",
+    "payment_method": "자동이체",
+    "category": "housing_fixed"
+  },
+  {
+    "id": "e-011",
+    "date": "2026-12-14",
+    "amount": 24000,
+    "type": "expense",
+    "memo": "친구 모임",
+    "payment_method": "현금",
+    "category": "leisure"
+  },
+  {
+    "id": "e-012",
+    "date": "2026-12-18",
+    "amount": 59000,
+    "type": "expense",
+    "memo": "선물",
+    "payment_method": "신용카드",
+    "category": "other"
+  },
+  {
+    "id": "e-013",
+    "date": "2026-12-20",
+    "amount": 3300,
+    "type": "expense",
+    "memo": "커피 두 잔",
+    "payment_method": "카카오페이머니",
+    "category": "food"
+  },
+  {
+    "id": "e-014",
+    "date": "2026-12-21",
+    "amount": 120000,
+    "type": "expense",
+    "memo": "노트북 액세서리",
+    "payment_method": "신용카드",
+    "category": "household"
+  },
+  {
+    "id": "e-015",
+    "date": "2026-12-24",
+    "amount": 45000,
+    "type": "expense",
+    "memo": "크리스마스 준비",
+    "payment_method": "체크카드",
+    "category": "leisure"
+  },
+  {
+    "id": "e-016",
+    "date": "2026-12-27",
+    "amount": 7200,
+    "type": "expense",
+    "memo": "마트",
+    "payment_method": "체크카드",
+    "category": "food"
+  },
+  {
+    "id": "e-017",
+    "date": "2026-12-29",
+    "amount": 15000,
+    "type": "expense",
+    "memo": "점심",
+    "payment_method": "카카오페이머니",
+    "category": "food"
+  },
+  {
+    "id": "e-018",
+    "date": "2026-12-29",
+    "amount": 4000,
+    "type": "expense",
+    "memo": "간식",
+    "payment_method": "카카오페이머니",
+    "category": "food"
+  },
+  {
+    "id": "i-001",
+    "date": "2026-12-29",
+    "amount": 200000,
+    "type": "income",
+    "memo": "중고 판매"
+  },
+  {
+    "id": "i-002",
+    "date": "2027-01-05",
+    "amount": 1000000,
+    "type": "income",
+    "memo": "1월 급여"
+  },
+  {
+    "id": "e-019",
+    "date": "2027-01-10",
+    "amount": 30000,
+    "type": "expense",
+    "memo": "스키장 리프트",
+    "payment_method": "신용카드",
+    "category": "leisure"
+  }
+]

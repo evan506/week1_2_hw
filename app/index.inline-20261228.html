@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결제 가계부</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #1b1f24;
+    --muted: #4b5563;
+    --line: #dfe3e8;
+    --accent: #1f5f8b;
+    --accent-dark: #174a6b;
+    --soft: #eaf1f7;
+    --danger: #8f2b20;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  button, input, textarea { font: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #9cc3dd;
+    outline-offset: 2px;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--card);
+    border-bottom: 2px solid var(--ink);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 18px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .eyebrow {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.35;
+  }
+  h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.4;
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+  p { margin: 0; }
+  .status, .hint {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .ghost-button {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--ink);
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ghost-button:hover { border-color: #9aa6b2; }
+  .primary {
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    padding: 11px 18px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .danger-button {
+    border: 1px solid #e3b3ae;
+    border-radius: 10px;
+    background: #fdeceb;
+    color: var(--danger);
+    padding: 11px 18px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .danger-button:hover { background: #f9d9d6; }
+  .icon-button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+  }
+  .icon-button:hover { border-color: #9aa6b2; }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 22px 20px 48px;
+    display: grid;
+    gap: 18px;
+  }
+  .card {
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .card-head h2 { margin-top: 2px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stat {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #f8fafb;
+  }
+  .stat-label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .stat strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 19px;
+    line-height: 1.4;
+  }
+  .calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .calendar-month {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .weekdays span {
+    padding: 0 4px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .calendar-day {
+    min-height: 98px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #f8fafb;
+    color: var(--ink);
+    text-align: left;
+  }
+  .calendar-day:hover { border-color: #9aa6b2; }
+  .calendar-day.blank {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+  }
+  .calendar-day.has-data {
+    background: #eef5fa;
+    border-color: #b9cfe0;
+  }
+  .calendar-day.selected {
+    background: #dce9f2;
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 2px rgba(31, 95, 139, 0.12);
+  }
+  .calendar-day.today .day-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 12px;
+  }
+  .day-number {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .day-total {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .day-count {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .day-empty {
+    font-size: 12px;
+    color: #9aa6b2;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .list-summary {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    text-align: right;
+  }
+  .list-summary strong {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .list-summary span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .day-list {
+    display: grid;
+    gap: 10px;
+  }
+  .day-item {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f8fafb;
+  }
+  .day-item.selected {
+    border-color: var(--accent);
+    background: var(--soft);
+  }
+  .day-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .day-item-top strong {
+    font-size: 18px;
+  }
+  .pill {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .day-memo {
+    margin-top: 6px;
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+  .day-item button {
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .empty-state {
+    padding: 24px 16px;
+    border: 1px dashed #b9c0c7;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .empty-state button {
+    margin-top: 12px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .field {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .field input, .field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .field textarea {
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  .field input:focus, .field textarea:focus {
+    border-color: var(--accent);
+  }
+  .span-2 { grid-column: 1 / -1; }
+  .form-error {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border: 1px solid #eeb7b1;
+    border-radius: 8px;
+    background: #fdeceb;
+    color: var(--danger);
+    font-size: 14px;
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .form-status {
+    min-height: 1.5em;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .form-status[data-kind="ok"] { color: #0b5c31; }
+  .form-status[data-kind="error"] { color: var(--danger); }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .topbar-inner { align-items: flex-start; flex-direction: column; }
+    main { padding: 16px 12px 40px; }
+    .card { padding: 18px 16px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .stat { padding: 12px 14px; }
+    .stat strong { font-size: 18px; }
+    .calendar-day { min-height: 82px; padding: 6px; }
+    .day-total { font-size: 11px; }
+    .day-count { font-size: 10px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .span-2 { grid-column: auto; }
+  }
+  @media (max-width: 430px) {
+    .calendar-day { min-height: 72px; }
+    .calendar-day .day-number { font-size: 13px; }
+    .day-total { display: none; }
+    .day-count { font-size: 10px; }
+    .list-summary { justify-items: start; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <p class="eyebrow">한 페이지 · 결제 가계부</p>
+      <h1>결제 가계부</h1>
+    </div>
+    <button id="download" class="ghost-button" type="button">budget.json 내려받기</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="stats-title">
+    <div class="card-head">
+      <div>
+        <p class="eyebrow">사용 현황</p>
+        <h2 id="stats-title">저장된 결제</h2>
+      </div>
+      <p id="data-status" class="status"></p>
+    </div>
+    <div id="stats" class="stats">
+      <div class="stat"><span class="stat-label">저장된 항목</span><strong id="stat-count">-</strong></div>
+      <div class="stat"><span class="stat-label">결제 금액 합계</span><strong id="stat-sum">-</strong></div>
+      <div class="stat"><span class="stat-label">첫 결제</span><strong id="stat-first">-</strong></div>
+      <div class="stat"><span class="stat-label">마지막 결제</span><strong id="stat-last">-</strong></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="calendar-title">
+    <div class="card-head">
+      <div>
+        <p class="eyebrow">월별 달력</p>
+        <h2 id="calendar-title">결제 날짜별 지출</h2>
+      </div>
+      <div class="calendar-nav">
+        <button id="prev-month" class="icon-button" type="button" aria-label="이전 달">‹</button>
+        <button id="today-month" class="ghost-button" type="button">오늘</button>
+        <button id="next-month" class="icon-button" type="button" aria-label="다음 달">›</button>
+      </div>
+    </div>
+    <div id="calendar-month" class="calendar-month" aria-live="polite">2026년 12월</div>
+    <div class="weekdays" aria-hidden="true">
+      <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+    </div>
+    <div id="calendar" class="calendar" role="grid" aria-label="월별 결제 달력"></div>
+    <p id="month-summary" class="hint"></p>
+  </section>
+
+  <div class="layout">
+    <section class="card" aria-labelledby="list-title">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">선택한 날짜</p>
+          <h2 id="list-title"><span id="selected-date">-</span></h2>
+        </div>
+        <div class="list-summary">
+          <strong id="day-total">0원</strong>
+          <span id="day-count">0건</span>
+        </div>
+      </div>
+      <div id="day-items" class="day-list"></div>
+      <div id="day-empty" class="empty-state" hidden>
+        <p>이 날짜에는 저장된 결제가 없어요.</p>
+        <button id="add-on-date" class="primary" type="button">이 날짜에 추가</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="form-title">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">직접 입력</p>
+          <h2 id="form-title">결제 입력</h2>
+        </div>
+        <button id="reset-form" class="ghost-button" type="button">새로 입력</button>
+      </div>
+      <form id="entry-form" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>날짜</span><input id="entry-date" type="date" required></label>
+          <label class="field"><span>금액</span><input id="entry-amount" type="text" inputmode="numeric" placeholder="예: 14,900" required></label>
+          <label class="field"><span>결제 수단</span><input id="entry-method" type="text" placeholder="예: 카카오페이머니" required></label>
+          <label class="field span-2"><span>메모</span><textarea id="entry-memo" rows="3" placeholder="선택 입력"></textarea></label>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button id="save-entry" class="primary" type="submit">추가</button>
+          <button id="delete-entry" class="danger-button" type="button" hidden>삭제</button>
+          <button id="cancel-edit" class="ghost-button" type="button" hidden>취소</button>
+        </div>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATE_KEY = "결제 일시";
+  var AMOUNT_KEY = "결제 금액";
+  var METHOD_KEY = "결제 수단";
+  var MEMO_KEY = "메모";
+  var VENDOR_KEY = "구매처";
+  var PRODUCT_KEY = "상품명";
+  var BUDGET_URL = "/budget.json";
+  var SAVE_URL = "/api/budget";
+  var isFile = window.location.protocol === "file:";
+
+  var budget = [];
+  var saving = false;
+  var viewYear = new Date().getFullYear();
+  var viewMonth = new Date().getMonth();
+  var selectedDate = todayISO();
+  var editingId = null;
+  var deleteArmed = false;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function pad2(value) {
+    return String(value).padStart(2, "0");
+  }
+
+  function todayISO() {
+    var now = new Date();
+    return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+  }
+
+  function toISO(date) {
+    return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate());
+  }
+
+  function parseAmount(value) {
+    var digits = String(value == null ? "" : value).replace(/[^\d]/g, "");
+    return digits ? Number(digits) : 0;
+  }
+
+  function formatAmount(value) {
+    return parseAmount(value).toLocaleString("ko-KR") + "원";
+  }
+
+  function formatShortAmount(value) {
+    var amount = parseAmount(value);
+    if (amount >= 10000) {
+      var man = Math.round((amount / 10000) * 10) / 10;
+      return man.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "만";
+    }
+    return amount.toLocaleString("ko-KR");
+  }
+
+  function parseDateOnly(value) {
+    var text = String(value == null ? "" : value);
+    var matched = text.match(/(\d{4})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{1,2})/);
+    if (!matched) {
+      return "";
+    }
+    return matched[1] + "-" + pad2(Number(matched[2])) + "-" + pad2(Number(matched[3]));
+  }
+
+  function entryDate(entry) {
+    return parseDateOnly(entry[DATE_KEY]);
+  }
+
+  function formatDateTime(value) {
+    var text = String(value == null ? "" : value);
+    var matched = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+    if (!matched) {
+      return text;
+    }
+    var result = matched[1] + ". " + matched[2] + ". " + matched[3] + ".";
+    if (matched[4]) {
+      result += " " + matched[4] + ":" + matched[5];
+    }
+    return result;
+  }
+
+  function formatDateLabel(iso) {
+    var matched = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return matched ? matched[1] + ". " + matched[2] + ". " + matched[3] + "." : iso;
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function makeId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+    return "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function normalizeEntry(entry, index) {
+    var source = entry && typeof entry === "object" ? entry : {};
+    var originalDate = String(source[DATE_KEY] == null ? "" : source[DATE_KEY]);
+    var parsedDate = parseDateOnly(originalDate);
+    var memo = source[MEMO_KEY] == null ? (source.memo || "") : source[MEMO_KEY];
+    return {
+      id: source.id || ("e" + Date.now().toString(36) + "-" + index),
+      [DATE_KEY]: parsedDate ? originalDate : toISO(new Date()),
+      [AMOUNT_KEY]: source[AMOUNT_KEY] ? formatAmount(parseAmount(source[AMOUNT_KEY])) : "0원",
+      [METHOD_KEY]: String(source[METHOD_KEY] == null ? "" : source[METHOD_KEY]).trim(),
+      [MEMO_KEY]: String(memo).trim(),
+      [VENDOR_KEY]: String(source[VENDOR_KEY] == null ? "" : source[VENDOR_KEY]).trim(),
+      [PRODUCT_KEY]: String(source[PRODUCT_KEY] == null ? "" : source[PRODUCT_KEY]).trim()
+    };
+  }
+
+  function normalizeBudget(data) {
+    var seen = {};
+    return (Array.isArray(data) ? data : []).map(function (entry, index) {
+      var normalized = normalizeEntry(entry, index);
+      while (seen[normalized.id]) {
+        normalized.id = makeId();
+      }
+      seen[normalized.id] = true;
+      return normalized;
+    });
+  }
+
+  function sumEntries(entries) {
+    return entries.reduce(function (total, entry) {
+      return total + parseAmount(entry[AMOUNT_KEY]);
+    }, 0);
+  }
+
+  function setFormStatus(message, kind) {
+    var status = byId("form-status");
+    status.textContent = message || "";
+    if (kind) {
+      status.setAttribute("data-kind", kind);
+    } else {
+      status.removeAttribute("data-kind");
+    }
+  }
+
+  function showFormError(message) {
+    var error = byId("form-error");
+    error.textContent = message || "";
+    error.hidden = !message;
+  }
+
+  function renderStats() {
+    var dates = budget.map(entryDate).filter(Boolean).sort();
+    byId("stat-count").textContent = budget.length + "건";
+    byId("stat-sum").textContent = formatAmount(sumEntries(budget));
+    byId("stat-first").textContent = dates.length ? formatDateLabel(dates[0]) : "기록 없음";
+    byId("stat-last").textContent = dates.length ? formatDateLabel(dates[dates.length - 1]) : "기록 없음";
+  }
+
+  function renderCalendar() {
+    byId("calendar-month").textContent = viewYear + "년 " + (viewMonth + 1) + "월";
+    var prefix = viewYear + "-" + pad2(viewMonth + 1);
+    var monthItems = budget.filter(function (entry) {
+      return entryDate(entry).indexOf(prefix) === 0;
+    });
+    byId("month-summary").textContent = monthItems.length
+      ? monthItems.length + "건 · " + formatAmount(sumEntries(monthItems))
+      : "이 달에는 저장된 결제가 없어요.";
+
+    var startOffset = new Date(viewYear, viewMonth, 1).getDay();
+    var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    var today = todayISO();
+    var cells = [];
+    var i;
+
+    for (i = 0; i < startOffset; i += 1) {
+      cells.push('<div class="calendar-day blank" aria-hidden="true"></div>');
+    }
+
+    for (var day = 1; day <= daysInMonth; day += 1) {
+      var iso = prefix + "-" + pad2(day);
+      var items = budget.filter(function (entry) {
+        return entryDate(entry) === iso;
+      });
+      var total = sumEntries(items);
+      var classes = ["calendar-day"];
+      if (items.length > 0) {
+        classes.push("has-data");
+      }
+      if (iso === selectedDate) {
+        classes.push("selected");
+      }
+      if (iso === today) {
+        classes.push("today");
+      }
+      var label = formatDateLabel(iso) + (items.length > 0
+        ? ", " + items.length + "건, " + formatAmount(total)
+        : ", 결제 없음");
+      cells.push(
+        '<button type="button" class="' + classes.join(" ") + '" data-date="' + iso +
+        '" aria-label="' + escapeHtml(label) + '">' +
+        '<span class="day-number">' + day + '</span>' +
+        (items.length > 0
+          ? '<span class="day-total">' + escapeHtml(formatShortAmount(total)) + '</span>' +
+            '<span class="day-count">' + items.length + '건</span>'
+          : '<span class="day-empty">-</span>') +
+        '</button>'
+      );
+    }
+
+    while (cells.length % 7 !== 0) {
+      cells.push('<div class="calendar-day blank" aria-hidden="true"></div>');
+    }
+    byId("calendar").innerHTML = cells.join("");
+  }
+
+  function renderDayList() {
+    var items = budget.filter(function (entry) {
+      return entryDate(entry) === selectedDate;
+    });
+    byId("selected-date").textContent = formatDateLabel(selectedDate);
+    byId("day-total").textContent = formatAmount(sumEntries(items));
+    byId("day-count").textContent = items.length + "건";
+
+    var list = byId("day-items");
+    list.replaceChildren();
+
+    if (items.length === 0) {
+      byId("day-empty").hidden = false;
+      return;
+    }
+
+    byId("day-empty").hidden = true;
+    items.forEach(function (entry) {
+      var article = document.createElement("article");
+      article.className = "day-item" + (entry.id === editingId ? " selected" : "");
+      var top = document.createElement("div");
+      top.className = "day-item-top";
+      var amount = document.createElement("strong");
+      amount.textContent = formatAmount(entry[AMOUNT_KEY]);
+      var method = document.createElement("span");
+      method.className = "pill";
+      method.textContent = entry[METHOD_KEY] || "결제 수단 없음";
+      top.append(amount, method);
+
+      var memo = document.createElement("p");
+      memo.className = "day-memo";
+      memo.textContent = entry[MEMO_KEY] || "메모 없음";
+
+      var edit = document.createElement("button");
+      edit.type = "button";
+      edit.textContent = "수정";
+      edit.dataset.action = "edit";
+      edit.dataset.id = entry.id;
+
+      article.append(top, memo, edit);
+      list.append(article);
+    });
+  }
+
+  function renderForm() {
+    var entry = editingId ? budget.find(function (item) { return item.id === editingId; }) : null;
+    byId("form-title").textContent = entry ? "결제 수정" : "결제 입력";
+    byId("entry-date").value = entry ? entryDate(entry) : selectedDate;
+    byId("entry-amount").value = entry ? formatAmount(entry[AMOUNT_KEY]) : "";
+    byId("entry-method").value = entry ? entry[METHOD_KEY] : "";
+    byId("entry-memo").value = entry ? entry[MEMO_KEY] : "";
+    byId("save-entry").textContent = entry ? "수정 저장" : "추가";
+    byId("delete-entry").hidden = !entry;
+    byId("cancel-edit").hidden = !entry;
+    if (entry) {
+      byId("delete-entry").textContent = "삭제";
+    } else {
+      byId("delete-entry").textContent = "삭제";
+    }
+    deleteArmed = false;
+    showFormError("");
+    setFormStatus("");
+  }
+
+  function renderAll() {
+    renderStats();
+    renderCalendar();
+    renderDayList();
+    renderForm();
+  }
+
+  function goToDate(iso, entryId) {
+    var matched = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!matched) {
+      return;
+    }
+    selectedDate = iso;
+    viewYear = Number(matched[1]);
+    viewMonth = Number(matched[2]) - 1;
+    editingId = entryId || null;
+    deleteArmed = false;
+    renderCalendar();
+    renderDayList();
+    renderForm();
+  }
+
+  async function persist(next) {
+    if (isFile) {
+      throw new Error("file://");
+    }
+    var response = await fetch(SAVE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(next)
+    });
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+  }
+
+  async function saveEntry(event) {
+    if (event) {
+      event.preventDefault();
+    }
+    if (saving) {
+      return;
+    }
+
+    var date = byId("entry-date").value;
+    var amount = parseAmount(byId("entry-amount").value);
+    var method = byId("entry-method").value.trim();
+    var memo = byId("entry-memo").value.trim();
+    var missing = [];
+
+    if (!date) {
+      missing.push("날짜");
+    }
+    if (amount <= 0) {
+      missing.push("금액");
+    }
+    if (!method) {
+      missing.push("결제 수단");
+    }
+    if (missing.length > 0) {
+      showFormError("빈 칸이 있어요: " + missing.join(", "));
+      return;
+    }
+
+    var existing = editingId ? budget.find(function (item) { return item.id === editingId; }) : null;
+    var dateToSave = date;
+    if (existing && entryDate(existing) === date) {
+      var originalDate = String(existing[DATE_KEY] || "");
+      if (originalDate !== date && /\d{4}\s*[.\/-]\s*\d{1,2}\s*[.\/-]\s*\d{1,2}\.?\s+[0-9]{1,2}:[0-9]{2}/.test(originalDate)) {
+        dateToSave = originalDate;
+      }
+    }
+
+    var entry = {
+      id: editingId || makeId(),
+      [DATE_KEY]: dateToSave,
+      [AMOUNT_KEY]: formatAmount(amount),
+      [METHOD_KEY]: method,
+      [MEMO_KEY]: memo,
+      [VENDOR_KEY]: "",
+      [PRODUCT_KEY]: ""
+    };
+
+    var next = editingId
+      ? budget.map(function (item) { return item.id === editingId ? entry : item; })
+      : budget.concat([entry]);
+
+    var before = budget.slice();
+    saving = true;
+    byId("save-entry").disabled = true;
+    byId("delete-entry").disabled = true;
+
+    try {
+      await persist(next);
+      budget = next;
+      if (editingId) {
+        editingId = entry.id;
+        goToDate(entry.id ? entryDate(entry) : selectedDate, entry.id);
+      } else {
+        goToDate(date, null);
+      }
+      saving = false;
+      byId("save-entry").disabled = false;
+      byId("delete-entry").disabled = false;
+      setFormStatus(editingId ? "수정했어요." : "추가했어요. 바로 저장됐어요.", "ok");
+      renderStats();
+      renderCalendar();
+      renderDayList();
+    } catch (error) {
+      saving = false;
+      budget = before;
+      byId("save-entry").disabled = false;
+      byId("delete-entry").disabled = false;
+      showFormError(isFile
+        ? "file://에서는 저장할 수 없어요. 로컬 서버로 열어 주세요."
+        : "budget.json에 저장하지 못했어요. 서버가 켜져 있는지 확인해요.");
+      renderAll();
+    }
+  }
+
+  function startDelete() {
+    var entry = editingId ? budget.find(function (item) { return item.id === editingId; }) : null;
+    if (!entry) {
+      return;
+    }
+    if (!deleteArmed) {
+      deleteArmed = true;
+      byId("delete-entry").textContent = "한 번 더 누르면 삭제";
+      return;
+    }
+
+    var next = budget.filter(function (item) { return item.id !== entry.id; });
+    var before = budget.slice();
+    saving = true;
+    byId("save-entry").disabled = true;
+    byId("delete-entry").disabled = true;
+
+    persist(next).then(function () {
+      budget = next;
+      editingId = null;
+      deleteArmed = false;
+      goToDate(selectedDate, null);
+      saving = false;
+      byId("save-entry").disabled = false;
+      byId("delete-entry").disabled = false;
+      setFormStatus("삭제했어요.", "ok");
+      renderStats();
+      renderCalendar();
+      renderDayList();
+    }).catch(function () {
+      saving = false;
+      budget = before;
+      byId("save-entry").disabled = false;
+      byId("delete-entry").disabled = false;
+      showFormError("삭제를 저장하지 못했어요. 서버가 켜져 있는지 확인해요.");
+      renderAll();
+    });
+  }
+
+  function cancelEdit() {
+    editingId = null;
+    deleteArmed = false;
+    renderForm();
+  }
+
+  function resetForm() {
+    editingId = null;
+    deleteArmed = false;
+    renderForm();
+  }
+
+  function downloadBudget() {
+    var blob = new Blob([JSON.stringify(budget, null, 2) + "\n"], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "budget.json";
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  byId("entry-form").addEventListener("submit", saveEntry);
+  byId("reset-form").addEventListener("click", resetForm);
+  byId("cancel-edit").addEventListener("click", cancelEdit);
+  byId("delete-entry").addEventListener("click", startDelete);
+  byId("add-on-date").addEventListener("click", function () {
+    editingId = null;
+    deleteArmed = false;
+    renderForm();
+    byId("entry-date").focus();
+  });
+  byId("download").addEventListener("click", function () {
+    downloadBudget();
+  });
+
+  byId("prev-month").addEventListener("click", function () {
+    viewMonth -= 1;
+    if (viewMonth < 0) {
+      viewMonth = 11;
+      viewYear -= 1;
+    }
+    renderCalendar();
+  });
+  byId("next-month").addEventListener("click", function () {
+    viewMonth += 1;
+    if (viewMonth > 11) {
+      viewMonth = 0;
+      viewYear += 1;
+    }
+    renderCalendar();
+  });
+  byId("today-month").addEventListener("click", function () {
+    var today = todayISO();
+    var matched = today.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    viewYear = Number(matched[1]);
+    viewMonth = Number(matched[2]) - 1;
+    selectedDate = today;
+    editingId = null;
+    deleteArmed = false;
+    renderCalendar();
+    renderDayList();
+    renderForm();
+  });
+
+  byId("calendar").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-date]");
+    if (!button) {
+      return;
+    }
+    goToDate(button.dataset.date, null);
+  });
+
+  byId("day-items").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-action='edit']");
+    if (!button) {
+      return;
+    }
+    goToDate(selectedDate, button.dataset.id);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && editingId) {
+      cancelEdit();
+    }
+  });
+
+  async function loadBudget() {
+    if (isFile) {
+      byId("data-status").textContent = "file://에서는 예산 파일을 읽지 못해요. python3 app/server.py 실행 후 http://127.0.0.1:8770/app/index.html 로 열어 주세요.";
+      renderAll();
+      return;
+    }
+    try {
+      var response = await fetch(BUDGET_URL, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+      var data = await response.json();
+      budget = normalizeBudget(data);
+      byId("data-status").textContent = "budget.json에서 읽어왔어요.";
+    } catch (error) {
+      budget = [];
+      byId("data-status").textContent = "budget.json을 읽지 못했어요. 서버로 열어 주세요.";
+      setFormStatus("budget.json을 읽지 못했어요. 서버로 열어 주세요.", "error");
+    }
+    renderAll();
+  }
+
+  renderAll();
+  loadBudget();
+})();
+</script>
+</body>
+</html>

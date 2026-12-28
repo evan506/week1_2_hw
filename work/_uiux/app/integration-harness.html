@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>통합 회귀 점검</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; }
+  #summary { font-weight: 700; }
+  #out { background: #111; color: #eee; padding: 12px; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; }
+  .pass { color: #7ee787; }
+  .fail { color: #ff7b72; }
+  iframe { display: block; width: 100%; height: 720px; border: 1px solid #888; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>통합 회귀 점검</h1>
+<p id="summary">실행 중…</p>
+<pre id="out"></pre>
+<iframe id="app" src="/app/index.html"></iframe>
+<script>
+const params = new URLSearchParams(location.search);
+const MODE = params.get("mode") || "normal";
+const results = [];
+const out = document.getElementById("out");
+const frame = document.getElementById("app");
+const D = () => frame.contentDocument;
+const W = () => frame.contentWindow;
+
+function check(name, pass, detail) {
+  results.push({ name, pass: !!pass, detail: detail === undefined ? "" : String(detail) });
+  out.textContent += (pass ? "PASS " : "FAIL ") + name + (detail ? " :: " + detail : "") + "\n";
+}
+
+function caseRun(name, fn) {
+  return Promise.resolve().then(fn).catch((error) => check(name, false, error.message));
+}
+
+function waitFor(predicate, timeout, label) {
+  const deadline = Date.now() + (timeout || 5000);
+  return new Promise((resolve, reject) => {
+    const tick = () => {
+      let value = false;
+      try { value = predicate(); } catch (error) { value = false; }
+      if (value) { resolve(true); return; }
+      if (Date.now() > deadline) { reject(new Error("timeout: " + (label || "condition"))); return; }
+      setTimeout(tick, 60);
+    };
+    tick();
+  });
+}
+
+const $ = (sel) => D().querySelector(sel);
+const $$ = (sel) => Array.from(D().querySelectorAll(sel));
+const txt = (sel) => { const el = $(sel); return el ? el.textContent.trim() : ""; };
+const visible = (sel) => { const el = $(sel); return !!el && !el.hidden && el.offsetParent !== null; };
+const active = () => {
+  const el = D().activeElement;
+  if (!el) return "";
+  if (el.classList && el.classList.contains("category-chip")) return "chip:" + el.dataset.category;
+  return el.id || el.className;
+};
+const won = (n) => Number(n).toLocaleString("ko-KR") + "원";
+const rowCount = () => $$("#day-items .day-item").length;
+const rowsText = () => txt("#day-items");
+
+async function click(sel) {
+  const el = $(sel);
+  if (!el) throw new Error("요소 없음: " + sel);
+  el.click();
+}
+
+async function fill(sel, value) {
+  const el = $(sel);
+  if (!el) throw new Error("요소 없음: " + sel);
+  el.value = value;
+  el.dispatchEvent(new (W().Event)("input", { bubbles: true }));
+}
+
+async function clickChip(code) {
+  const el = $(`#category-options .category-chip[data-category="${code}"]`);
+  if (!el) throw new Error("카테고리 없음: " + code);
+  el.click();
+}
+
+async function openAdd() {
+  await click("#open-popup");
+  await waitFor(() => !$("#entry-modal").hidden && D().activeElement && D().activeElement.id === "entry-amount", 3000, "팝업 열기");
+}
+
+async function openEdit(index) {
+  const rows = $$("#day-items .day-item");
+  if (!rows.length) throw new Error("목록이 비어 있어요.");
+  rows[index || 0].click();
+  await waitFor(() => !$("#entry-modal").hidden && D().activeElement && D().activeElement.id === "entry-amount", 3000, "수정 팝업 열기");
+}
+
+async function submit() { $("#save-entry").click(); }
+
+async function waitForErrors() {
+  await waitFor(() => !$("#amount-error").hidden || !$("#method-error").hidden || !$("#category-error").hidden, 3000, "오류 표시");
+}
+
+async function waitForStatus(text) {
+  await waitFor(() => txt("#list-status").includes(text), 6000, "상태: " + text);
+}
+
+async function waitForAppReady() {
+  await waitFor(() => {
+    try {
+      return $("#stat-income").textContent.trim() !== "—"
+        && !!$("#calendar [data-date]")
+        && $("#selected-date").textContent.trim() !== "-";
+    } catch (error) { return false; }
+  }, 8000, "앱 준비");
+}
+
+async function frameReady() {
+  frame.src = "/app/index.html?run=" + Date.now();
+  await new Promise((resolve) => {
+    const onLoad = () => { frame.removeEventListener("load", onLoad); resolve(); };
+    frame.addEventListener("load", onLoad);
+  });
+  await waitForAppReady();
+}
+
+async function reloadApp() {
+  const loaded = new Promise((resolve) => frame.addEventListener("load", resolve, { once: true }));
+  frame.contentWindow.location.reload();
+  await loaded;
+  await waitForAppReady();
+}
+
+async function selectDate(iso) {
+  await waitFor(() => !!$(`#calendar [data-date="${iso}"]`), 3000, "달력 날짜 " + iso);
+  const cell = $(`#calendar [data-date="${iso}"]`);
+  if (!cell) throw new Error("날짜 없음: " + iso);
+  cell.click();
+  await waitFor(() => $("#selected-date").textContent.trim().length > 0, 2000, "날짜 선택");
+}
+
+async function stats() {
+  return {
+    income: txt("#stat-income"),
+    expense: txt("#stat-expense"),
+    balance: txt("#stat-balance")
+  };
+}
+
+async function core() {
+  const before = await stats();
+  const baseExpense = Number(before.expense.replace(/[^\d]/g, ""));
+  const baseBalance = Number(before.balance.replace(/[^\d]/g, ""));
+
+  await caseRun("1. 날짜 선택과 지출 등록", async () => {
+    await selectDate("2026-12-30");
+    check("선택한 날짜가 12. 30.으로 바뀜", txt("#selected-date").includes("30"), txt("#selected-date"));
+    check("빈 날짜 안내", txt("#day-empty-message") === "이 날짜에는 기록이 없어요.", txt("#day-empty-message"));
+    check("해당 날짜 목록 0건", rowCount() === 0, String(rowCount()));
+
+    await openAdd();
+    await fill("#entry-amount", "12,345");
+    await fill("#entry-method", "테스트카드");
+    await clickChip("food");
+    await submit();
+    await waitForStatus("추가했어요");
+    await waitFor(() => !$("#entry-modal").hidden === false, 2000, "팝업 닫기");
+
+    check("목록 1건 증가", rowCount() === 1, String(rowCount()));
+    check("금액과 결제 수단 표시", rowsText().includes("12,345원") && rowsText().includes("테스트카드"), rowsText().slice(0, 120));
+    check("지출 지표 +12,345원", txt("#stat-expense") === won(baseExpense + 12345), txt("#stat-expense"));
+    check("잔액 -12,345원", txt("#stat-balance") === won(baseBalance - 12345), txt("#stat-balance"));
+    check("일별 합계 표시", txt("#day-total").includes("지출 12,345원"), txt("#day-total"));
+    const cell = $("#calendar [data-date=\"2026-12-30\"]");
+    check("달력 셀 금액 표시", cell && cell.textContent.includes("-12,345") && cell.textContent.includes("지출"), cell ? cell.textContent.replace(/\n/g, " ") : "없음");
+  });
+
+  await caseRun("2. 필수값 누락 오류와 첫 오류 포커스", async () => {
+    await selectDate("2026-12-29");
+    await openAdd();
+    await submit();
+    await waitForErrors();
+
+    check("금액 오류 문구", txt("#amount-error") === "금액을 입력해 주세요.", txt("#amount-error"));
+    check("결제 수단 오류 문구", txt("#method-error") === "결제 수단을 입력해 주세요.", txt("#method-error"));
+    check("카테고리 오류 문구", txt("#category-error") === "카테고리를 선택해 주세요.", txt("#category-error"));
+    check("상단 요약은 원인 안내만", txt("#form-error") === "저장하지 않았어요.", txt("#form-error"));
+    check("상태 영역은 비어 있음", txt("#form-status") === "", JSON.stringify(txt("#form-status")));
+    check("첫 오류(금액)로 포커스", active() === "entry-amount", active());
+    check("세 필드 aria-invalid", $("#entry-amount").getAttribute("aria-invalid") === "true" && $("#entry-method").getAttribute("aria-invalid") === "true" && $("#category-options").getAttribute("aria-invalid") === "true");
+    check("저장되지 않음(목록 수 유지)", rowCount() === 3, String(rowCount()));
+
+    await fill("#entry-amount", "10,000");
+    await submit();
+    await waitForErrors();
+    check("금액 오류 해제", $("#amount-error").hidden, $("#amount-error").hidden);
+    check("결제 수단·카테고리 오류 표시", !$("#method-error").hidden && !$("#category-error").hidden);
+    check("시각 배치 순서대로 첫 오류(카테고리)로 포커스", active() === "chip:food", active());
+
+    await fill("#entry-method", "테스트카드");
+    await submit();
+    await waitForErrors();
+    check("카테고리만 남고 첫 카테고리로 포커스", active() === "chip:food", active());
+
+    await clickChip("food");
+    check("카테고리 오류와 요약 해제", $("#category-error").hidden && txt("#form-error") === "", $("#category-error").hidden + "/" + txt("#form-error"));
+    check("결제 수단 aria-invalid 해제", $("#entry-method").getAttribute("aria-invalid") === "false");
+    await click("#cancel-edit");
+    await waitFor(() => $("#entry-modal").hidden, 2000, "팝업 닫기");
+    check("취소 후 목록 수 유지", rowCount() === 3, String(rowCount()));
+
+    await openAdd();
+    await submit();
+    await waitForErrors();
+    await click("#type-income");
+    check("수입에서 결제 수단·카테고리 영역 숨김", $("#method-field").hidden && $("#category-field").hidden);
+    check("숨겨진 오류 해제", $("#method-error").hidden && $("#category-error").hidden);
+    check("금액 오류는 유지", !$("#amount-error").hidden);
+    check("요약은 남은 오류 때문에 유지", txt("#form-error") === "저장하지 않았어요.", txt("#form-error"));
+    await click("#type-expense");
+    check("지출 복귀 시 숨겨진 오류 재표시 안 됨", $("#method-error").hidden && $("#category-error").hidden);
+    check("지출 전용 영역 다시 표시", !$("#method-field").hidden && !$("#category-field").hidden);
+    await click("#cancel-edit");
+    await waitFor(() => $("#entry-modal").hidden, 2000, "팝업 닫기");
+  });
+
+  await caseRun("3. 금액 수정과 기존 ID 유지", async () => {
+    await selectDate("2026-12-30");
+    await openEdit(0);
+    check("기존 금액 로드", $("#entry-amount").value === "12,345", $("#entry-amount").value);
+    check("기존 결제 수단 로드", $("#entry-method").value === "테스트카드", $("#entry-method").value);
+    await fill("#entry-amount", "15,000");
+    await submit();
+    await waitForStatus("수정했어요.");
+    await waitFor(() => !$("#entry-modal").hidden === false, 2000, "팝업 닫기");
+
+    check("목록 수는 그대로(같은 ID 교체)", rowCount() === 1, String(rowCount()));
+    check("목록에 새 금액 표시", rowsText().includes("15,000원"), rowsText().slice(0, 120));
+    check("지출 지표 +15,000원", txt("#stat-expense") === won(baseExpense + 15000), txt("#stat-expense"));
+    check("잔액 -15,000원", txt("#stat-balance") === won(baseBalance - 15000), txt("#stat-balance"));
+    check("일별 합계 15,000원", txt("#day-total").includes("지출 15,000원"), txt("#day-total"));
+
+    await openEdit(0);
+    await fill("#entry-memo", "수정 메모");
+    await submit();
+    await waitForStatus("수정했어요.");
+    await waitFor(() => !$("#entry-modal").hidden === false, 2000, "팝업 닫기");
+    check("메모 수정 후에도 목록 수 유지", rowCount() === 1, String(rowCount()));
+    check("금액 유지", rowsText().includes("15,000원"), rowsText().slice(0, 120));
+    check("메모 우선 표시", rowsText().includes("수정 메모"), rowsText().slice(0, 120));
+
+    await reloadApp();
+    await selectDate("2026-12-30");
+    check("새로고침 후 12. 30. 1건 유지", rowCount() === 1, String(rowCount()));
+    check("새로고침 후 15,000원 유지", rowsText().includes("15,000원"), rowsText().slice(0, 120));
+    check("새로고침 후 메모 유지", rowsText().includes("수정 메모"), rowsText().slice(0, 120));
+    check("새로고침 후 지표 유지", txt("#stat-expense") === won(baseExpense + 15000) && txt("#stat-balance") === won(baseBalance - 15000), JSON.stringify(await stats()));
+  });
+
+  await caseRun("4. 수입 등록과 지출·수입 전환", async () => {
+    await selectDate("2026-12-31");
+    const beforeIncome = Number((await stats()).income.replace(/[^\d]/g, ""));
+    const beforeBalance = Number((await stats()).balance.replace(/[^\d]/g, ""));
+
+    await openAdd();
+    await click("#type-income");
+    check("수입에서 결제 수단·카테고리 칸 없음", $("#method-field").hidden && $("#category-field").hidden);
+    await fill("#entry-amount", "50,000");
+    await fill("#entry-memo", "테스트 수입");
+    await submit();
+    await waitForStatus("추가했어요");
+    await waitFor(() => !$("#entry-modal").hidden === false, 2000, "팝업 닫기");
+
+    check("수입 1건 추가", rowCount() === 1, String(rowCount()));
+    check("수입 금액·메모 표시", rowsText().includes("50,000원") && rowsText().includes("테스트 수입"), rowsText().slice(0, 120));
+    check("수입 행 보조 라벨 숨김", $("#day-items .day-item-meta").hidden, String($("#day-items .day-item-meta").hidden));
+    check("수입 지표 +50,000원", txt("#stat-income") === won(beforeIncome + 50000), txt("#stat-income"));
+    check("잔액 +50,000원", txt("#stat-balance") === won(beforeBalance + 50000), txt("#stat-balance"));
+
+    await selectDate("2026-12-30");
+    const beforeRows = rowCount();
+    const balanceBeforeExpense = Number((await stats()).balance.replace(/[^\d]/g, ""));
+    await openAdd();
+    await fill("#entry-amount", "7,000");
+    await fill("#entry-method", "전환수단");
+    await clickChip("leisure");
+    await fill("#entry-memo", "전환 메모");
+    await click("#type-income");
+    check("전환 시 금액·메모 유지", $("#entry-amount").value === "7,000" && $("#entry-memo").value === "전환 메모", $("#entry-amount").value + "/" + $("#entry-memo").value);
+    check("전환 시 결제 수단·카테고리 숨김", $("#method-field").hidden && $("#category-field").hidden);
+    await click("#type-expense");
+    check("지출 복귀 시 결제 수단·카테고리 복원", !$("#method-field").hidden && !$("#category-field").hidden);
+    check("금액·메모·수단 유지", $("#entry-amount").value === "7,000" && $("#entry-memo").value === "전환 메모" && $("#entry-method").value === "전환수단");
+    check("카테고리 선택 복원", $("#category-options .category-chip[data-category='leisure']").getAttribute("aria-pressed") === "true");
+    await submit();
+    await waitForStatus("추가했어요");
+    await waitFor(() => !$("#entry-modal").hidden === false, 2000, "팝업 닫기");
+
+    check("지출 1건 추가", rowCount() === beforeRows + 1, String(rowCount()) + " (기대 " + (beforeRows + 1) + ")");
+    check("전환 저장 값 표시", rowsText().includes("7,000원") && rowsText().includes("전환수단") && rowsText().includes("전환 메모"), rowsText().slice(0, 160));
+    check("지출 지표 +7,000원", txt("#stat-expense") === won(baseExpense + 15000 + 7000), txt("#stat-expense"));
+    check("잔액 -7,000원", txt("#stat-balance") === won(balanceBeforeExpense - 7000), txt("#stat-balance"));
+  });
+
+  await caseRun("5. 거래 삭제와 집계 반영", async () => {
+    await selectDate("2026-12-31");
+    const beforeIncome = Number((await stats()).income.replace(/[^\d]/g, ""));
+    const beforeBalance = Number((await stats()).balance.replace(/[^\d]/g, ""));
+    await openEdit(0);
+    await $("#delete-entry").click();
+    check("삭제 1차 클릭은 삭제하지 않음", $("#delete-entry").textContent.includes("한 번 더"), $("#delete-entry").textContent);
+    check("삭제 전 목록 유지", rowCount() === 1, String(rowCount()));
+    await $("#delete-entry").click();
+    await waitForStatus("삭제했어요.");
+    await waitFor(() => !$("#entry-modal").hidden === false, 2000, "팝업 닫기");
+
+    check("삭제 후 목록 0건", rowCount() === 0, String(rowCount()));
+    check("수입 지표 -50,000원", txt("#stat-income") === won(beforeIncome - 50000), txt("#stat-income"));
+    check("잔액 -50,000원", txt("#stat-balance") === won(beforeBalance - 50000), txt("#stat-balance"));
+    check("빈 날짜 안내", txt("#day-empty-message") === "이 날짜에는 기록이 없어요.", txt("#day-empty-message"));
+    check("일별 합계 숨김", $("#day-total").hidden, String($("#day-total").hidden));
+  });
+
+  await caseRun("6. 새로고침 이후 데이터 유지", async () => {
+    await reloadApp();
+    await selectDate("2026-12-30");
+    check("12. 30. 2건 유지", rowCount() === 2, String(rowCount()));
+    check("15,000원·수정 메모 유지", rowsText().includes("15,000원") && rowsText().includes("수정 메모"), rowsText().slice(0, 160));
+    check("7,000원·전환 메모 유지", rowsText().includes("7,000원") && rowsText().includes("전환 메모"), rowsText().slice(0, 200));
+    await selectDate("2026-12-31");
+    check("12. 31. 0건(삭제 반영)", rowCount() === 0, String(rowCount()));
+    check("삭제한 50,000원 수입 없음", !rowsText().includes("50,000원"), rowsText().slice(0, 120));
+    const finalStats = await stats();
+    check("최종 지표 일치", finalStats.income === won(Number(finalStats.income.replace(/[^\d]/g, ""))) && finalStats.expense === won(baseExpense + 15000 + 7000) && finalStats.balance === won(baseBalance - 15000 - 7000), JSON.stringify(finalStats));
+  });
+
+  await caseRun("7. 월 이동과 달력·목록·지표 동기화", async () => {
+    await selectDate("2026-12-30");
+    await click("#next-month");
+    await waitFor(() => $("#calendar-month").textContent.includes("2027년 1월"), 3000, "다음 달");
+    check("다음 달 표시", $("#calendar-month").textContent.includes("2027년 1월"), $("#calendar-month").textContent);
+    check("1월 지표", txt("#stat-income") === "1,000,000원" && txt("#stat-expense") === "30,000원" && txt("#stat-balance") === "970,000원", JSON.stringify(await stats()));
+    check("1월 달력 금액 표시", $("#calendar").textContent.includes("1,000,000") && $("#calendar").textContent.includes("30,000"), $("#calendar").textContent.replace(/\n/g, " ").slice(0, 160));
+    check("1월 선택일 목록 빈 안내", txt("#day-empty-message") === "이 날짜에는 기록이 없어요.", txt("#day-empty-message"));
+    check("1월 선택일은 30일 유지", $("#selected-date").textContent.includes("30"), $("#selected-date").textContent);
+
+    await click("#next-month");
+    await waitFor(() => $("#calendar-month").textContent.includes("2027년 2월"), 3000, "2월");
+    check("2월 표시", $("#calendar-month").textContent.includes("2027년 2월"), $("#calendar-month").textContent);
+    check("2월 지표 0원", txt("#stat-income") === "0원" && txt("#stat-expense") === "0원" && txt("#stat-balance") === "0원", JSON.stringify(await stats()));
+    check("2월 목록 빈 안내", txt("#day-empty-message") === "이 날짜에는 기록이 없어요.", txt("#day-empty-message"));
+    check("2월 달력에 1월 금액 없음", !($("#calendar").textContent.includes("1,000,000") || $("#calendar").textContent.includes("30,000")), $("#calendar").textContent.replace(/\n/g, " ").slice(0, 120));
+
+    await click("#prev-month");
+    await click("#prev-month");
+    await waitFor(() => $("#calendar-month").textContent.includes("2026년 12월"), 3000, "12월 복귀");
+    check("12월 복귀", $("#calendar-month").textContent.includes("2026년 12월"), $("#calendar-month").textContent);
+    check("지표 복구", txt("#stat-expense") === won(baseExpense + 15000 + 7000) && txt("#stat-balance") === won(baseBalance - 15000 - 7000), JSON.stringify(await stats()));
+    await selectDate("2026-12-30");
+    check("선택일 12. 30. 복귀", $("#selected-date").textContent.includes("30"), $("#selected-date").textContent);
+    check("12. 30. 목록 유지", rowCount() === 2, String(rowCount()));
+  });
+}
+
+async function responsive() {
+  const widths = [320, 390, 768, 1280];
+  for (const width of widths) {
+    const frameEl = document.createElement("iframe");
+    frameEl.style.width = width + "px";
+    frameEl.style.height = "900px";
+    frameEl.src = "/app/index.html";
+    document.body.appendChild(frameEl);
+    await new Promise((resolve) => frameEl.addEventListener("load", resolve, { once: true }));
+    const d = frameEl.contentDocument;
+    const w = frameEl.contentWindow;
+    const ready = waitFor(() => d.getElementById("stat-income").textContent.trim() !== "—", 8000, "폭 " + width + " 앱 준비");
+    await ready;
+    d.getElementById("open-popup").click();
+    await waitFor(() => !d.getElementById("entry-modal").hidden, 3000, "폭 " + width + " 팝업");
+    d.getElementById("save-entry").click();
+    await waitFor(() => !d.getElementById("amount-error").hidden, 3000, "폭 " + width + " 오류");
+
+    const overflow = d.documentElement.scrollWidth - d.documentElement.clientWidth;
+    const modal = d.querySelector(".modal-box").getBoundingClientRect();
+    const save = d.getElementById("save-entry").getBoundingClientRect();
+    const cancel = d.getElementById("cancel-edit").getBoundingClientRect();
+    const error = d.getElementById("amount-error");
+    check(width + "px 필드 오류 표시", !d.getElementById("amount-error").hidden && !d.getElementById("method-error").hidden && !d.getElementById("category-error").hidden);
+    check(width + "px 가로 넘침 없음", overflow <= 1, "overflow=" + overflow);
+    check(width + "px 팝업 뷰포트 안", modal.left >= -1 && modal.right <= w.innerWidth + 1, JSON.stringify({ left: modal.left, right: modal.right, vw: w.innerWidth }));
+    check(width + "px 주요 버튼 접근 가능", save.bottom > 0 && cancel.bottom > 0 && save.right <= w.innerWidth + 1 && cancel.right <= w.innerWidth + 1, JSON.stringify({ save: [save.left, save.right], cancel: [cancel.left, cancel.right] }));
+    check(width + "px 오류 문구 잘림 없음", error.scrollWidth <= error.clientWidth + 1, error.scrollWidth + "/" + error.clientWidth);
+    check(width + "px 거래 목록 표시", d.querySelectorAll("#day-items .day-item").length > 0 && d.getElementById("day-items").textContent.trim().length > 0, String(d.querySelectorAll("#day-items .day-item").length));
+    check(width + "px 달력 넘침 없음", d.getElementById("calendar").scrollWidth <= d.getElementById("calendar").clientWidth + 1);
+    if (width === 320) {
+      const day = d.querySelector('#calendar [data-date="2026-12-29"]');
+      check("320px 달력 금액 대신 부호", day && (day.textContent.includes("+") || day.textContent.includes("-")), day ? day.textContent.replace(/\n/g, " ") : "없음");
+    }
+    frameEl.remove();
+  }
+}
+
+async function saveFailure() {
+  await caseRun("S. 서버 저장 실패 시 입력값·선택 유지", async () => {
+    await selectDate("2026-12-30");
+    const before = rowCount();
+    await openAdd();
+    await fill("#entry-amount", "12,345");
+    await fill("#entry-method", "서버실패카드");
+    await clickChip("food");
+    await submit();
+    await waitFor(() => txt("#form-status").includes("저장하지 못했어요"), 6000, "저장 실패 안내");
+    check("상태 영역 저장 실패 안내", txt("#form-status").includes("저장하지 못했어요"), txt("#form-status"));
+    check("상단 요약은 비어 있음", $("#form-error").hidden, $("#form-error").hidden);
+    check("필드 오류 없음", $("#amount-error").hidden && $("#method-error").hidden && $("#category-error").hidden);
+    check("팝업 유지", !$("#entry-modal").hidden);
+    check("금액·수단·카테고리 유지", $("#entry-amount").value === "12,345" && $("#entry-method").value === "서버실패카드" && $("#category-options .category-chip[data-category='food']").getAttribute("aria-pressed") === "true");
+    check("목록 수 유지", rowCount() === before, String(rowCount()));
+    check("상태 문구와 요약 중복 없음", !txt("#form-error").includes("저장하지 못했어요"));
+  });
+}
+
+(async () => {
+  try {
+    await frameReady();
+    out.textContent += "iframe: " + frame.contentWindow.location.href + "\n";
+    await frameReady();
+    if (MODE === "savefail") {
+      await saveFailure();
+    } else {
+      await core();
+      await responsive();
+    }
+  } catch (error) {
+    check("실행 예외", false, error.message);
+  }
+  const failed = results.filter((result) => !result.pass);
+  document.getElementById("summary").textContent = (results.length - failed.length) + "/" + results.length + " 통과" + (failed.length ? " · 실패 " + failed.length : "");
+  out.textContent += "\n" + (results.length - failed.length) + "/" + results.length + " 통과\n";
+  if (failed.length) {
+    out.textContent += "\n실패:\n" + failed.map((result) => "- " + result.name + " :: " + result.detail).join("\n") + "\n";
+  }
+})();
+</script>
+</body>
+</html>

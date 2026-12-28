@@ -74,6 +74,10 @@
     font-size: 13px;
     color: var(--muted);
   }
+  .hint[data-kind="error"] {
+    color: var(--danger);
+    font-weight: 600;
+  }
   .ghost-button {
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -374,6 +378,7 @@
     font-weight: 700;
     color: var(--muted);
   }
+  .field > label, .field-label { font-size: 13px; font-weight: 700; color: var(--muted); }
   .field input, .field textarea {
     width: 100%;
     min-height: 44px;
@@ -384,6 +389,10 @@
     color: var(--ink);
     font-size: 15px;
     font-weight: 400;
+  }
+  .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+    border-color: var(--danger);
+    background: #fff8f7;
   }
   .field textarea {
     min-height: 90px;
@@ -446,6 +455,14 @@
   .category-chip[data-category="housing_fixed"] { --cat-color: #b07d3a; --cat-soft: #f7efe2; }
   .category-chip[data-category="other"] { --cat-color: #6b7280; --cat-soft: #eef0f2; }
   .field-required { color: var(--danger); font-size: 11px; font-weight: 700; }
+  .field-error {
+    margin: 0;
+    color: var(--danger);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .field-error[hidden] { display: none; }
   .form-error {
     margin-top: 14px;
     padding: 10px 12px;
@@ -726,12 +743,21 @@
     <div class="modal-body">
       <form id="entry-form" novalidate>
         <div class="form-grid">
-          <label class="field span-2"><span>금액</span><input id="entry-amount" type="text" inputmode="numeric" placeholder="예: 14,900" autocomplete="off" required></label>
-          <div class="field span-2 category-field" id="category-field">
-            <span class="field-label">카테고리 <span class="field-required">필수</span></span>
-            <div id="category-options" class="category-options" role="group" aria-label="지출 카테고리"></div>
+          <div class="field span-2">
+            <label for="entry-amount">금액</label>
+            <input id="entry-amount" type="text" inputmode="numeric" placeholder="예: 14,900" autocomplete="off" required aria-describedby="amount-error">
+            <p id="amount-error" class="field-error" role="alert" hidden></p>
           </div>
-          <label class="field span-2" id="method-field"><span>결제 수단</span><input id="entry-method" type="text" placeholder="예: 카카오페이머니" autocomplete="off" required></label>
+          <div class="field span-2 category-field" id="category-field">
+            <span id="category-label" class="field-label">카테고리 <span class="field-required">필수</span></span>
+            <div id="category-options" class="category-options" role="group" aria-label="지출 카테고리" aria-describedby="category-error" tabindex="-1"></div>
+            <p id="category-error" class="field-error" role="alert" hidden></p>
+          </div>
+          <div class="field span-2" id="method-field">
+            <label for="entry-method">결제 수단</label>
+            <input id="entry-method" type="text" placeholder="예: 카카오페이머니" autocomplete="off" required aria-describedby="method-error">
+            <p id="method-error" class="field-error" role="alert" hidden></p>
+          </div>
           <label class="field span-2"><span>메모</span><textarea id="entry-memo" rows="3" placeholder="선택 입력"></textarea></label>
         </div>
         <p id="form-error" class="form-error" role="alert" hidden></p>
@@ -1023,8 +1049,17 @@
     }
     byId("calendar-month").textContent = viewYear + "년 " + (viewMonth + 1) + "월";
     var prefix = viewYear + "-" + pad2(viewMonth + 1);
-    var monthItems = entriesForMonth(viewYear, viewMonth);
-    byId("month-summary").textContent = monthItems.length ? "" : "이 달에는 기록이 없어요.";
+    var failed = Boolean(loadError);
+    var monthItems = failed ? [] : entriesForMonth(viewYear, viewMonth);
+    var summary = byId("month-summary");
+    if (failed) {
+      summary.textContent = "거래 정보를 불러오지 못했어요. 금액을 표시할 수 없어요.";
+      summary.setAttribute("data-kind", "error");
+    } else {
+      summary.textContent = monthItems.length ? "" : "이 달에는 기록이 없어요.";
+      summary.removeAttribute("data-kind");
+    }
+    byId("calendar").setAttribute("aria-label", failed ? "월별 기록 달력, 거래 정보를 불러오지 못한 상태" : "월별 기록 달력");
 
     var startOffset = new Date(viewYear, viewMonth, 1).getDay();
     var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -1038,7 +1073,7 @@
 
     for (var day = 1; day <= daysInMonth; day += 1) {
       var iso = prefix + "-" + pad2(day);
-      var items = budget.filter(function (entry) {
+      var items = failed ? [] : budget.filter(function (entry) {
         return entry.date === iso;
       });
       var income = 0;
@@ -1061,7 +1096,7 @@
         classes.push("today");
       }
       var label = viewYear + "년 " + (viewMonth + 1) + "월 " + day + "일";
-      if (items.length > 0) {
+      if (!failed && items.length > 0) {
         label += ", ";
         if (income > 0) {
           label += "수입 " + formatKRW(income) + ", ";
@@ -1069,7 +1104,7 @@
         if (expense > 0) {
           label += "지출 " + formatKRW(expense);
         }
-      } else {
+      } else if (!failed) {
         label += ", 기록 없음";
       }
       var lines = "";
@@ -1238,12 +1273,92 @@
     byId("open-popup").disabled = false;
   }
 
+  var fieldErrors = { amount: "", method: "", category: "" };
+
+  function setFieldError(field, message) {
+    fieldErrors[field] = message || "";
+    var error = byId(field + "-error");
+    error.textContent = fieldErrors[field];
+    error.hidden = !fieldErrors[field];
+    if (field === "category") {
+      byId("category-options").setAttribute("aria-invalid", fieldErrors[field] ? "true" : "false");
+    } else {
+      var input = byId(field === "method" ? "entry-method" : "entry-amount");
+      input.setAttribute("aria-invalid", fieldErrors[field] ? "true" : "false");
+    }
+  }
+
+  function fieldErrorCount() {
+    return Object.keys(fieldErrors).filter(function (field) { return fieldErrors[field] !== ""; }).length;
+  }
+
+  function syncFormErrorSummary() {
+    if (fieldErrorCount() === 0) {
+      setFormError("");
+    }
+  }
+
+  function clearFieldErrors() {
+    setFieldError("amount", "");
+    setFieldError("method", "");
+    setFieldError("category", "");
+    setFormError("");
+  }
+
+  function focusFirstFieldError() {
+    if (fieldErrors.amount) {
+      byId("entry-amount").focus();
+      return;
+    }
+    if (fieldErrors.category) {
+      var chip = byId("category-options").querySelector(".category-chip");
+      if (chip) {
+        chip.focus();
+      } else {
+        byId("category-options").focus();
+      }
+      return;
+    }
+    if (fieldErrors.method) {
+      byId("entry-method").focus();
+      return;
+    }
+  }
+
+  function validateEntryForm() {
+    var amountResult = parseAmountInput(byId("entry-amount").value);
+    var method = byId("entry-method").value.trim();
+    var category = currentType === "expense" ? selectedCategory() : "";
+    var errors = { amount: "", method: "", category: "" };
+    if (!amountResult.ok) {
+      errors.amount = amountResult.message;
+    }
+    if (currentType === "expense" && method === "") {
+      errors.method = "결제 수단을 입력해 주세요.";
+    }
+    if (currentType === "expense" && !category) {
+      errors.category = "카테고리를 선택해 주세요.";
+    }
+    return {
+      errors: errors,
+      amountResult: amountResult,
+      method: method,
+      memo: byId("entry-memo").value.trim(),
+      category: category
+    };
+  }
+
   function applyTypeUI(type) {
     currentType = type === "income" ? "income" : "expense";
     byId("type-expense").setAttribute("aria-pressed", String(currentType === "expense"));
     byId("type-income").setAttribute("aria-pressed", String(currentType === "income"));
     byId("method-field").hidden = currentType !== "expense";
     byId("category-field").hidden = currentType !== "expense";
+    if (currentType === "income") {
+      setFieldError("method", "");
+      setFieldError("category", "");
+      syncFormErrorSummary();
+    }
   }
 
   function resetEntryForm() {
@@ -1251,7 +1366,7 @@
     byId("entry-method").value = "";
     byId("entry-memo").value = "";
     setCategory("");
-    setFormError("");
+    clearFieldErrors();
     setFormStatus("");
   }
 
@@ -1303,7 +1418,6 @@
     byId("save-entry").textContent = "추가";
     byId("delete-entry").hidden = true;
     byId("delete-entry").textContent = "삭제";
-    setFormError("");
     setFormStatus("");
     byId("entry-modal").hidden = false;
     document.body.classList.add("modal-open");
@@ -1329,7 +1443,7 @@
     byId("save-entry").textContent = "수정 저장";
     byId("delete-entry").hidden = false;
     byId("delete-entry").textContent = "삭제";
-    setFormError("");
+    clearFieldErrors();
     setFormStatus("");
     byId("entry-modal").hidden = false;
     document.body.classList.add("modal-open");
@@ -1462,40 +1576,32 @@
       return;
     }
     if (loadError) {
-      setFormError("데이터를 불러오지 못했어요. 다시 시도한 뒤 저장해요.");
+      setFormStatus("데이터를 불러오지 못했어요. 다시 시도한 뒤 저장해요.", "error");
       return;
     }
 
-    var amountResult = parseAmountInput(byId("entry-amount").value);
-    var method = byId("entry-method").value.trim();
-    var memo = byId("entry-memo").value.trim();
-    var category = currentType === "expense" ? selectedCategory() : "";
-    var problems = [];
-    if (!amountResult.ok) {
-      problems.push(amountResult.message);
-    }
-    if (currentType === "expense" && method === "") {
-      problems.push("결제 수단을 입력해 주세요.");
-    }
-    if (currentType === "expense" && !category) {
-      problems.push("카테고리를 선택해 주세요.");
-    }
-
-    if (problems.length > 0) {
-      setFormError("저장하지 않았어요. " + problems.join(" "));
+    var checked = validateEntryForm();
+    setFieldError("amount", checked.errors.amount);
+    setFieldError("method", checked.errors.method);
+    setFieldError("category", checked.errors.category);
+    if (fieldErrorCount() > 0) {
+      setFormError("저장하지 않았어요.");
+      setFormStatus("");
+      focusFirstFieldError();
       return;
     }
+    setFormError("");
 
     var entry = {
       id: editingId || makeId(),
       date: selectedDate,
-      amount: amountResult.value,
+      amount: checked.amountResult.value,
       type: currentType,
-      memo: memo
+      memo: checked.memo
     };
     if (currentType === "expense") {
-      entry.payment_method = method;
-      entry.category = category;
+      entry.payment_method = checked.method;
+      entry.category = checked.category;
     }
 
     var base = budget.slice();
@@ -1558,8 +1664,8 @@
         byId("delete-entry").disabled = false;
         byId("save-entry").textContent = wasEdit ? "수정 저장" : "추가";
         byId("save-entry").removeAttribute("aria-busy");
+        clearFieldErrors();
         setFormStatus("다른 곳에서 먼저 저장됐어요. 새로고침한 뒤 다시 시도해요.", "error");
-        setFormError("저장하지 못했어요. 다른 곳에서 먼저 저장됐어요.");
         renderAll();
         return;
       }
@@ -1570,15 +1676,15 @@
       byId("delete-entry").disabled = false;
       byId("save-entry").textContent = wasEdit ? "수정 저장" : "추가";
       byId("save-entry").removeAttribute("aria-busy");
-      setFormStatus("저장하지 못했어요. 입력값은 그대로예요.", "error");
-      setFormError("저장하지 못했어요. " + (error && error.message ? error.message : "서버 응답을 확인해요."));
+      clearFieldErrors();
+      setFormStatus("저장하지 못했어요. 입력값은 그대로예요." + (error && error.message ? " " + error.message : ""), "error");
       renderAll();
     }
   }
 
   async function confirmDelete() {
     if (loadError) {
-      setFormError("데이터를 불러오지 못했어요. 다시 시도한 뒤 삭제해요.");
+      setFormStatus("데이터를 불러오지 못했어요. 다시 시도한 뒤 삭제해요.", "error");
       return;
     }
     var entry = editingId ? budget.find(function (item) { return item.id === editingId; }) : null;
@@ -1619,9 +1725,10 @@
           budget = before;
         }
         setFormStatus("다른 곳에서 먼저 저장됐어요. 새로고침한 뒤 다시 시도해요.", "error");
-        setFormError("삭제하지 못했어요. 다른 곳에서 먼저 저장됐어요.");
+        setFormError("");
       } else {
-        setFormError("삭제하지 못했어요. " + (error && error.message ? error.message : "서버 응답을 확인해요."));
+        clearFieldErrors();
+        setFormStatus("삭제하지 못했어요. " + (error && error.message ? error.message : "서버 응답을 확인해요."), "error");
       }
       renderAll();
     });
@@ -1665,12 +1772,23 @@
   byId("type-expense").addEventListener("click", function () { applyTypeUI("expense"); });
   byId("type-income").addEventListener("click", function () { applyTypeUI("income"); });
 
+  byId("entry-amount").addEventListener("input", function () {
+    setFieldError("amount", "");
+    syncFormErrorSummary();
+  });
+  byId("entry-method").addEventListener("input", function () {
+    setFieldError("method", "");
+    syncFormErrorSummary();
+  });
+
   byId("category-options").addEventListener("click", function (event) {
     var button = event.target.closest("[data-category]");
     if (!button) {
       return;
     }
     setCategory(button.dataset.category);
+    setFieldError("category", "");
+    syncFormErrorSummary();
   });
 
   byId("prev-month").addEventListener("click", function () { shiftMonth(-1); });
