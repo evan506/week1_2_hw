@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결제 문자 이미지로 가계부 만들기</title>
+<style>
+  :root {
+    --ink: #1b1f24;
+    --line: #dfe3e8;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f5f8b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+  }
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: 28px;
+    line-height: 1.35;
+  }
+  .lead {
+    margin: 0;
+    font-size: 17px;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 19px;
+  }
+  p { margin: 0; }
+  p + p { margin-top: 8px; }
+  .key-numbers {
+    margin: 16px 0 0;
+    padding-left: 20px;
+  }
+  .key-numbers li { margin-top: 4px; }
+  .key-numbers strong { color: var(--accent); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 13px;
+    color: var(--ink);
+    padding-bottom: 8px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 14px;
+  }
+  thead th {
+    border-bottom: 2px solid var(--ink);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    main { padding: 32px 16px 56px; }
+    h1 { font-size: 23px; }
+    section { padding: 18px; }
+    th, td { font-size: 13px; padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">주제 페이지</p>
+    <h1>결제 문자 이미지로 가계부 만들기</h1>
+    <p class="lead">가상 결제 문자 이미지를 보관함에 최대 10장 업로드하고 ‘추출’을 누르면 결제 금액·구매처·상품명·결제 일시·결제 수단 5개 지표가 나오고, 사용자가 승인한 항목만 budget.json에 반영된 뒤 웹앱 현황 화면에서 확인할 수 있어요.</p>
+    <ol class="key-numbers">
+      <li><strong>5</strong>개 지표 — 결제 금액·구매처·상품명·결제 일시·결제 수단</li>
+      <li>최대 <strong>10</strong>장 — 보관함 업로드와 한 장씩 처리</li>
+      <li>주 <strong>30분</strong> — 지금은 결제 문자를 보며 csv에 옮겨 적는 데 쓰는 시간</li>
+    </ol>
+  </header>
+
+  <section>
+    <h2>1. 사용자</h2>
+    <p>강신욱은 AX 컨설턴트 교육생이에요. 지금은 결제 문자를 보며 csv에 옮겨 적고 주 30분을 쓰고 있어요.</p>
+  </section>
+
+  <section>
+    <h2>2. 목적</h2>
+    <p>결제 문자 이미지에서 결제 정보를 뽑아 가계부에 반영하는 일을 AI로 자동화하는 것이 목적이에요.</p>
+  </section>
+
+  <section>
+    <h2>3. 입력</h2>
+    <p>결제 문자 이미지가 입력으로 들어와요. 보관함에 한 장씩 최대 10개까지 업로드하고 ‘추출’을 누르면 5개 지표(결제 금액·구매처·상품명·결제 일시·결제 수단)를 뽑아 줘요. 입력은 가상 자료예요.</p>
+  </section>
+
+  <section>
+    <h2>4. 출력</h2>
+    <p>처리 단위는 이미지 한 장이에요. 웹앱의 현황 화면에서 추출한 5개 지표를 확인 팝업으로 보여 주고, 사용자가 승인한 항목만 budget.json에 업데이트한 뒤 현황을 보여 줘요.</p>
+    <p>출력에는 CSV 내보내기·정렬·필터·월간 누적 현황·사용 그래프도 포함해요.</p>
+  </section>
+
+  <section>
+    <h2>5. 제약조건</h2>
+    <p>이미지 업로드는 한 번에 한 장씩, 최대 10개까지 할 수 있어요. 처리도 한 장씩 하고, 추출을 누르면 5개 지표를 뽑고, 이미 저장되어 있는 중복 데이터는 제외하고 업데이트해요. 실제 카드·은행 연동과 기존 가계부 앱 자동 동기화는 하지 않아요.</p>
+  </section>
+
+  <section>
+    <h2>6. 성공 기준</h2>
+    <table>
+      <caption>사용자가 정한 두 가지 성공 기준과 목표 값이에요.</caption>
+      <thead>
+        <tr>
+          <th scope="col">지표</th>
+          <th scope="col">목표 값</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5개 지표를 정확히 처리하는지</td>
+          <td>100%</td>
+        </tr>
+        <tr>
+          <td>budget.json에 정확히 업데이트하는지</td>
+          <td>100%</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>7. 제외 범위</h2>
+    <table>
+      <caption>이번 주에 하지 않는 항목이에요.</caption>
+      <thead>
+        <tr>
+          <th scope="col">제외 항목</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>실제 카드·은행 연동과 기존 가계부 앱 자동 동기화는 이번 주에 하지 않아요.</td>
+        </tr>
+        <tr>
+          <td>최대 10장 일괄 처리(여러 장을 한 번에 추출·승인·반영)는 하지 않아요.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>별첨</h2>
+    <p>예시는 “2026-12-20 18:30, 스타벅스 강남점, 5,800원, 카페 음료” 같은 정보가 보이는 결제 승인 문자 이미지예요. 실제 개인정보나 카드번호는 넣지 않아요.</p>
+  </section>
+</main>
+</body>
+</html>

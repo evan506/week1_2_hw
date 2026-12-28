@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+._*
+
+# 솔라웍스 실행 기록 (agents/는 에이전트 정의라 남김)
+.solar-work/*
+!.solar-work/agents/
+
+# 백업·임시 파일
+*.bak
+*.bak.*
+*.tmp
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+
+# 비밀값
+.env
+.env.*
+!.env.example
+*.mp4
+*.mov
+
+# 토큰
+.cred
+github-publish/
+
+# 수업 자료와 결제 내역
+sample/
+budget.json

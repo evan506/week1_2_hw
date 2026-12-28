@@ -1,0 +1,3579 @@
+{
+  "generated_at": "2026-12-26T01:09:44.174600+09:00",
+  "mode": "real",
+  "port": 8770,
+  "rows": [
+    {
+      "id": "0",
+      "split": "train",
+      "expected": {
+        "결제 금액": "7300",
+        "구매처": "Google",
+        "상품명": "Google One",
+        "결제 일시": "2026-11-30 18:51",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "7300",
+        "구매처": "Google",
+        "상품명": "Google One",
+        "결제 일시": "2026-11-30 18:51",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "7300",
+        "구매처": "Google",
+        "상품명": "Google One",
+        "결제 일시": "2026-11-30 18:51",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1171,
+      "composite": {
+        "결제 금액": "7300",
+        "구매처": "Google",
+        "상품명": "Google One",
+        "결제 일시": "2026-11-30 18:51",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": true,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "1",
+      "split": "train",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 705,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액",
+        "구매처",
+        "상품명",
+        "결제 일시",
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "2",
+      "split": "train",
+      "expected": {
+        "결제 금액": "25200",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-12-18 07:02",
+        "결제 수단": "KB국민카드"
+      },
+      "rule": {
+        "결제 금액": "25200",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-12-18 07:02",
+        "결제 수단": "KB국민카드"
+      },
+      "api": {
+        "결제 금액": "25200",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-12-18 07:02",
+        "결제 수단": "KB국민카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 2953,
+      "composite": {
+        "결제 금액": "25200",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-12-18 07:02",
+        "결제 수단": "KB국민카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "3",
+      "split": "train",
+      "expected": {
+        "결제 금액": "35100",
+        "구매처": "소담분식",
+        "상품명": "참치김밥, 라면",
+        "결제 일시": "2026-12-06 03:03",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "35100",
+        "구매처": "소담분식",
+        "상품명": "참치김밥, 라면",
+        "결제 일시": "2026-12-06 03:03",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "35100",
+        "구매처": "소담분식",
+        "상품명": "참치김밥, 라면",
+        "결제 일시": "2026-12-06 03:03",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 887,
+      "composite": {
+        "결제 금액": "35100",
+        "구매처": "소담분식",
+        "상품명": "참치김밥, 라면",
+        "결제 일시": "2026-12-06 03:03",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "4",
+      "split": "train",
+      "expected": {
+        "결제 금액": "25600",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-12-17 23:04",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "25600",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-12-17 23:04",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "25600",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-12-17 23:04",
+        "결제 수단": "판독 불가"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1091,
+      "composite": {
+        "결제 금액": "25600",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-12-17 23:04",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "5",
+      "split": "train",
+      "expected": {
+        "결제 금액": "15500",
+        "구매처": "소담분식",
+        "상품명": "떡볶이 + 순대",
+        "결제 일시": "2026-12-11 14:05",
+        "결제 수단": "네이버페이 머니"
+      },
+      "rule": {
+        "결제 금액": "15500",
+        "구매처": "소담분식",
+        "상품명": "떡볶이 + 순대",
+        "결제 일시": "2026-12-11 14:05",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api": {
+        "결제 금액": "15500",
+        "구매처": "소담분식",
+        "상품명": "떡볶이 + 순대",
+        "결제 일시": "2026-12-11 14:05",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 904,
+      "composite": {
+        "결제 금액": "15500",
+        "구매처": "소담분식",
+        "상품명": "떡볶이 + 순대",
+        "결제 일시": "2026-12-11 14:05",
+        "결제 수단": "네이버페이 머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "6",
+      "split": "train",
+      "expected": {
+        "결제 금액": "13900",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-12-19 20:06",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "13900",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-12-19 20:06",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "13900",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-12-19 20:06",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 981,
+      "composite": {
+        "결제 금액": "13900",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-12-19 20:06",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": true,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "7",
+      "split": "train",
+      "expected": {
+        "결제 금액": "2500",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "2026-12-11 17:07",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "2500",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "2026-12-11 17:07",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "2500",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "2026-12-11 17:07",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1028,
+      "composite": {
+        "결제 금액": "2500",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "2026-12-11 17:07",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "8",
+      "split": "train",
+      "expected": {
+        "결제 금액": "17200",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-11-01 16:08",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "17200",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-11-01 16:08",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "17200",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-11-01 16:08",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1212,
+      "composite": {
+        "결제 금액": "17200",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-11-01 16:08",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "9",
+      "split": "train",
+      "expected": {
+        "결제 금액": "3700",
+        "구매처": "새봄문고",
+        "상품명": "파이썬 입문",
+        "결제 일시": "2026-10-03 20:09",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "3700",
+        "구매처": "새봄문고",
+        "상품명": "파이썬 입문",
+        "결제 일시": "2026-10-03 20:09",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "3700",
+        "구매처": "새봄문고",
+        "상품명": "파이썬 입문",
+        "결제 일시": "2026-10-03 20:09",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1021,
+      "composite": {
+        "결제 금액": "3700",
+        "구매처": "새봄문고",
+        "상품명": "파이썬 입문",
+        "결제 일시": "2026-10-03 20:09",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "10",
+      "split": "train",
+      "expected": {
+        "결제 금액": "23900",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "",
+        "결제 수단": "삼성카드"
+      },
+      "rule": {
+        "결제 금액": "23900",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "",
+        "결제 수단": "삼성카드"
+      },
+      "api": {
+        "결제 금액": "23900",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "",
+        "결제 수단": "삼성카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 966,
+      "composite": {
+        "결제 금액": "23900",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "",
+        "결제 수단": "삼성카드"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 일시"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "11",
+      "split": "train",
+      "expected": {
+        "결제 금액": "33000",
+        "구매처": "",
+        "상품명": "Notion Plus",
+        "결제 일시": "2026-10-07 09:11",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "33000",
+        "구매처": "",
+        "상품명": "Notion Plus",
+        "결제 일시": "2026-10-07 09:11",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "33000",
+        "구매처": "■■■",
+        "상품명": "Notion Plus",
+        "결제 일시": "2026-10-07 09:11",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1479,
+      "composite": {
+        "결제 금액": "33000",
+        "구매처": "",
+        "상품명": "Notion Plus",
+        "결제 일시": "2026-10-07 09:11",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "구매처"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "12",
+      "split": "train",
+      "expected": {
+        "결제 금액": "12300",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-12-08 22:12",
+        "결제 수단": "삼성카드"
+      },
+      "rule": {
+        "결제 금액": "12300",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-12-08 22:12",
+        "결제 수단": "삼성카드"
+      },
+      "api": {
+        "결제 금액": "12300",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-12-08 22:12",
+        "결제 수단": "삼성카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 807,
+      "composite": {
+        "결제 금액": "12300",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-12-08 22:12",
+        "결제 수단": "삼성카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "13",
+      "split": "train",
+      "expected": {
+        "결제 금액": "37400",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-11-26 08:13",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "37400",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-11-26 08:13",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "37400",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-11-26 08:13",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 971,
+      "composite": {
+        "결제 금액": "37400",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-11-26 08:13",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "14",
+      "split": "train",
+      "expected": {
+        "결제 금액": "8800",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-13 05:14",
+        "결제 수단": "신한카드"
+      },
+      "rule": {
+        "결제 금액": "8800",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-13 05:14",
+        "결제 수단": "신한카드"
+      },
+      "api": {
+        "결제 금액": "8800",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-13 05:14",
+        "결제 수단": "신한카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1141,
+      "composite": {
+        "결제 금액": "8800",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-13 05:14",
+        "결제 수단": "신한카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "15",
+      "split": "train",
+      "expected": {
+        "결제 금액": "16700",
+        "구매처": "모퉁이커피",
+        "상품명": "아메리카노 2잔",
+        "결제 일시": "2026-12-21 05:15",
+        "결제 수단": "KB국민카드"
+      },
+      "rule": {
+        "결제 금액": "16700",
+        "구매처": "모퉁이커피",
+        "상품명": "아메리카노 2잔",
+        "결제 일시": "2026-12-21 05:15",
+        "결제 수단": "KB국민카드"
+      },
+      "api": {
+        "결제 금액": "16700",
+        "구매처": "모퉁이커피",
+        "상품명": "아메리카노 2잔",
+        "결제 일시": "2026-12-21 05:15",
+        "결제 수단": "KB국민카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 926,
+      "composite": {
+        "결제 금액": "16700",
+        "구매처": "모퉁이커피",
+        "상품명": "아메리카노 2잔",
+        "결제 일시": "2026-12-21 05:15",
+        "결제 수단": "KB국민카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "16",
+      "split": "train",
+      "expected": {
+        "결제 금액": "10500",
+        "구매처": "Google",
+        "상품명": "",
+        "결제 일시": "2026-10-02 13:16",
+        "결제 수단": "신한카드"
+      },
+      "rule": {
+        "결제 금액": "10500",
+        "구매처": "Google",
+        "상품명": "",
+        "결제 일시": "2026-10-02 13:16",
+        "결제 수단": "신한카드"
+      },
+      "api": {
+        "결제 금액": "10500",
+        "구매처": "Google",
+        "상품명": "",
+        "결제 일시": "2026-10-02 13:16",
+        "결제 수단": "신한카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1298,
+      "composite": {
+        "결제 금액": "10500",
+        "구매처": "Google",
+        "상품명": "",
+        "결제 일시": "2026-10-02 13:16",
+        "결제 수단": "신한카드"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "상품명"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "17",
+      "split": "train",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 841,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_api_not_payment",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액",
+        "구매처",
+        "상품명",
+        "결제 일시",
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "18",
+      "split": "train",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-17 04:18",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-17 04:18",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-17 04:18",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 791,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-17 04:18",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "19",
+      "split": "train",
+      "expected": {
+        "결제 금액": "4000",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "2026-10-26 16:19",
+        "결제 수단": "KB국민카드"
+      },
+      "rule": {
+        "결제 금액": "4000",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "2026-10-26 16:19",
+        "결제 수단": "KB국민카드"
+      },
+      "api": {
+        "결제 금액": "4000",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "2026-10-26 16:19",
+        "결제 수단": "KB국민카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 859,
+      "composite": {
+        "결제 금액": "4000",
+        "구매처": "달빛베이커리",
+        "상품명": "딸기 케이크 1호",
+        "결제 일시": "2026-10-26 16:19",
+        "결제 수단": "KB국민카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "20",
+      "split": "train",
+      "expected": {
+        "결제 금액": "24100",
+        "구매처": "바른세탁",
+        "상품명": "셔츠 세탁",
+        "결제 일시": "2026-12-05 02:20",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "24100",
+        "구매처": "바른세탁",
+        "상품명": "셔츠 세탁",
+        "결제 일시": "2026-12-05 02:20",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "24100",
+        "구매처": "바른세탁",
+        "상품명": "셔츠 세탁",
+        "결제 일시": "2026-12-05 02:20",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1290,
+      "composite": {
+        "결제 금액": "24100",
+        "구매처": "바른세탁",
+        "상품명": "셔츠 세탁",
+        "결제 일시": "2026-12-05 02:20",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "21",
+      "split": "train",
+      "expected": {
+        "결제 금액": "24100",
+        "구매처": "",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-10-24 09:21",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "24100",
+        "구매처": "",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-10-24 09:21",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "24100",
+        "구매처": "ChatGPT Plus",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-10-24 09:21",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1545,
+      "composite": {
+        "결제 금액": "24100",
+        "구매처": "ChatGPT Plus",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-10-24 09:21",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule+api",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "구매처"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [
+        "구매처"
+      ],
+      "row_pass": false,
+      "expected_only_pass": true
+    },
+    {
+      "id": "22",
+      "split": "train",
+      "expected": {
+        "결제 금액": "30500",
+        "구매처": "바른세탁",
+        "상품명": "셔츠 세탁",
+        "결제 일시": "2026-12-04 07:22",
+        "결제 수단": "신한카드"
+      },
+      "rule": {
+        "결제 금액": "30500",
+        "구매처": "바른세탁",
+        "상품명": "셔츠 세탁",
+        "결제 일시": "2026-12-04 07:22",
+        "결제 수단": "신한카드"
+      },
+      "api": {
+        "결제 금액": "30500",
+        "구매처": "바른세탁",
+        "상품명": "셔츠 세탁",
+        "결제 일시": "2026-12-04 07:22",
+        "결제 수단": "신한카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1022,
+      "composite": {
+        "결제 금액": "30500",
+        "구매처": "바른세탁",
+        "상품명": "셔츠 세탁",
+        "결제 일시": "2026-12-04 07:22",
+        "결제 수단": "신한카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "23",
+      "split": "train",
+      "expected": {
+        "결제 금액": "25400",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-11-17 23:23",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "25400",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-11-17 23:23",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "25400",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-11-17 23:23",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1025,
+      "composite": {
+        "결제 금액": "25400",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-11-17 23:23",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule",
+      "has_mask": true,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "24",
+      "split": "train",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 985,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액",
+        "구매처",
+        "상품명",
+        "결제 일시",
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "25",
+      "split": "train",
+      "expected": {
+        "결제 금액": "11700",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-10-18 17:25",
+        "결제 수단": "신한카드"
+      },
+      "rule": {
+        "결제 금액": "11700",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-10-18 17:25",
+        "결제 수단": "신한카드"
+      },
+      "api": {
+        "결제 금액": "11700",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-10-18 17:25",
+        "결제 수단": "신한카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 983,
+      "composite": {
+        "결제 금액": "11700",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-10-18 17:25",
+        "결제 수단": "신한카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "26",
+      "split": "train",
+      "expected": {
+        "결제 금액": "15800",
+        "구매처": "Google",
+        "상품명": "",
+        "결제 일시": "2026-10-08 10:26",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "15800",
+        "구매처": "Google",
+        "상품명": "",
+        "결제 일시": "2026-10-08 10:26",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "15800",
+        "구매처": "Google",
+        "상품명": "판독 불가",
+        "결제 일시": "2026-10-08 10:26",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1022,
+      "composite": {
+        "결제 금액": "15800",
+        "구매처": "Google",
+        "상품명": "",
+        "결제 일시": "2026-10-08 10:26",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "상품명"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "27",
+      "split": "train",
+      "expected": {
+        "결제 금액": "14700",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-11-15 09:27",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "14700",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-11-15 09:27",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "14700",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-11-15 09:27",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 896,
+      "composite": {
+        "결제 금액": "14700",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-11-15 09:27",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "28",
+      "split": "train",
+      "expected": {
+        "결제 금액": "3300",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-02 06:28",
+        "결제 수단": "네이버페이 머니"
+      },
+      "rule": {
+        "결제 금액": "3300",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-02 06:28",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api": {
+        "결제 금액": "3300",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-02 06:28",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 748,
+      "composite": {
+        "결제 금액": "3300",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-02 06:28",
+        "결제 수단": "네이버페이 머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "29",
+      "split": "train",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1038,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_api_not_payment",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액",
+        "구매처",
+        "상품명",
+        "결제 일시",
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "30",
+      "split": "train",
+      "expected": {
+        "결제 금액": "23500",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-10-19 01:30",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "23500",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-10-19 01:30",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "23500",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-10-19 01:30",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1071,
+      "composite": {
+        "결제 금액": "23500",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-10-19 01:30",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "31",
+      "split": "train",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "Google",
+        "상품명": "Duolingo Super",
+        "결제 일시": "2026-12-22 17:31",
+        "결제 수단": "신한카드"
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "Google",
+        "상품명": "Duolingo Super",
+        "결제 일시": "2026-12-22 17:31",
+        "결제 수단": "신한카드"
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "Google",
+        "상품명": "Duolingo Super",
+        "결제 일시": "2026-12-22 17:31",
+        "결제 수단": "신한카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1580,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "Google",
+        "상품명": "Duolingo Super",
+        "결제 일시": "2026-12-22 17:31",
+        "결제 수단": "신한카드"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "32",
+      "split": "train",
+      "expected": {
+        "결제 금액": "1000",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-12-21 17:32",
+        "결제 수단": "네이버페이 머니"
+      },
+      "rule": {
+        "결제 금액": "1000",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-12-21 17:32",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api": {
+        "결제 금액": "1000",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-12-21 17:32",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1171,
+      "composite": {
+        "결제 금액": "1000",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-12-21 17:32",
+        "결제 수단": "네이버페이 머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "33",
+      "split": "train",
+      "expected": {
+        "결제 금액": "22400",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "22400",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "22400",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1596,
+      "composite": {
+        "결제 금액": "22400",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 일시"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "34",
+      "split": "train",
+      "expected": {
+        "결제 금액": "27300",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-11-30 05:34",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "27300",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-11-30 05:34",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "27300",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-11-30 05:34",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 865,
+      "composite": {
+        "결제 금액": "27300",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-11-30 05:34",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "35",
+      "split": "train",
+      "expected": {
+        "결제 금액": "17700",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-04 10:35",
+        "결제 수단": "KB국민카드"
+      },
+      "rule": {
+        "결제 금액": "17700",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-04 10:35",
+        "결제 수단": "KB국민카드"
+      },
+      "api": {
+        "결제 금액": "17700",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-04 10:35",
+        "결제 수단": "KB국민카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 704,
+      "composite": {
+        "결제 금액": "17700",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-04 10:35",
+        "결제 수단": "KB국민카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "36",
+      "split": "train",
+      "expected": {
+        "결제 금액": "20300",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-11-17 12:36",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "20300",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-11-17 12:36",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "20300",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-11-17 12:36",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1065,
+      "composite": {
+        "결제 금액": "20300",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-11-17 12:36",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": true,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "37",
+      "split": "train",
+      "expected": {
+        "결제 금액": "11500",
+        "구매처": "Google",
+        "상품명": "Spotify Premium",
+        "결제 일시": "2026-10-29 18:37",
+        "결제 수단": "신한카드"
+      },
+      "rule": {
+        "결제 금액": "11500",
+        "구매처": "Google",
+        "상품명": "Spotify Premium",
+        "결제 일시": "2026-10-29 18:37",
+        "결제 수단": "신한카드"
+      },
+      "api": {
+        "결제 금액": "11500",
+        "구매처": "Google",
+        "상품명": "Spotify Premium",
+        "결제 일시": "2026-10-29 18:37",
+        "결제 수단": "신한카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 762,
+      "composite": {
+        "결제 금액": "11500",
+        "구매처": "Google",
+        "상품명": "Spotify Premium",
+        "결제 일시": "2026-10-29 18:37",
+        "결제 수단": "신한카드"
+      },
+      "composite_source": "rule",
+      "has_mask": true,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "38",
+      "split": "train",
+      "expected": {
+        "결제 금액": "7000",
+        "구매처": "Google",
+        "상품명": "Google One 100GB",
+        "결제 일시": "2026-11-25 20:38",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "7000",
+        "구매처": "Google",
+        "상품명": "Google One 100GB",
+        "결제 일시": "2026-11-25 20:38",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "7000",
+        "구매처": "Google",
+        "상품명": "Google One 100GB",
+        "결제 일시": "2026-11-25 20:38",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 956,
+      "composite": {
+        "결제 금액": "7000",
+        "구매처": "Google",
+        "상품명": "Google One 100GB",
+        "결제 일시": "2026-11-25 20:38",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "39",
+      "split": "train",
+      "expected": {
+        "결제 금액": "25900",
+        "구매처": "소담분식",
+        "상품명": "참치김밥, 라면",
+        "결제 일시": "2026-12-02 10:39",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "25900",
+        "구매처": "소담분식",
+        "상품명": "참치김밥, 라면",
+        "결제 일시": "2026-12-02 10:39",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "25900",
+        "구매처": "소담분식",
+        "상품명": "참치김밥, 라면",
+        "결제 일시": "2026-12-02 10:39",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 722,
+      "composite": {
+        "결제 금액": "25900",
+        "구매처": "소담분식",
+        "상품명": "참치김밥, 라면",
+        "결제 일시": "2026-12-02 10:39",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "40",
+      "split": "train",
+      "expected": {
+        "결제 금액": "28100",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-11-11 04:40",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "28100",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-11-11 04:40",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "28100",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-11-11 04:40",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 965,
+      "composite": {
+        "결제 금액": "28100",
+        "구매처": "새봄문고",
+        "상품명": "노트 A5 3권",
+        "결제 일시": "2026-11-11 04:40",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "41",
+      "split": "train",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 684,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_api_not_payment",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액",
+        "구매처",
+        "상품명",
+        "결제 일시",
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "42",
+      "split": "train",
+      "expected": {
+        "결제 금액": "8100",
+        "구매처": "온유약국",
+        "상품명": "손 소독제",
+        "결제 일시": "2026-10-20 07:42",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "8100",
+        "구매처": "온유약국",
+        "상품명": "손 소독제",
+        "결제 일시": "2026-10-20 07:42",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "8100",
+        "구매처": "온유약국",
+        "상품명": "손 소독제",
+        "결제 일시": "2026-10-20 07:42",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 713,
+      "composite": {
+        "결제 금액": "8100",
+        "구매처": "온유약국",
+        "상품명": "손 소독제",
+        "결제 일시": "2026-10-20 07:42",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "43",
+      "split": "train",
+      "expected": {
+        "결제 금액": "36700",
+        "구매처": "달빛베이커리",
+        "상품명": "",
+        "결제 일시": "2026-12-13 01:43",
+        "결제 수단": "네이버페이 머니"
+      },
+      "rule": {
+        "결제 금액": "36700",
+        "구매처": "달빛베이커리",
+        "상품명": "",
+        "결제 일시": "2026-12-13 01:43",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api": {
+        "결제 금액": "36700",
+        "구매처": "달빛베이커리",
+        "상품명": "",
+        "결제 일시": "2026-12-13 01:43",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1375,
+      "composite": {
+        "결제 금액": "36700",
+        "구매처": "달빛베이커리",
+        "상품명": "",
+        "결제 일시": "2026-12-13 01:43",
+        "결제 수단": "네이버페이 머니"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "상품명"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "44",
+      "split": "train",
+      "expected": {
+        "결제 금액": "31500",
+        "구매처": "새봄문고",
+        "상품명": "파이썬 입문",
+        "결제 일시": "2026-11-13 11:44",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "31500",
+        "구매처": "새봄문고",
+        "상품명": "파이썬 입문",
+        "결제 일시": "2026-11-13 11:44",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "31500",
+        "구매처": "새봄문고",
+        "상품명": "파이썬 입문",
+        "결제 일시": "2026-11-13 11:44",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1086,
+      "composite": {
+        "결제 금액": "31500",
+        "구매처": "새봄문고",
+        "상품명": "파이썬 입문",
+        "결제 일시": "2026-11-13 11:44",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "45",
+      "split": "train",
+      "expected": {
+        "결제 금액": "10500",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-10-24 10:45",
+        "결제 수단": "KB국민카드"
+      },
+      "rule": {
+        "결제 금액": "10500",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-10-24 10:45",
+        "결제 수단": "KB국민카드"
+      },
+      "api": {
+        "결제 금액": "10500",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-10-24 10:45",
+        "결제 수단": "KB국민카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 926,
+      "composite": {
+        "결제 금액": "10500",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-10-24 10:45",
+        "결제 수단": "KB국민카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "46",
+      "split": "train",
+      "expected": {
+        "결제 금액": "29900",
+        "구매처": "Google",
+        "상품명": "Google One",
+        "결제 일시": "2026-11-18 12:46",
+        "결제 수단": "신한카드"
+      },
+      "rule": {
+        "결제 금액": "29900",
+        "구매처": "Google",
+        "상품명": "Google One",
+        "결제 일시": "2026-11-18 12:46",
+        "결제 수단": "신한카드"
+      },
+      "api": {
+        "결제 금액": "29900",
+        "구매처": "Google",
+        "상품명": "Google One",
+        "결제 일시": "2026-11-18 12:46",
+        "결제 수단": "신한카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 698,
+      "composite": {
+        "결제 금액": "29900",
+        "구매처": "Google",
+        "상품명": "Google One",
+        "결제 일시": "2026-11-18 12:46",
+        "결제 수단": "신한카드"
+      },
+      "composite_source": "rule",
+      "has_mask": true,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "47",
+      "split": "train",
+      "expected": {
+        "결제 금액": "29400",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-12-13 21:47",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "29400",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-12-13 21:47",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "29400",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-12-13 21:47",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 923,
+      "composite": {
+        "결제 금액": "29400",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-12-13 21:47",
+        "결제 수단": ""
+      },
+      "composite_source": "rule+api",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "48",
+      "split": "train",
+      "expected": {
+        "결제 금액": "18000",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-12-13 12:48",
+        "결제 수단": "신한카드"
+      },
+      "rule": {
+        "결제 금액": "18000",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-12-13 12:48",
+        "결제 수단": "신한카드"
+      },
+      "api": {
+        "결제 금액": "18000",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-12-13 12:48",
+        "결제 수단": "신한카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 870,
+      "composite": {
+        "결제 금액": "18000",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-12-13 12:48",
+        "결제 수단": "신한카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "49",
+      "split": "train",
+      "expected": {
+        "결제 금액": "22100",
+        "구매처": "",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "2026-10-29 06:49",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "22100",
+        "구매처": "",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "2026-10-29 06:49",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "22100",
+        "구매처": "",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "2026-10-29 06:49",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 830,
+      "composite": {
+        "결제 금액": "22100",
+        "구매처": "",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "2026-10-29 06:49",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule+api",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "구매처"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "50",
+      "split": "train",
+      "expected": {
+        "결제 금액": "25300",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-10-22 07:50",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "25300",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-10-22 07:50",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "25300",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-10-22 07:50",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 840,
+      "composite": {
+        "결제 금액": "25300",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-10-22 07:50",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "51",
+      "split": "train",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "Google",
+        "상품명": "YouTube Music",
+        "결제 일시": "2026-11-13 08:51",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "Google",
+        "상품명": "YouTube Music",
+        "결제 일시": "2026-11-13 08:51",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "Google",
+        "상품명": "YouTube Music",
+        "결제 일시": "2026-11-13 08:51",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 701,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "Google",
+        "상품명": "YouTube Music",
+        "결제 일시": "2026-11-13 08:51",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "52",
+      "split": "train",
+      "expected": {
+        "결제 금액": "22400",
+        "구매처": "오후마켓",
+        "상품명": "생수 2L × 6",
+        "결제 일시": "2026-10-09 01:52",
+        "결제 수단": "삼성카드"
+      },
+      "rule": {
+        "결제 금액": "22400",
+        "구매처": "오후마켓",
+        "상품명": "생수 2L × 6",
+        "결제 일시": "2026-10-09 01:52",
+        "결제 수단": "삼성카드"
+      },
+      "api": {
+        "결제 금액": "22400",
+        "구매처": "오후마켓",
+        "상품명": "생수 2L × 6",
+        "결제 일시": "2026-10-09 01:52",
+        "결제 수단": "삼성카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 838,
+      "composite": {
+        "결제 금액": "22400",
+        "구매처": "오후마켓",
+        "상품명": "생수 2L × 6",
+        "결제 일시": "2026-10-09 01:52",
+        "결제 수단": "삼성카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "53",
+      "split": "train",
+      "expected": {
+        "결제 금액": "4600",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-12-16 13:53",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "4600",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-12-16 13:53",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "4600",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-12-16 13:53",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 940,
+      "composite": {
+        "결제 금액": "4600",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-12-16 13:53",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "54",
+      "split": "train",
+      "expected": {
+        "결제 금액": "8400",
+        "구매처": "오후마켓",
+        "상품명": "생수 2L × 6",
+        "결제 일시": "2026-10-01 12:54",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "8400",
+        "구매처": "오후마켓",
+        "상품명": "생수 2L × 6",
+        "결제 일시": "2026-10-01 12:54",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "8400",
+        "구매처": "오후마켓",
+        "상품명": "생수 2L × 6",
+        "결제 일시": "2026-10-01 12:54",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1308,
+      "composite": {
+        "결제 금액": "8400",
+        "구매처": "오후마켓",
+        "상품명": "생수 2L × 6",
+        "결제 일시": "2026-10-01 12:54",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "55",
+      "split": "train",
+      "expected": {
+        "결제 금액": "33800",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-11-22 01:55",
+        "결제 수단": "KB국민카드"
+      },
+      "rule": {
+        "결제 금액": "33800",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-11-22 01:55",
+        "결제 수단": "KB국민카드"
+      },
+      "api": {
+        "결제 금액": "33800",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-11-22 01:55",
+        "결제 수단": "KB국민카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1077,
+      "composite": {
+        "결제 금액": "33800",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-11-22 01:55",
+        "결제 수단": "KB국민카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "56",
+      "split": "train",
+      "expected": {
+        "결제 금액": "26000",
+        "구매처": "Google",
+        "상품명": "YouTube Premium",
+        "결제 일시": "2026-10-05 00:56",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "26000",
+        "구매처": "Google",
+        "상품명": "YouTube Premium",
+        "결제 일시": "2026-10-05 00:56",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "26000",
+        "구매처": "Google",
+        "상품명": "YouTube Premium",
+        "결제 일시": "2026-10-05 00:56",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1022,
+      "composite": {
+        "결제 금액": "26000",
+        "구매처": "Google",
+        "상품명": "YouTube Premium",
+        "결제 일시": "2026-10-05 00:56",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule",
+      "has_mask": true,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "57",
+      "split": "train",
+      "expected": {
+        "결제 금액": "27500",
+        "구매처": "바른세탁",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "",
+        "결제 수단": "삼성카드"
+      },
+      "rule": {
+        "결제 금액": "27500",
+        "구매처": "바른세탁",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "",
+        "결제 수단": "삼성카드"
+      },
+      "api": {
+        "결제 금액": "27500",
+        "구매처": "바른세탁",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "",
+        "결제 수단": "삼성카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 644,
+      "composite": {
+        "결제 금액": "27500",
+        "구매처": "바른세탁",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "",
+        "결제 수단": "삼성카드"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 일시"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "58",
+      "split": "train",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 930,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_api_not_payment",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액",
+        "구매처",
+        "상품명",
+        "결제 일시",
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "59",
+      "split": "train",
+      "expected": {
+        "결제 금액": "22300",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-11-25 08:59",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "22300",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-11-25 08:59",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "22300",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-11-25 08:59",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1004,
+      "composite": {
+        "결제 금액": "22300",
+        "구매처": "오후마켓",
+        "상품명": "무선 마우스",
+        "결제 일시": "2026-11-25 08:59",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "60",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1349,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액",
+        "구매처",
+        "상품명",
+        "결제 일시",
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "61",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "19000",
+        "구매처": "라온스튜디오",
+        "상품명": "증명사진",
+        "결제 일시": "2026-10-13 22:01",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "19000",
+        "구매처": "라온스튜디오",
+        "상품명": "증명사진",
+        "결제 일시": "2026-10-13 22:01",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "19000",
+        "구매처": "라온스튜디오",
+        "상품명": "증명사진",
+        "결제 일시": "2026-10-13 22:01",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1130,
+      "composite": {
+        "결제 금액": "19000",
+        "구매처": "라온스튜디오",
+        "상품명": "증명사진",
+        "결제 일시": "2026-10-13 22:01",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "62",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "33800",
+        "구매처": "소담분식",
+        "상품명": "떡볶이 + 순대",
+        "결제 일시": "2026-12-10 17:02",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "33800",
+        "구매처": "소담분식",
+        "상품명": "떡볶이 + 순대",
+        "결제 일시": "2026-12-10 17:02",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "33800",
+        "구매처": "소담분식",
+        "상품명": "떡볶이 + 순대",
+        "결제 일시": "2026-12-10 17:02",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 759,
+      "composite": {
+        "결제 금액": "33800",
+        "구매처": "소담분식",
+        "상품명": "떡볶이 + 순대",
+        "결제 일시": "2026-12-10 17:02",
+        "결제 수단": ""
+      },
+      "composite_source": "rule+api",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "63",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "9400",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-11-27 16:03",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "9400",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-11-27 16:03",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "9400",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-11-27 16:03",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 729,
+      "composite": {
+        "결제 금액": "9400",
+        "구매처": "온유약국",
+        "상품명": "밴드 2개",
+        "결제 일시": "2026-11-27 16:03",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "64",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "32900",
+        "구매처": "라온스튜디오",
+        "상품명": "",
+        "결제 일시": "2026-11-21 23:04",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "32900",
+        "구매처": "라온스튜디오",
+        "상품명": "",
+        "결제 일시": "2026-11-21 23:04",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "32900",
+        "구매처": "라온스튜디오",
+        "상품명": "",
+        "결제 일시": "2026-11-21 23:04",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 792,
+      "composite": {
+        "결제 금액": "32900",
+        "구매처": "라온스튜디오",
+        "상품명": "",
+        "결제 일시": "2026-11-21 23:04",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule+api",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "상품명"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "65",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "34200",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-11-28 03:05",
+        "결제 수단": "삼성카드"
+      },
+      "rule": {
+        "결제 금액": "34200",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-11-28 03:05",
+        "결제 수단": "삼성카드"
+      },
+      "api": {
+        "결제 금액": "34200",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-11-28 03:05",
+        "결제 수단": "삼성카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 866,
+      "composite": {
+        "결제 금액": "34200",
+        "구매처": "달빛베이커리",
+        "상품명": "통밀 식빵",
+        "결제 일시": "2026-11-28 03:05",
+        "결제 수단": "삼성카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "66",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 718,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "",
+        "상품명": "",
+        "결제 일시": "",
+        "결제 수단": ""
+      },
+      "composite_source": "rule_only_api_not_payment",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액",
+        "구매처",
+        "상품명",
+        "결제 일시",
+        "결제 수단"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "67",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "27200",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-10-02 22:07",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "27200",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-10-02 22:07",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "27200",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-10-02 22:07",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 724,
+      "composite": {
+        "결제 금액": "27200",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-10-02 22:07",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "68",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "4600",
+        "구매처": "라온스튜디오",
+        "상품명": "프로필 촬영",
+        "결제 일시": "2026-10-20 15:08",
+        "결제 수단": "삼성카드"
+      },
+      "rule": {
+        "결제 금액": "4600",
+        "구매처": "라온스튜디오",
+        "상품명": "프로필 촬영",
+        "결제 일시": "2026-10-20 15:08",
+        "결제 수단": "삼성카드"
+      },
+      "api": {
+        "결제 금액": "4600",
+        "구매처": "라온스튜디오",
+        "상품명": "프로필 촬영",
+        "결제 일시": "2026-10-20 15:08",
+        "결제 수단": "삼성카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 878,
+      "composite": {
+        "결제 금액": "4600",
+        "구매처": "라온스튜디오",
+        "상품명": "프로필 촬영",
+        "결제 일시": "2026-10-20 15:08",
+        "결제 수단": "삼성카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "69",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "8600",
+        "구매처": "바른세탁",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "8600",
+        "구매처": "바른세탁",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "8600",
+        "구매처": "바른세탁",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 771,
+      "composite": {
+        "결제 금액": "8600",
+        "구매처": "바른세탁",
+        "상품명": "코트 드라이클리닝",
+        "결제 일시": "",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule+api",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 일시"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "70",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "30400",
+        "구매처": "",
+        "상품명": "도시락",
+        "결제 일시": "2026-10-22 02:10",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "30400",
+        "구매처": "",
+        "상품명": "도시락",
+        "결제 일시": "2026-10-22 02:10",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "30400",
+        "구매처": "",
+        "상품명": "도시락",
+        "결제 일시": "2026-10-22 02:10",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 943,
+      "composite": {
+        "결제 금액": "30400",
+        "구매처": "",
+        "상품명": "도시락",
+        "결제 일시": "2026-10-22 02:10",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule+api",
+      "has_mask": false,
+      "rule_full": false,
+      "missing_expected": [
+        "구매처"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "71",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "29000",
+        "구매처": "Google",
+        "상품명": "Notion Plus",
+        "결제 일시": "2026-12-17 11:11",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "29000",
+        "구매처": "Google",
+        "상품명": "Notion Plus",
+        "결제 일시": "2026-12-17 11:11",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "29000",
+        "구매처": "Google",
+        "상품명": "Notion Plus",
+        "결제 일시": "2026-12-17 11:11",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 947,
+      "composite": {
+        "결제 금액": "29000",
+        "구매처": "Google",
+        "상품명": "Notion Plus",
+        "결제 일시": "2026-12-17 11:11",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule",
+      "has_mask": true,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "72",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "34800",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-12-22 08:12",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "34800",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-12-22 08:12",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "34800",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-12-22 08:12",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1088,
+      "composite": {
+        "결제 금액": "34800",
+        "구매처": "소담분식",
+        "상품명": "김밥 2줄",
+        "결제 일시": "2026-12-22 08:12",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "73",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "29900",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-28 02:13",
+        "결제 수단": "KB국민카드"
+      },
+      "rule": {
+        "결제 금액": "29900",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-28 02:13",
+        "결제 수단": "KB국민카드"
+      },
+      "api": {
+        "결제 금액": "29900",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-28 02:13",
+        "결제 수단": "KB국민카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 767,
+      "composite": {
+        "결제 금액": "29900",
+        "구매처": "한강시네마",
+        "상품명": "조조 관람권",
+        "결제 일시": "2026-11-28 02:13",
+        "결제 수단": "KB국민카드"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "74",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "17800",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-10-01 04:14",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "17800",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-10-01 04:14",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "17800",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-10-01 04:14",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 692,
+      "composite": {
+        "결제 금액": "17800",
+        "구매처": "오후마켓",
+        "상품명": "충전기 USB-C 65W",
+        "결제 일시": "2026-10-01 04:14",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "75",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "14300",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-04 13:15",
+        "결제 수단": "네이버페이 머니"
+      },
+      "rule": {
+        "결제 금액": "14300",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-04 13:15",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api": {
+        "결제 금액": "14300",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-04 13:15",
+        "결제 수단": "네이버페이 머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 714,
+      "composite": {
+        "결제 금액": "14300",
+        "구매처": "한강시네마",
+        "상품명": "팝콘 세트",
+        "결제 일시": "2026-12-04 13:15",
+        "결제 수단": "네이버페이 머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "76",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "4100",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-10-24 09:16",
+        "결제 수단": "신한카드"
+      },
+      "rule": {
+        "결제 금액": "4100",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-10-24 09:16",
+        "결제 수단": "신한카드"
+      },
+      "api": {
+        "결제 금액": "4100",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-10-24 09:16",
+        "결제 수단": "신한카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1051,
+      "composite": {
+        "결제 금액": "4100",
+        "구매처": "Google",
+        "상품명": "ChatGPT Plus",
+        "결제 일시": "2026-10-24 09:16",
+        "결제 수단": "신한카드"
+      },
+      "composite_source": "rule",
+      "has_mask": true,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "77",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "12200",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-11-29 19:17",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "rule": {
+        "결제 금액": "12200",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-11-29 19:17",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api": {
+        "결제 금액": "12200",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-11-29 19:17",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1369,
+      "composite": {
+        "결제 금액": "12200",
+        "구매처": "바른세탁",
+        "상품명": "운동화 세탁",
+        "결제 일시": "2026-11-29 19:17",
+        "결제 수단": "네이버페이 포인트"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "78",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "",
+        "구매처": "하루상점 가산점",
+        "상품명": "우유 1L",
+        "결제 일시": "2026-11-26 16:18",
+        "결제 수단": "현대카드"
+      },
+      "rule": {
+        "결제 금액": "",
+        "구매처": "하루상점 가산점",
+        "상품명": "우유 1L",
+        "결제 일시": "2026-11-26 16:18",
+        "결제 수단": "현대카드"
+      },
+      "api": {
+        "결제 금액": "",
+        "구매처": "하루상점 가산점",
+        "상품명": "우유 1L",
+        "결제 일시": "2026-11-26 16:18",
+        "결제 수단": "현대카드"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 1472,
+      "composite": {
+        "결제 금액": "",
+        "구매처": "하루상점 가산점",
+        "상품명": "우유 1L",
+        "결제 일시": "2026-11-26 16:18",
+        "결제 수단": "현대카드"
+      },
+      "composite_source": "rule_only_mask",
+      "has_mask": true,
+      "rule_full": false,
+      "missing_expected": [
+        "결제 금액"
+      ],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    },
+    {
+      "id": "79",
+      "split": "valid",
+      "expected": {
+        "결제 금액": "25000",
+        "구매처": "라온스튜디오",
+        "상품명": "증명사진",
+        "결제 일시": "2026-12-12 19:19",
+        "결제 수단": "카카오페이머니"
+      },
+      "rule": {
+        "결제 금액": "25000",
+        "구매처": "라온스튜디오",
+        "상품명": "증명사진",
+        "결제 일시": "2026-12-12 19:19",
+        "결제 수단": "카카오페이머니"
+      },
+      "api": {
+        "결제 금액": "25000",
+        "구매처": "라온스튜디오",
+        "상품명": "증명사진",
+        "결제 일시": "2026-12-12 19:19",
+        "결제 수단": "카카오페이머니"
+      },
+      "api_error": null,
+      "api_status": 200,
+      "api_latency_ms": 735,
+      "composite": {
+        "결제 금액": "25000",
+        "구매처": "라온스튜디오",
+        "상품명": "증명사진",
+        "결제 일시": "2026-12-12 19:19",
+        "결제 수단": "카카오페이머니"
+      },
+      "composite_source": "rule",
+      "has_mask": false,
+      "rule_full": true,
+      "missing_expected": [],
+      "mismatched_fields": [],
+      "extra_fill_fields": [],
+      "row_pass": true,
+      "expected_only_pass": true
+    }
+  ],
+  "summary": {
+    "expected_filled": 340,
+    "actual_filled": 341,
+    "matched_expected": 340,
+    "extra_fills": 1,
+    "mask_arbitrary_fills": 0,
+    "rows_total": 80,
+    "rows_passed": 79,
+    "rows_passed_expected_only": 80,
+    "all_empty_rows": 8,
+    "all_empty_preserved": 8,
+    "partial_rows": 20,
+    "partial_rows_preserved": 19,
+    "api_calls": 80,
+    "api_failures": 0,
+    "api_failure_rate": 0.0,
+    "latency_ms": {
+      "p50": 947,
+      "p95": 1479,
+      "max": 2953
+    }
+  },
+  "hard_criteria": {
+    "filled_340": true,
+    "actual_filled_340": false,
+    "rows_80": false,
+    "all_empty_8": true,
+    "partial_20": false,
+    "mask_arbitrary_fill_0": true,
+    "passed": false
+  },
+  "pilot_targets": {
+    "api_failure_under_5pct": true,
+    "p95_under_5s": true,
+    "met": true
+  },
+  "notes": [
+    "규칙값은 app/index.html의 실제 parsePaymentText를 Node로 실행한 결과예요.",
+    "API값은 로컬 서버의 POST /api/extract-text를 호출한 결과예요.",
+    "합성값은 규칙 우선/보완 규칙을 적용한 값이에요: 규칙 5개 가득 → 규칙, 가림 문자 있음 → 규칙만, API 실패/결제 아님 → 규칙만, 그 외 빈 칸만 API로 보완.",
+    "하드 기준(340/340, 80/80, 8/8, 20/20, 가림 임의 채움 0)과 파일럿 목표(API 실패 5% 미만, p95 5초 미만)를 구분해 표시해요."
+  ]
+}

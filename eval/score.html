@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>채점표 — 5개 지표 추출 모니터링</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: #f3f5f8;
+    color: #1f2937;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-header {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 28px 24px 18px;
+  }
+  .eyebrow {
+    margin: 0 0 6px;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    margin: 6px 0 0;
+    color: #6b7280;
+    font-size: 13px;
+  }
+  .summary-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid #dbe0e6;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+  .score-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .score-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+  }
+  .score-value {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .score-den {
+    font-size: 15px;
+    font-weight: 600;
+    color: #6b7280;
+    letter-spacing: 0;
+  }
+  .counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border: 1px solid #dbe0e6;
+    border-radius: 999px;
+    background: #fafbfc;
+    color: #6b7280;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .count b {
+    color: #1f2937;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .count.ok { border-color: #b9e2c6; background: #f0faf3; color: #166534; }
+  .count.ok b { color: #166534; }
+  .count.fix { border-color: #f0d49a; background: #fff8e8; color: #92400e; }
+  .count.fix b { color: #92400e; }
+  .count.wrong { border-color: #f0b9b9; background: #fdf0f0; color: #991b1b; }
+  .count.wrong b { color: #991b1b; }
+  .table-wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    min-width: 1120px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 1px solid #dbe0e6;
+    border-radius: 14px;
+    overflow: hidden;
+    table-layout: fixed;
+  }
+  thead th {
+    padding: 11px 14px;
+    background: #f8fafc;
+    border-bottom: 1px solid #dbe0e6;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e9edf1;
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr { background: #fff; }
+  tbody tr:hover { background: #fbfdff; }
+  tbody tr.grade-ok { background: #f7fcf9; }
+  tbody tr.grade-ok:hover { background: #f1faf4; }
+  tbody tr.grade-fix { background: #fffdf7; }
+  tbody tr.grade-fix:hover { background: #fff7e8; }
+  tbody tr.grade-wrong { background: #fffafa; }
+  tbody tr.grade-wrong:hover { background: #fdf0f0; }
+  tbody tr.grade-ok td:first-child { border-left: 4px solid #6fcf97; }
+  tbody tr.grade-fix td:first-child { border-left: 4px solid #f0b95b; }
+  tbody tr.grade-wrong td:first-child { border-left: 4px solid #ef9a9a; }
+  td.num {
+    color: #6b7280;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .input-cell .prefix {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    color: #374151;
+    font-size: 12.5px;
+    word-break: break-word;
+  }
+  .expected,
+  .result {
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .result { color: #374151; }
+  .note-cell textarea {
+    display: block;
+    width: 100%;
+    min-height: 62px;
+    padding: 7px 9px;
+    border: 1px solid #dbe0e6;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 12.5px;
+    line-height: 1.45;
+    resize: vertical;
+  }
+  .note-cell textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .grade-cell .grade-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .grade-btn {
+    padding: 6px 6px;
+    border: 1px solid #dbe0e6;
+    border-radius: 7px;
+    background: #fff;
+    color: #4b5563;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .grade-btn:hover { border-color: #9ca3af; }
+  .grade-btn:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+  }
+  .grade-btn[data-grade="ok"].is-active {
+    background: #e7f8ec;
+    border-color: #6fcf97;
+    color: #166534;
+  }
+  .grade-btn[data-grade="fix"].is-active {
+    background: #fff2d9;
+    border-color: #f0b95b;
+    color: #92400e;
+  }
+  .grade-btn[data-grade="wrong"].is-active {
+    background: #fde8e8;
+    border-color: #ef9a9a;
+    color: #991b1b;
+  }
+  .page-footer {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 24px 36px;
+    color: #6b7280;
+    font-size: 12px;
+  }
+  .page-footer p { margin: 8px 0 0; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 12px;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+  }
+  .swatch.ok { background: #6fcf97; }
+  .swatch.fix { background: #f0b95b; }
+  .swatch.wrong { background: #ef9a9a; }
+  #storage-warning {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #f0b9b9;
+    border-radius: 10px;
+    background: #fdf0f0;
+    color: #991b1b;
+    font-size: 12.5px;
+  }
+  @media (max-width: 720px) {
+    .page-header,
+    .table-wrap,
+    .page-footer {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    h1 { font-size: 19px; }
+    .summary-card { align-items: flex-start; }
+    .score-value { font-size: 28px; }
+    table { min-width: 980px; }
+  }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <p class="eyebrow">task1 · 5개 지표 추출 모니터링</p>
+  <h1>cases.csv 10건 · 5개 값 추출 확인</h1>
+  <p class="subtitle">각 줄에서 추출된 5개 값(결제 금액·구매처·상품명·결제 일시·결제 수단)을 기대 값과 비교해 맞음 · 고침 · 틀림 중 하나를 고르세요. 팝업·승인·예산 흐름은 이 표의 범위가 아니라 넣지 않았어요. 선택한 버튼과 비고는 이 브라우저에 자동 저장됩니다.</p>
+
+  <div class="summary-card">
+    <div class="score-block">
+      <span class="score-label">추출 점수</span>
+      <span class="score-value"><span id="score">0</span><span class="score-den">/ 10</span></span>
+    </div>
+    <div class="counts" aria-label="판정별 개수">
+      <span class="count ok">맞음 <b id="score-ok">0</b></span>
+      <span class="count fix">고침 <b id="score-fix">0</b></span>
+      <span class="count wrong">틀림 <b id="score-wrong">0</b></span>
+      <span class="count">미평가 <b id="score-none">10</b></span>
+    </div>
+  </div>
+
+  <p id="storage-warning" hidden>이 브라우저에서는 자동 저장을 사용할 수 없어요. 선택과 비고는 이 페이지를 닫으면 사라질 수 있습니다.</p>
+</header>
+
+<main class="table-wrap">
+  <table>
+    <colgroup>
+      <col style="width: 5%">
+      <col style="width: 18%">
+      <col style="width: 25%">
+      <col style="width: 29%">
+      <col style="width: 18%">
+      <col style="width: 15%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">번호</th>
+        <th scope="col">입력 앞부분</th>
+        <th scope="col">기대 답</th>
+        <th scope="col">추출된 5개 값</th>
+        <th scope="col">비고</th>
+        <th scope="col">판정</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<footer class="page-footer">
+  <p>점수는 맞음 건수만 셉니다. 고침과 틀림은 개수에만 반영되고 점수에서는 빠집니다.</p>
+  <p>이번 표는 5개 지표 추출만 봐요. 승인·중복·미승인·팝업 열림/닫힘·예산 증감은 넣지 않았고, 다음 태스크에서 별도 기준으로 확인할게요.</p>
+  <div class="legend">
+    <span><i class="swatch ok"></i>맞음: 기대 값과 일치</span>
+    <span><i class="swatch fix"></i>고침: 일부 수정 필요</span>
+    <span><i class="swatch wrong"></i>틀림: 결과 없음 또는 잘못된 값</span>
+  </div>
+  <p>저장 위치: 이 브라우저의 저장소. 같은 파일을 같은 브라우저에서 다시 열면 선택과 비고가 유지됩니다.</p>
+</footer>
+
+<script>
+  const STORAGE_KEY = "eval-score-v1:" + window.location.pathname;
+  const CASES = [
+    {
+      id: "1",
+      input: "결제 완료 - 구매처 : 스타벅스 강남점 - 상품명 : 카페 음료 - 결제일시 : 2026-12-20 18:30 - 결제금액 : 5,800원 - 결제수단 : 카카오페이머니",
+      expected: "결제 금액 5800 | 구매처 스타벅스 강남점 | 상품명 카페 음료 | 결제 일시 2026-12-20 18:30 | 결제 수단 카카오페이머니",
+      result: "5,800원 | 스타벅스 강남점 | 카페 음료 | 2026. 12. 20. 18:30 | 카카오페이머니"
+    },
+    {
+      id: "2",
+      input: "결제 승인 안내 구매처: 다이소 강남점 상품명: 수납함 3단 결제일시: 2026-12-19 11:20 결제금액: 3000원 결제수단: 현대카드",
+      expected: "결제 금액 3000 | 구매처 다이소 강남점 | 상품명 수납함 3단 | 결제 일시 2026-12-19 11:20 | 결제 수단 현대카드",
+      result: "3,000원 | 다이소 강남점 | 수납함 3단 | 2026. 12. 19. 11:20 | 현대카드"
+    },
+    {
+      id: "3",
+      input: "[결제 알림] 결제금액 : 18500원 결제일시 : 2026-12-16 15:40 구매처 : 올리브영 역삼점 상품명 : 세안 세트 결제수단 : 카카오페이머니",
+      expected: "결제 금액 18500 | 구매처 올리브영 역삼점 | 상품명 세안 세트 | 결제 일시 2026-12-16 15:40 | 결제 수단 카카오페이머니",
+      result: "18,500원 | 올리브영 역삼점 | 세안 세트 | 2026. 12. 16. 15:40 | 카카오페이머니"
+    },
+    {
+      id: "4",
+      input: "결제가 완료되었어요. 구매처: 넷플릭스 상품명: 넷플릭스 프리미엄 결제일시: 2026-12-14 21:30 결제금액: 17000원 결제수단: 네이버페이 머니",
+      expected: "결제 금액 17000 | 구매처 넷플릭스 | 상품명 넷플릭스 프리미엄 | 결제 일시 2026-12-14 21:30 | 결제 수단 네이버페이 머니",
+      result: "17,000원 | 넷플릭스 | 넷플릭스 프리미엄 | 2026. 12. 14. 21:30 | 네이버페이 머니"
+    },
+    {
+      id: "5",
+      input: "결제 완료 - 구매처 : Google - 상품명 : Google One - 결제일시 : 2026. 11. 30. 18:51 - 결제금액 : ▧▧▧원 - 결제수단 : ***",
+      expected: "결제 금액 빈 칸 | 구매처 Google | 상품명 Google One | 결제 일시 2026-11-30 18:51 | 결제 수단 빈 칸",
+      result: "빈 칸 | Google | Google One | 2026. 11. 30. 18:51 | 빈 칸"
+    },
+    {
+      id: "6",
+      input: "input-2.txt",
+      expected: "결제 금액 12900 | 구매처 쿠팡 | 상품명 로켓프레시 신선식품 | 결제 일시 2026-12-12 09:20 | 결제 수단 카카오페이머니",
+      result: "12,900원 | 쿠팡 | 로켓프레시 신선식품 | 2026. 12. 12. 09:20 | 카카오페이머니"
+    },
+    {
+      id: "7",
+      input: "결제 승인 안내    결제금액 : 25200원    결제일시 : 2026/12/18 07:02    구매처 : 오후마켓    상품명 : 충전기 USB-C 65W    결제수단 : KB국민카드    - 가맹점 주문번호 : DEMO-219648    상세 내역은 결제내역에서 확인해 주세요.",
+      expected: "결제 금액 25200 | 구매처 오후마켓 | 상품명 충전기 USB-C 65W | 결제 일시 2026-12-18 07:02 | 결제 수단 KB국민카드",
+      result: "25,200원 | 오후마켓 | 충전기 USB-C 65W | 2026. 12. 18. 07:02 | KB국민카드"
+    },
+    {
+      id: "8",
+      input: "[배송 알림] 주문하신 상품이 도착했어요. 송장번호 : 1234567890 확인 부탁드립니다.",
+      expected: "결제 금액 빈 칸 | 구매처 빈 칸 | 상품명 빈 칸 | 결제 일시 빈 칸 | 결제 수단 빈 칸",
+      result: "빈 칸 | 빈 칸 | 빈 칸 | 빈 칸 | 빈 칸"
+    },
+    {
+      id: "9",
+      input: "[결제 취소 안내] 취소된 결제 건이 있어요. 이전에 결제하신 건을 취소했어요. 금액은 원래 결제와 같고, 취소 처리만 완료됐어요. 자세한 내역은 앱에서 확인해 주세요.",
+      expected: "결제 금액 빈 칸 | 구매처 빈 칸 | 상품명 빈 칸 | 결제 일시 빈 칸 | 결제 수단 빈 칸",
+      result: "빈 칸 | 빈 칸 | 빈 칸 | 빈 칸 | 빈 칸"
+    },
+    {
+      id: "10",
+      input: "결제 정보를 판독할 수 없습니다. - 결제 금액 : ▧▧▧원 - 구매처 : ??? - 상품명 : ■■ - 결제 일시 : 20??.??.??. ??:?? - 결제 수단 : ***",
+      expected: "결제 금액 빈 칸 | 구매처 빈 칸 | 상품명 빈 칸 | 결제 일시 빈 칸 | 결제 수단 빈 칸",
+      result: "빈 칸 | 빈 칸 | 빈 칸 | 빈 칸 | 빈 칸"
+    }
+  ];
+
+  const state = { grades: {}, notes: {} };
+  const tbody = document.getElementById("rows");
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function preview(text, max) {
+    const limit = max || 90;
+    const compact = text.replace(/\s+/g, " ").trim();
+    if (compact.length <= limit) return compact;
+    return compact.slice(0, limit - 1).trimEnd() + "…";
+  }
+
+  function buildRows() {
+    CASES.forEach((item) => {
+      const tr = document.createElement("tr");
+      tr.dataset.id = item.id;
+
+      tr.appendChild(el("td", "num", item.id));
+
+      const inputCell = el("td", "input-cell");
+      inputCell.appendChild(el("div", "prefix", preview(item.input)));
+      tr.appendChild(inputCell);
+
+      const expectedCell = el("td", "expected");
+      expectedCell.textContent = item.expected;
+      tr.appendChild(expectedCell);
+
+      const resultCell = el("td", "result");
+      resultCell.textContent = item.result;
+      tr.appendChild(resultCell);
+
+      const noteCell = el("td", "note-cell");
+      const note = document.createElement("textarea");
+      note.rows = 2;
+      note.placeholder = "비고 (선택)";
+      note.setAttribute("aria-label", item.id + "번 비고");
+      note.dataset.id = item.id;
+      note.addEventListener("input", () => {
+        state.notes[item.id] = note.value;
+        saveState();
+      });
+      noteCell.appendChild(note);
+      tr.appendChild(noteCell);
+
+      const gradeCell = el("td", "grade-cell");
+      const group = el("div", "grade-group");
+      [["ok", "맞음"], ["fix", "고침"], ["wrong", "틀림"]].forEach((pair) => {
+        const button = el("button", "grade-btn", pair[1]);
+        button.type = "button";
+        button.dataset.grade = pair[0];
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => setGrade(item.id, pair[0]));
+        group.appendChild(button);
+      });
+      gradeCell.appendChild(group);
+      tr.appendChild(gradeCell);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function paintGrade(id, grade) {
+    const row = document.querySelector('tr[data-id="' + id + '"]');
+    if (!row) return;
+    row.classList.remove("grade-ok", "grade-fix", "grade-wrong");
+    row.querySelectorAll(".grade-btn").forEach((button) => {
+      const active = button.dataset.grade === grade;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    if (grade) row.classList.add("grade-" + grade);
+  }
+
+  function setGrade(id, grade) {
+    state.grades[id] = grade;
+    paintGrade(id, grade);
+    updateSummary();
+    saveState();
+  }
+
+  function updateSummary() {
+    let ok = 0;
+    let fix = 0;
+    let wrong = 0;
+    CASES.forEach((item) => {
+      const grade = state.grades[item.id];
+      if (grade === "ok") ok += 1;
+      else if (grade === "fix") fix += 1;
+      else if (grade === "wrong") wrong += 1;
+    });
+    document.getElementById("score").textContent = String(ok);
+    document.getElementById("score-ok").textContent = String(ok);
+    document.getElementById("score-fix").textContent = String(fix);
+    document.getElementById("score-wrong").textContent = String(wrong);
+    document.getElementById("score-none").textContent = String(CASES.length - ok - fix - wrong);
+  }
+
+  function showStorageWarning() {
+    const warning = document.getElementById("storage-warning");
+    if (warning) warning.hidden = false;
+  }
+
+  function loadState() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved && typeof saved === "object") {
+        state.grades = saved.grades && typeof saved.grades === "object" ? saved.grades : {};
+        state.notes = saved.notes && typeof saved.notes === "object" ? saved.notes : {};
+      }
+    } catch (error) {
+      showStorageWarning();
+    }
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (error) {
+      showStorageWarning();
+    }
+  }
+
+  buildRows();
+  loadState();
+  CASES.forEach((item) => {
+    paintGrade(item.id, state.grades[item.id] || null);
+    const note = document.querySelector('textarea[data-id="' + item.id + '"]');
+    if (note && typeof state.notes[item.id] === "string") note.value = state.notes[item.id];
+  });
+  updateSummary();
+</script>
+</body>
+</html>

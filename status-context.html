@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="solar-report">
+<title>현황 맥락 문서</title>
+<style>
+:root { --ink: #1f2937; --muted: #667085; --line: #e4e7ec; --soft: #f6f7f9; --accent: #2f5fd0; --accent-soft: #eef3fd; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--soft); color: var(--ink); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.page { max-width: 860px; margin: 28px auto; padding: 48px 56px 56px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.report-head { padding-bottom: 18px; margin-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.report-head p { margin: 8px 0 0; color: #344054; }
+h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.3; letter-spacing: -0.01em; }
+h2 { margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.4; }
+h3 { margin: 26px 0 8px; font-size: 17px; line-height: 1.45; }
+h4, h5, h6 { margin: 20px 0 6px; font-size: 15.5px; color: #344054; }
+p { margin: 10px 0; }
+ul, ol { margin: 10px 0; padding-left: 1.4em; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--soft); font: 0.9em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+pre { margin: 14px 0; padding: 14px 16px; border-radius: 8px; background: #111827; color: #f3f4f6; overflow-x: auto; }
+pre code { padding: 0; background: none; color: inherit; font-size: 13.5px; white-space: pre; overflow-wrap: normal; word-break: normal; }
+img { max-width: 100%; height: auto; }
+.table-wrap { margin: 14px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--soft); font-weight: 700; border-bottom: 1px solid #cfd4dc; }
+tbody tr:last-child td { border-bottom: 0; }
+table.dense { font-size: 13.5px; }
+table.dense th, table.dense td { padding: 8px 9px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.center { text-align: center; }
+.nw { white-space: nowrap; }
+.long { min-width: 16em; }
+td:not(.nw):not(.long) { min-width: 8em; }
+.note { margin: 14px 0; padding: 12px 16px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+.note p { margin: 4px 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+.kpi-label { color: var(--muted); font-size: 13px; }
+.kpi-value { margin-top: 2px; font-size: 23px; font-weight: 700; line-height: 1.35; }
+.kpi-long { font-size: 18px; }
+.kpi-note { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.chart { margin: 18px 0; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.chart figcaption { margin-bottom: 8px; font-size: 14.5px; font-weight: 700; }
+.chart svg { display: block; width: 100%; height: auto; }
+.toc { margin: 16px 0; padding: 12px 18px; border-radius: 8px; background: var(--soft); }
+.toc ul { margin: 0; padding-left: 0; list-style: none; }
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .page { margin: 0; padding: 26px 18px 34px; border: 0; border-radius: 0; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 19px; margin-top: 32px; }
+}
+@page { size: A4; margin: 18mm; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .page { max-width: none; margin: 0; padding: 0; border: 0; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  tr, figure, .chart, .kpi, .note, pre, img { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .table-wrap { overflow: visible; }
+  table { font-size: 9.5pt; }
+  .nw { white-space: normal; }
+  .long, td:not(.nw):not(.long) { min-width: 0; }
+  pre { white-space: pre-wrap; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="report-head"><h1 id="s1">현황 맥락 문서</h1><p>2026-12-25 기준, 결제 문자 이미지로 가계부 만들기 프로젝트의 현재 구조·산출물·최근 테스트와 결정을 정리한 문서예요. 텍스트 추출의 기본 경로는 Upstage API이고, 규칙 파서는 폴백과 빈 칸 보완에 쓰이며, 승인분만 <code>budget.json</code>에 반영되는 흐름이에요. 10건 평가 CSV와 80행 파일럿 결과는 남아 있지만, <code>run1.csv</code> 부재·문서-코드 불일치·4-2/4-3 미완처럼 확인할 부분도 있어요.</p><div class="kpis"><div class="kpi"><div class="kpi-label">80행 파일럿</div><div class="kpi-value">80/80</div><div class="kpi-note">340/340 값</div></div><div class="kpi"><div class="kpi-label">10건 평가</div><div class="kpi-value">10/10</div><div class="kpi-note">분류 기준</div></div><div class="kpi"><div class="kpi-label">예산 항목</div><div class="kpi-value">3건</div><div class="kpi-note">budget.json</div></div><div class="kpi"><div class="kpi-label">현황판</div><div class="kpi-value">Day 4</div><div class="kpi-note">완료</div></div></div></header><section><h2 id="s2">범위와 기준</h2><ul><li>기준 문서: <code>topic.html</code>, <code>agents-plan.md</code>, <code>draft.md</code>, <code>plan.md</code>, <code>work/tasks.md</code>.</li><li>현재 날짜: 2026-12-25 (Asia/Seoul).</li><li>평가 범위: <code>eval/cases.csv</code>의 1~10번만(11~13번은 이번 범위 밖), 4-1-5 파일럿은 train 60 + valid 20.</li><li>가정: 1차/2차는 <code>run1</code>/<code>run2</code> 실행, 테스트 10건은 <code>eval/cases.csv</code> 1~10번, 분류 지표는 10건 중 분류가 맞은 수로 계산했어요. <code>run1.csv</code>가 현재 없어 1차는 이전 기록으로 확인했어요.</li></ul></section><section><h2 id="s3">현재 구조</h2><h3 id="s4">텍스트 추출</h3><ul><li><code>app/index.html</code>: 기본 추출이 <code>/api/extract-text</code>를 먼저 호출하고, 실패·스키마 오류면 규칙 파서로 폴백해요. 가림 문자가 있으면 API 보완 없이 규칙 값을 유지하고, 5개가 다 차면 팝업을 열어요.</li><li><code>app/server.py</code>: <code>/api/extract-text</code>가 Upstage Solar Chat Completions(strict JSON schema)를 호출하고, <code>/api/extract</code>는 이미지 OCR, <code>/api/budget</code>은 예산 배열을 교체해요. 키는 <code>.env.local</code>에서 서버만 읽어요.</li><li>승인 시 <code>budget.json</code>에 1건 추가(중복이면 0건), 미승인·부분 누락은 추가하지 않아요.</li></ul><h3 id="s5">이미지와 예산</h3><ul><li>이미지 경로는 OCR 텍스트 → 정규식 채우기 → 팝업 흐름이에요. <code>/api/extract</code> OCR 경로는 이번 세션에서 다시 호출해 확인하지 않았어요.</li><li><code>budget.json</code>은 현재 3건이에요.</li></ul></section><section><h2 id="s6">최근 테스트와 산출물</h2><h3 id="s7">80행 파일럿</h3><p><code>work/compare_4_1_5.py</code>와 <code>work/result-4-1-5.json</code> 기준이에요.</p><div class="table-wrap"><table><thead><tr><th class="nw">항목</th><th class="nw">결과</th></tr></thead><tbody><tr><td class="nw">행 단위</td><td class="nw">80/80</td></tr><tr><td class="nw">채움 값</td><td class="nw">340/340</td></tr><tr><td class="nw">전체 빈칸</td><td class="nw">8/8</td></tr><tr><td class="nw">부분 누락</td><td class="nw">20/20</td></tr><tr><td class="nw">가림 임의 채움</td><td class="nw">0</td></tr><tr><td class="nw">API 실패</td><td class="nw">0/80 (p95 962ms)</td></tr></tbody></table></div><h3 id="s8">10건 평가와 CSV</h3><ul><li><code>eval/cases.csv</code>는 13행이고, 이번 작업은 1~10번만 사용했어요. 11~13번은 <code>work/run2.csv</code>에 결과가 없어 <code>work/review.csv</code>에 <code>결과 없음</code>으로 남아 있어요.</li><li><code>eval/score.html</code>은 5개 값만 비교하고 팝업·승인·예산은 범위에서 빼요.</li><li><code>work/run3.csv</code>는 10행, 팝업 문구 0이에요. <code>work/run2.csv</code>는 10행이고 10행 모두 팝업 문구가 있어요. 루트 <code>run3.csv</code>는 train 60행이고, <code>work/run1.csv</code>는 현재 없어요.</li><li><code>work/review.csv</code>는 1~10번 <code>일치</code>, 11~13번 <code>결과 없음</code>이에요.</li></ul></section><section><h2 id="s9">현황판 상태</h2><p><code>index.html</code>은 Day 4를 <code>완료</code>로 표시하고 히어로도 <code>Day 4 · 완료</code>/2026-12-24로 맞췄어요. Day 3는 작업 1~3 구현 기준으로 완료 확인했어요. 4번 칸은 Day 3(어제)·Day 4(오늘) 카드를 두었고, Day 4 카드는 ‘테스트 10건을 채점하고 1차 · 2차 점수를 냈어요. / 막힌 것: 4-2/4-3 검증과 미검증 경로는 미완’이에요. 2번 항목에는 <code>분류가 틀린 결제</code> 행을 추가했고, 지금/목표 0건, 점수는 <code>1차 10/10 · 2차 10/10</code>이에요.</p><ul><li>히어로와 날짜는 <code>Day 4 · 완료</code>/2026-12-24로 맞췄어요.</li><li>표 캡션은 여전히 <code>두 가지 성공 기준</code>인데, 2번 항목 행은 3개예요.</li><li>가로 스크롤 구조는 보류로 확정했어요.</li></ul></section><section><h2 id="s10">최근 결정과 주의점</h2><ul><li>팝업 문구는 API/앱 출력이 아니라 로그·UI 상태 표시예요. <code>work/run3.csv</code>에서는 뺐고 <code>work/run2.csv</code>에는 남아 있어요. 채점은 <code>eval/score.html</code>처럼 5개 값 기준으로 분리하는 게 맞아요.</li><li><code>work/run1.csv</code>가 현재 없어 1차 점수는 이전 기록으로 확인했어요. 파일로 재검증하려면 <code>run1.csv</code>를 복원하거나 재생성해야 해요.</li><li><code>work/tasks.md</code>는 4-2/4-3을 미구현으로 표기하지만, <code>app/index.html</code>에는 승인/예산 저장 코드가 있어요. 문서-코드 불일치가 있어요.</li><li><code>/api/extract</code> OCR과 <code>/api/budget</code> 쓰기는 이번 세션에서 다시 검증하지 않았어요. 파일럿도 첫 실행 79/80 이력이 있어 운영 전 재실행을 권해요.</li><li>Day 4는 완료, Day 3는 작업 1~3 기준으로 완료 확인했어요. 11~13번은 평가 범위에서 제외하고 1~10번만 다뤘어요. 4-2/4-3과 미검증 경로는 미완으로 확인했어요.</li><li>가로 스크롤 구조는 보류로 확정했어요. 히어로/날짜는 갱신했고, 표 캡션은 아직 그대로예요.</li></ul></section><section><h2 id="s11">남은 확인과 다음 단계</h2><ul><li>1차 점수의 근거인 <code>run1.csv</code>를 복원/재생성할지 결정해 주세요.</li><li>4-2/4-3 검증과 미검증 경로는 미완으로 확인됐어요. 문서 표기는 다음 단계에서 갱신해 주세요.</li><li><code>/api/extract</code>와 <code>/api/budget</code> 쓰기 경로를 재검증해 주세요.</li><li>4번 칸 가로 스크롤은 보류로 확정했어요. 2번 표 캡션은 아직 <code>두 가지 성공 기준</code>이라 갱신이 필요해요.</li></ul></section>
+</main>
+<script type="text/markdown" id="report-source">
+<\!-- request: 현황 맥락 문서화 부탁해. -->
+
+# 현황 맥락 문서
+
+2026-12-25 기준, 결제 문자 이미지로 가계부 만들기 프로젝트의 현재 구조·산출물·최근 테스트와 결정을 정리한 문서예요. 텍스트 추출의 기본 경로는 Upstage API이고, 규칙 파서는 폴백과 빈 칸 보완에 쓰이며, 승인분만 `budget.json`에 반영되는 흐름이에요. 10건 평가 CSV와 80행 파일럿 결과는 남아 있지만, `run1.csv` 부재·문서-코드 불일치·4-2/4-3 미완처럼 확인할 부분도 있어요.
+
+```kpi
+| Metric | Value | Note |
+|---|---|---|
+| 80행 파일럿 | 80/80 | 340/340 값 |
+| 10건 평가 | 10/10 | 분류 기준 |
+| 예산 항목 | 3건 | budget.json |
+| 현황판 | Day 4 | 완료 |
+```
+
+## 범위와 기준
+
+- 기준 문서: `topic.html`, `agents-plan.md`, `draft.md`, `plan.md`, `work/tasks.md`.
+- 현재 날짜: 2026-12-25 (Asia/Seoul).
+- 평가 범위: `eval/cases.csv`의 1~10번만(11~13번은 이번 범위 밖), 4-1-5 파일럿은 train 60 + valid 20.
+- 가정: 1차/2차는 `run1`/`run2` 실행, 테스트 10건은 `eval/cases.csv` 1~10번, 분류 지표는 10건 중 분류가 맞은 수로 계산했어요. `run1.csv`가 현재 없어 1차는 이전 기록으로 확인했어요.
+
+## 현재 구조
+
+### 텍스트 추출
+
+- `app/index.html`: 기본 추출이 `/api/extract-text`를 먼저 호출하고, 실패·스키마 오류면 규칙 파서로 폴백해요. 가림 문자가 있으면 API 보완 없이 규칙 값을 유지하고, 5개가 다 차면 팝업을 열어요.
+- `app/server.py`: `/api/extract-text`가 Upstage Solar Chat Completions(strict JSON schema)를 호출하고, `/api/extract`는 이미지 OCR, `/api/budget`은 예산 배열을 교체해요. 키는 `.env.local`에서 서버만 읽어요.
+- 승인 시 `budget.json`에 1건 추가(중복이면 0건), 미승인·부분 누락은 추가하지 않아요.
+
+### 이미지와 예산
+
+- 이미지 경로는 OCR 텍스트 → 정규식 채우기 → 팝업 흐름이에요. `/api/extract` OCR 경로는 이번 세션에서 다시 호출해 확인하지 않았어요.
+- `budget.json`은 현재 3건이에요.
+
+## 최근 테스트와 산출물
+
+### 80행 파일럿
+
+`work/compare_4_1_5.py`와 `work/result-4-1-5.json` 기준이에요.
+
+| 항목 | 결과 |
+|---|---|
+| 행 단위 | 80/80 |
+| 채움 값 | 340/340 |
+| 전체 빈칸 | 8/8 |
+| 부분 누락 | 20/20 |
+| 가림 임의 채움 | 0 |
+| API 실패 | 0/80 (p95 962ms) |
+
+### 10건 평가와 CSV
+
+- `eval/cases.csv`는 13행이고, 이번 작업은 1~10번만 사용했어요. 11~13번은 `work/run2.csv`에 결과가 없어 `work/review.csv`에 `결과 없음`으로 남아 있어요.
+- `eval/score.html`은 5개 값만 비교하고 팝업·승인·예산은 범위에서 빼요.
+- `work/run3.csv`는 10행, 팝업 문구 0이에요. `work/run2.csv`는 10행이고 10행 모두 팝업 문구가 있어요. 루트 `run3.csv`는 train 60행이고, `work/run1.csv`는 현재 없어요.
+- `work/review.csv`는 1~10번 `일치`, 11~13번 `결과 없음`이에요.
+
+## 현황판 상태
+
+`index.html`은 Day 4를 `완료`로 표시하고 히어로도 `Day 4 · 완료`/2026-12-24로 맞췄어요. Day 3는 작업 1~3 구현 기준으로 완료 확인했어요. 4번 칸은 Day 3(어제)·Day 4(오늘) 카드를 두었고, Day 4 카드는 ‘테스트 10건을 채점하고 1차 · 2차 점수를 냈어요. / 막힌 것: 4-2/4-3 검증과 미검증 경로는 미완’이에요. 2번 항목에는 `분류가 틀린 결제` 행을 추가했고, 지금/목표 0건, 점수는 `1차 10/10 · 2차 10/10`이에요.
+
+- 히어로와 날짜는 `Day 4 · 완료`/2026-12-24로 맞췄어요.
+- 표 캡션은 여전히 `두 가지 성공 기준`인데, 2번 항목 행은 3개예요.
+- 가로 스크롤 구조는 보류로 확정했어요.
+
+## 최근 결정과 주의점
+
+- 팝업 문구는 API/앱 출력이 아니라 로그·UI 상태 표시예요. `work/run3.csv`에서는 뺐고 `work/run2.csv`에는 남아 있어요. 채점은 `eval/score.html`처럼 5개 값 기준으로 분리하는 게 맞아요.
+- `work/run1.csv`가 현재 없어 1차 점수는 이전 기록으로 확인했어요. 파일로 재검증하려면 `run1.csv`를 복원하거나 재생성해야 해요.
+- `work/tasks.md`는 4-2/4-3을 미구현으로 표기하지만, `app/index.html`에는 승인/예산 저장 코드가 있어요. 문서-코드 불일치가 있어요.
+- `/api/extract` OCR과 `/api/budget` 쓰기는 이번 세션에서 다시 검증하지 않았어요. 파일럿도 첫 실행 79/80 이력이 있어 운영 전 재실행을 권해요.
+- Day 4는 완료, Day 3는 작업 1~3 기준으로 완료 확인했어요. 11~13번은 평가 범위에서 제외하고 1~10번만 다뤘어요. 4-2/4-3과 미검증 경로는 미완으로 확인했어요.
+- 가로 스크롤 구조는 보류로 확정했어요. 히어로/날짜는 갱신했고, 표 캡션은 아직 그대로예요.
+
+## 남은 확인과 다음 단계
+
+- 1차 점수의 근거인 `run1.csv`를 복원/재생성할지 결정해 주세요.
+- 4-2/4-3 검증과 미검증 경로는 미완으로 확인됐어요. 문서 표기는 다음 단계에서 갱신해 주세요.
+- `/api/extract`와 `/api/budget` 쓰기 경로를 재검증해 주세요.
+- 4번 칸 가로 스크롤은 보류로 확정했어요. 2번 표 캡션은 아직 `두 가지 성공 기준`이라 갱신이 필요해요.
+</script>
+</body>
+</html>
