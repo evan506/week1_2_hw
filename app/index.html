@@ -100,6 +100,30 @@
   .menu-label {
     white-space: nowrap;
   }
+  .floating-button {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 12px 28px rgba(31, 95, 139, 0.28);
+    cursor: pointer;
+  }
+  .floating-button:hover { background: var(--accent-dark); }
+  .floating-button:active { background: #174b6b; }
+  .floating-button:focus-visible { outline: 3px solid #9cc3dd; outline-offset: 3px; }
+  .floating-button span:first-child { font-size: 20px; line-height: 1; }
   body.sidebar-open .menu-button {
     opacity: 0;
     pointer-events: none;
@@ -178,6 +202,22 @@
     background: #eaf1f7;
     color: var(--accent-dark);
   }
+  .sidebar-action {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sidebar-action:hover { border-color: #9aa6b2; }
+  .sidebar-action:focus-visible { outline: 3px solid #9cc3dd; outline-offset: 2px; }
   .sidebar-hint {
     margin: 18px 0 0;
     font-size: 13px;
@@ -427,29 +467,10 @@
     font: inherit;
     font-size: 15px;
   }
-  #extract-details {
-    margin-top: 16px;
-  }
-  #extract-text {
-    margin: 10px 0 0;
-    padding: 12px;
-    max-height: 240px;
-    overflow: auto;
-    background: #f8fafb;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    font-size: 13px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-  #text-panel {
-    margin-top: 16px;
-  }
-  #text-input {
+  #text-input-box {
     display: block;
     width: 100%;
-    min-height: 150px;
+    min-height: 120px;
     margin-top: 8px;
     padding: 12px;
     border: 1px solid var(--line);
@@ -460,14 +481,9 @@
     line-height: 1.6;
     resize: vertical;
   }
-  #text-input:focus {
+  #text-input-box:focus {
     outline: 3px solid #9cc3dd;
     outline-offset: 1px;
-  }
-  #text-status {
-    margin: 8px 0 0;
-    font-size: 13px;
-    color: var(--muted);
   }
   .toggle-row {
     display: flex;
@@ -553,6 +569,14 @@
     border-color: #eeb7b1;
     color: #8f2b20;
   }
+  .status-bar {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .status-bar .result { margin: 0; }
+  .status-bar .actions { margin-top: 10px; }
   .modal[hidden] { display: none; }
   .modal {
     position: fixed;
@@ -569,23 +593,109 @@
   }
   .modal-box {
     position: relative;
-    width: min(560px, 100%);
+    display: flex;
+    flex-direction: column;
+    width: min(600px, 100%);
     max-height: calc(100vh - 40px);
     max-height: calc(100dvh - 32px);
-    overflow: auto;
+    overflow: hidden;
     background: var(--card);
     border-radius: 16px;
     border: 1px solid var(--line);
     box-shadow: 0 24px 64px rgba(18, 24, 31, 0.28);
-    padding: 24px;
   }
-  .modal-box h2 {
-    margin: 0 0 8px;
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px 0;
+  }
+  .modal-head h2 {
+    margin: 0;
     font-size: 21px;
   }
+  .modal-close {
+    flex: 0 0 auto;
+    min-width: 48px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-close:hover { border-color: #9aa6b2; }
+  .modal-close:focus-visible { outline: 3px solid #9cc3dd; outline-offset: 2px; }
   .modal-box > p {
     color: var(--muted);
     font-size: 14px;
+  }
+  .popup-note {
+    margin: 10px 24px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 24px 20px;
+  }
+  .popup-source {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #f8fafb;
+    padding: 14px;
+  }
+  .popup-source .actions {
+    margin-top: 12px;
+  }
+  .popup-source .filter {
+    margin-top: 12px;
+  }
+  #text-input-box {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  #text-input-box:focus {
+    outline: 3px solid #9cc3dd;
+    outline-offset: 1px;
+  }
+  #popup-text-status,
+  #popup-image-status {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  #extract-details {
+    margin-top: 14px;
+  }
+  #extract-text-content {
+    margin: 10px 0 0;
+    padding: 12px;
+    max-height: 240px;
+    overflow: auto;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
   .popup-fields {
     display: grid;
@@ -620,17 +730,49 @@
   .popup-unconfirmed input {
     margin-right: 6px;
   }
-  .popup-note {
-    margin: 12px 0 0;
-    font-size: 13px;
-    color: var(--muted);
+  .popup-result {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #f8fafb;
+    font-size: 14px;
+  }
+  .popup-result[data-kind="ok"] {
+    background: #e8f5ec;
+    border-color: #b7e0c4;
+    color: #0b5c31;
+  }
+  .popup-result[data-kind="error"] {
+    background: #fdeceb;
+    border-color: #eeb7b1;
+    color: #8f2b20;
   }
   .modal-actions {
+    flex: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     justify-content: flex-end;
-    margin-top: 22px;
+    margin: 0;
+    padding: 14px 24px 20px;
+    border-top: 1px solid var(--line);
+    background: var(--card);
+    position: sticky;
+    bottom: 0;
+  }
+  .compare-details {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .compare-details summary {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .compare-details[open] summary {
+    margin-bottom: 10px;
   }
   body.modal-open { overflow: hidden; }
   @media (max-width: 720px) {
@@ -688,8 +830,13 @@
     .popup-field { grid-template-columns: 1fr; gap: 4px; }
     .popup-field label { margin-top: 8px; }
     .popup-field label:first-child { margin-top: 0; }
-    .modal-box { padding: 18px; }
-    .modal-actions { flex-direction: column; align-items: stretch; }
+    .modal { padding: 12px; }
+    .modal-head { padding: 16px 16px 0; }
+    .modal-head h2 { font-size: 19px; }
+    .popup-note { margin: 10px 16px 0; }
+    .modal-body { padding: 14px 16px 18px; }
+    .popup-source { padding: 12px; }
+    .modal-actions { flex-direction: column; align-items: stretch; padding: 12px 16px 16px; }
     .modal-actions button { width: 100%; }
   }
   @media (max-width: 480px) {
@@ -699,6 +846,12 @@
     .filters { grid-template-columns: 1fr; }
     #reset-filters { grid-column: auto; }
     td::before { min-width: 80px; }
+    .floating-button {
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      padding: 12px 16px;
+    }
+    .status-bar { padding: 12px; }
   }
 </style>
 </head>
@@ -714,7 +867,7 @@
       <p id="view-eyebrow" class="eyebrow">한 페이지 · 작업 1~3</p>
       <h1>결제 문자 가계부</h1>
     </div>
-    <p class="header-note">아래에서 이미지를 골라 읽고, 확인 팝업에서 승인하면 바로 '예산에 반영된 항목'에 반영돼요.</p>
+    <p class="header-note">우측 아래 '결제 데이터 넣기' 버튼으로 결제 데이터를 넣고 확인하면 바로 '예산에 반영된 항목'에 반영돼요.</p>
   </div>
 </header>
 
@@ -728,6 +881,7 @@
     <button type="button" class="sidebar-link" data-view="home" aria-current="page">사용 현황</button>
     <button type="button" class="sidebar-link" data-view="list">예산에 반영된 항목</button>
   </nav>
+  <button type="button" class="sidebar-action" id="download">budget.json 내려받기</button>
   <p class="sidebar-hint">메뉴를 누르면 해당 화면으로 이동해요.</p>
 </aside>
 
@@ -778,59 +932,66 @@
     <p class="hint">승인하지 않았거나 이미 저장된 중복인 결제는 여기에 추가되지 않아요.</p>
   </section>
 
-  <section id="view-upload" class="card" aria-labelledby="upload-title">
-    <h2 id="upload-title">결제 넣고 승인하기</h2>
-    <p class="hint">이미지를 고르거나 결제 메시지를 붙여넣고 '추출'을 누르면 5개 값을 채워 줘요. 값을 고친 뒤 확인 팝업에서 승인하면 예산에 반영돼요.</p>
-    <div class="actions">
-      <label class="file-label">이미지 선택<input id="image-input" type="file" accept="image/*"></label>
-      <button id="text-input" type="button">텍스트 입력</button>
-      <button id="clear-image" type="button">첨부 지우기</button>
-      <button id="open-popup" type="button" class="primary">확인 팝업 열기</button>
-      <button id="download" type="button">budget.json 내려받기</button>
-    </div>
-    <div id="text-panel" hidden>
-      <label class="filter" for="text-input-box">결제 메시지 붙여넣기</label>
-      <textarea id="text-input-box" rows="8" placeholder="결제 문자를 여기에 붙여넣으세요."></textarea>
-      <div class="actions">
-        <button id="extract-text" type="button" class="primary">추출</button>
-        <button id="clear-text" type="button">입력 지우기</button>
-      </div>
-      <p class="hint">규칙 파서로 추출해요. 가림 문자나 판독 불가는 빈 칸으로 두고 이유를 알려요. API 비교 모드는 이 화면에서 사용하지 않아요.</p>
-      <div id="compare-panel" hidden>
-        <h3>규칙 vs API</h3>
-        <p id="compare-summary"></p>
-        <table id="compare-table">
-          <thead>
-            <tr><th>지표</th><th>규칙</th><th>API</th><th>최종</th><th>차이</th></tr>
-          </thead>
-          <tbody id="compare-rows"></tbody>
-        </table>
-        <p id="compare-note"></p>
-      </div>
-      <p id="text-status" class="hint"></p>
-    </div>
-    <img id="image-preview" class="preview" alt="첨부한 결제 이미지 미리 보기" hidden>
-    <details id="extract-details">
-      <summary>읽은 글자 보기</summary>
-      <pre id="extract-text"></pre>
-    </details>
-    <div id="pending-fields" class="fields"></div>
-    <p id="image-status" class="hint"></p>
+  <div id="status-bar" class="status-bar" hidden>
     <p id="result" class="result" role="status" aria-live="polite"></p>
     <div id="result-actions" class="actions" hidden>
       <button id="go-list" type="button" class="primary">예산에서 확인</button>
     </div>
-  </section>
+  </div>
+  <details id="compare-details" class="compare-details">
+    <summary>규칙 vs API 진단</summary>
+    <div id="compare-panel" hidden>
+      <h3>규칙 vs API</h3>
+      <p id="compare-summary"></p>
+      <table id="compare-table">
+        <thead>
+          <tr><th>지표</th><th>규칙</th><th>API</th><th>최종</th><th>차이</th></tr>
+        </thead>
+        <tbody id="compare-rows"></tbody>
+      </table>
+      <p id="compare-note"></p>
+    </div>
+  </details>
 </main>
+
+<button id="floating-open" class="floating-button" type="button" aria-label="결제 데이터 넣기">
+  <span aria-hidden="true">+</span>
+  <span>결제 데이터 넣기</span>
+</button>
 
 <div id="popup" class="modal" hidden>
   <div class="modal-backdrop" data-close></div>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="popup-title">
-    <h2 id="popup-title">이 결제를 가계부에 넣을까요?</h2>
-    <p>승인하면 예산에 1건이 추가돼요. 일시·금액·구매처가 모두 같은 결제가 이미 있으면 추가하지 않아요.</p>
-    <p id="popup-note" class="popup-note">값을 고친 뒤 승인해 주세요. 빈 칸이 있으면 확인 불가를 체크할 수 있어요.</p>
-    <div id="popup-fields" class="popup-fields"></div>
-    <label class="popup-unconfirmed"><input type="checkbox" id="popup-unconfirmed"> 확인 불가 값도 포함해 승인</label>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-note">
+    <div class="modal-head">
+      <h2 id="popup-title">결제 데이터 넣기</h2>
+      <button id="popup-close" type="button" class="modal-close" aria-label="결제 데이터 넣기 닫기">닫기</button>
+    </div>
+    <p id="popup-note" class="popup-note">이미지를 고르거나 결제 메시지를 붙여넣고 추출하면 5개 값을 채워 줘요. 값을 확인한 뒤 승인하면 예산에 1건이 추가돼요.</p>
+    <div class="modal-body">
+      <div class="popup-source">
+        <div class="actions">
+          <button id="pick-image" type="button" class="file-label">이미지 선택</button>
+          <input id="image-input" type="file" accept="image/*" hidden>
+          <button id="clear-image" type="button">첨부 지우기</button>
+        </div>
+        <img id="image-preview" class="preview" alt="첨부한 결제 이미지 미리 보기" hidden>
+        <label class="filter" for="text-input-box">결제 메시지 붙여넣기</label>
+        <textarea id="text-input-box" rows="6" placeholder="결제 문자를 여기에 붙여넣으세요."></textarea>
+        <div class="actions">
+          <button id="extract-text" type="button" class="primary">추출</button>
+          <button id="clear-text" type="button">입력 지우기</button>
+        </div>
+        <p id="popup-text-status" class="hint"></p>
+        <details id="extract-details">
+          <summary>읽은 글자 보기</summary>
+          <pre id="extract-text-content"></pre>
+        </details>
+        <p id="popup-image-status" class="hint"></p>
+      </div>
+      <div id="popup-fields" class="popup-fields"></div>
+      <label class="popup-unconfirmed"><input type="checkbox" id="popup-unconfirmed"> 확인 불가 값도 포함해 승인</label>
+      <p id="popup-result" class="popup-result" role="status" aria-live="polite" hidden></p>
+    </div>
     <div class="modal-actions">
       <button id="reject" type="button">미승인</button>
       <button id="approve" type="button" class="primary">승인</button>
@@ -1079,6 +1240,10 @@
   var pageHeader = document.querySelector("header");
   var pageMain = document.querySelector("main");
   var pageModal = byId("popup");
+  var floatingOpen = byId("floating-open");
+  var draftSnapshot = null;
+  var draftHasCurrent = false;
+  var committedAfterOpen = false;
 
   function sidebarFocusables() {
     return Array.prototype.slice.call(
@@ -1096,6 +1261,7 @@
     pageHeader.inert = true;
     pageMain.inert = true;
     pageModal.inert = true;
+    floatingOpen.inert = true;
     menuClose.focus();
   }
 
@@ -1113,6 +1279,7 @@
     pageHeader.inert = false;
     pageMain.inert = false;
     pageModal.inert = false;
+    floatingOpen.inert = false;
     if (returnFocus !== false) {
       menuToggle.focus();
     }
@@ -1140,7 +1307,6 @@
   function showView(name) {
     var isList = name === "list";
     byId("view-stats").hidden = isList;
-    byId("view-upload").hidden = isList;
     byId("view-list-section").hidden = !isList;
     byId("view-eyebrow").textContent = isList
       ? "예산에 반영된 항목 · 한 페이지"
@@ -1215,16 +1381,7 @@
     });
   }
 
-  function popupValues() {
-    var result = {};
-    KEYS.forEach(function (key) {
-      var input = byId("popup-fields").querySelector('input[data-popup-key="' + key + '"]');
-      result[key] = input ? input.value.trim() : "";
-    });
-    return result;
-  }
-
-  function renderPopupFields(values) {
+  function renderPopupFields(source) {
     var wrap = byId("popup-fields");
     wrap.replaceChildren();
     KEYS.forEach(function (key, index) {
@@ -1237,15 +1394,91 @@
       input.type = "text";
       input.id = "popup-input-" + index;
       input.dataset.popupKey = key;
-      input.value = values[key] == null ? "" : String(values[key]);
+      input.value = source[key] == null ? "" : String(source[key]);
       row.append(label, input);
       wrap.append(row);
     });
   }
 
+  function syncPopupInputs() {
+    if (byId("popup").hidden) {
+      return;
+    }
+    KEYS.forEach(function (key) {
+      var input = byId("popup-fields").querySelector('input[data-popup-key="' + key + '"]');
+      if (input) {
+        input.value = values[key] == null ? "" : String(values[key]);
+      }
+    });
+  }
+
+  function popupFocusables() {
+    return Array.prototype.slice.call(
+      byId("popup").querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')
+    ).filter(function (element) {
+      return element.offsetWidth > 0 || element.offsetHeight > 0 || element === document.activeElement;
+    });
+  }
+
+  function handlePopupKeydown(event) {
+    if (event.key !== "Tab" || byId("popup").hidden) {
+      return;
+    }
+    var items = popupFocusables();
+    if (items.length === 0) {
+      return;
+    }
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function setPageInert(state) {
+    pageHeader.inert = state;
+    pageMain.inert = state;
+    sidebar.inert = state;
+    sidebarBackdrop.inert = state;
+    menuToggle.inert = state;
+    floatingOpen.inert = state;
+  }
+
+  function showPopupResult(message, kind) {
+    var result = byId("popup-result");
+    result.textContent = message || "";
+    result.hidden = !message;
+    if (kind) {
+      result.setAttribute("data-kind", kind);
+    } else {
+      result.removeAttribute("data-kind");
+    }
+  }
+
+  function resetDraft() {
+    renderPopupFields(hasCurrent ? values : {});
+    byId("popup-unconfirmed").checked = false;
+    showPopupResult("", null);
+    byId("popup-note").textContent = "이미지를 고르거나 결제 메시지를 붙여넣고 추출하면 5개 값을 채워 줘요. 값을 확인한 뒤 승인하면 예산에 1건이 추가돼요.";
+    byId("popup-text-status").textContent = "";
+    byId("popup-image-status").textContent = "";
+    byId("text-input-box").value = "";
+    byId("image-input").value = "";
+    var preview = byId("image-preview");
+    preview.hidden = true;
+    preview.removeAttribute("src");
+    byId("extract-text-content").textContent = "";
+    byId("extract-details").open = false;
+  }
+
   function showResult(message, kind) {
     var result = byId("result");
     result.textContent = message;
+    byId("status-bar").hidden = false;
     if (kind) {
       result.setAttribute("data-kind", kind);
     } else {
@@ -1511,29 +1744,20 @@
     byId("data-status").textContent = "budget.json에서 읽어왔어요.";
   }
 
-  function makeFields() {
-    var wrap = byId("pending-fields");
-    wrap.replaceChildren();
-    KEYS.forEach(function (key) {
-      var row = document.createElement("label");
-      row.className = "field";
-      var name = document.createElement("span");
-      name.textContent = key;
-      var input = document.createElement("input");
-      input.type = "text";
-      input.dataset.key = key;
-      input.value = values[key] == null ? "" : String(values[key]);
-      row.append(name, input);
-      wrap.append(row);
-    });
-  }
-
   function openPopup() {
+    if (saving) {
+      return;
+    }
+    draftSnapshot = Object.assign({}, values);
+    draftHasCurrent = hasCurrent;
+    committedAfterOpen = false;
     renderPopupFields(hasCurrent ? values : {});
     byId("popup-unconfirmed").checked = false;
-    byId("popup-note").textContent = "값을 고친 뒤 승인해 주세요. 빈 칸이 있으면 확인 불가를 체크할 수 있어요.";
+    showPopupResult("", null);
+    byId("popup-note").textContent = "이미지를 고르거나 결제 메시지를 붙여넣고 추출하면 5개 값을 채워 줘요. 값을 확인한 뒤 승인하면 예산에 1건이 추가돼요.";
     byId("popup").hidden = false;
     document.body.classList.add("modal-open");
+    setPageInert(true);
     var firstBlank = null;
     KEYS.forEach(function (key) {
       var input = byId("popup-fields").querySelector('input[data-popup-key="' + key + '"]');
@@ -1548,9 +1772,21 @@
     }
   }
 
-  function closePopup() {
+  function closePopup(returnFocus) {
+    if (byId("popup").hidden) {
+      return;
+    }
     byId("popup").hidden = true;
     document.body.classList.remove("modal-open");
+    setPageInert(false);
+    if (!committedAfterOpen && draftSnapshot) {
+      values = draftSnapshot;
+      hasCurrent = draftHasCurrent;
+    }
+    resetDraft();
+    if (returnFocus !== false) {
+      floatingOpen.focus();
+    }
   }
 
   function downloadBudget() {
@@ -1567,19 +1803,12 @@
     URL.revokeObjectURL(url);
   }
 
-  function saveBudget() {
-    if (isFile) {
-      downloadBudget();
-      return Promise.resolve();
-    }
-    return fetch(SAVE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(budget)
-    }).then(function (response) {
+  function fetchBudgetSnapshot() {
+    return fetch(BUDGET_URL, { cache: "no-store" }).then(function (response) {
       if (!response.ok) {
         throw new Error("HTTP " + response.status);
       }
+      return response.json();
     });
   }
 
@@ -1587,49 +1816,98 @@
     if (saving) {
       return;
     }
-    byId("result-actions").hidden = true;
-    var pending = popupValues();
+    showPopupResult("", null);
+    var pending = Object.assign({}, values);
     var blank = KEYS.filter(function (key) { return !pending[key]; });
     if (blank.length > 0 && !byId("popup-unconfirmed").checked) {
-      showResult("빈 칸이 있어요. 값을 채우거나 '확인 불가'를 체크해 주세요.", "error");
+      showPopupResult("빈 칸이 있어요: " + blank.join(", ") + ". 값을 채우거나 '확인 불가'를 체크해 주세요.", "error");
       return;
     }
     if (blank.length === KEYS.length && byId("popup-unconfirmed").checked) {
-      showResult("확인 가능한 값이 없어요. 값을 채워 주세요.", "error");
+      showPopupResult("확인 가능한 값이 없어요. 값을 채워 주세요.", "error");
       return;
     }
-    KEYS.forEach(function (key) {
-      values[key] = pending[key];
-      setField(key, pending[key]);
-    });
-    hasCurrent = true;
     if (isDuplicate(budget, pending)) {
       closePopup();
-      byId("result-actions").hidden = true;
+      byId("result-actions").hidden = false;
       showResult("이미 저장된 결제라서 새로 추가하지 않았어요. 예산 항목은 그대로예요.", "duplicate");
+      return;
+    }
+    if (isFile) {
+      budget = budget.concat([Object.assign({}, pending)]);
+      renderAll();
+      committedAfterOpen = true;
+      closePopup();
+      byId("result-actions").hidden = false;
+      showResult("승인했어요. 예산 항목이 " + budget.length + "건으로 늘었어요. 예산 파일을 내려받았으니 저장 위치를 확인해 주세요.", "ok");
+      downloadBudget();
       return;
     }
 
     var before = budget.slice();
-    budget = before.concat([Object.assign({}, pending)]);
+    var externalChanged = false;
     saving = true;
 
-    saveBudget().then(function () {
-      renderAll();
-      closePopup();
-      byId("result-actions").hidden = false;
-      showResult(
-        "승인했어요. 예산 항목이 " + budget.length + "건으로 늘었어요." +
-        (isFile ? " 예산 파일을 내려받았으니 저장 위치를 확인해 주세요." : ""),
-        "ok"
-      );
-    }).catch(function () {
+    fetchBudgetSnapshot().then(function (fresh) {
+      if (!Array.isArray(fresh)) {
+        throw new Error("예산 형식이 올바르지 않아요.");
+      }
+      var changed = fresh.length !== budget.length || !fresh.every(function (entry, index) {
+        return JSON.stringify(entry) === JSON.stringify(budget[index]);
+      });
+      if (changed) {
+        budget = fresh;
+        renderAll();
+        externalChanged = true;
+        throw new Error("external");
+      }
+      if (isDuplicate(fresh, pending)) {
+        budget = fresh;
+        renderAll();
+        saving = false;
+        closePopup();
+        byId("result-actions").hidden = false;
+        showResult("이미 저장된 결제라서 새로 추가하지 않았어요. 예산 항목은 그대로예요.", "duplicate");
+        return null;
+      }
+      var next = fresh.concat([Object.assign({}, pending)]);
+      return fetch(SAVE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(next)
+      }).then(function (response) {
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+        budget = next;
+        renderAll();
+        saving = false;
+        committedAfterOpen = true;
+        closePopup();
+        byId("result-actions").hidden = false;
+        var message = "승인했어요. 예산 항목이 " + budget.length + "건으로 늘었어요.";
+        if (isFile) {
+          message += " 예산 파일을 내려받았으니 저장 위치를 확인해 주세요.";
+        } else {
+          message += " 새로 추가된 값은 " + formatAmount(pending["결제 금액"]) + "·" + (pending["구매처"] || "구매처 없음") + "예요.";
+        }
+        if (blank.length > 0) {
+          message += " 확인 불가 값이 있어 빈 칸으로 저장했어요.";
+        }
+        showResult(message, "ok");
+        return null;
+      });
+    }).catch(function (error) {
+      saving = false;
+      if (externalChanged) {
+        showPopupResult("예산이 다른 곳에서 바뀌어서 저장하지 않았어요. 화면의 목록을 다시 불러왔어요.", "error");
+        showResult("예산이 다른 곳에서 바뀌어서 저장하지 않았어요. 새 항목은 추가되지 않았어요.", "error");
+        return;
+      }
       budget = before;
       renderAll();
-      byId("result-actions").hidden = true;
-      showResult("budget.json에 저장하지 못했어요. 서버가 켜져 있는지 확인해요.", "error");
-    }).finally(function () {
-      saving = false;
+      showPopupResult("budget.json에 저장하지 못했어요. 서버가 켜져 있는지 확인해요.", "error");
+      showResult("budget.json에 저장하지 못했어요. 예산이 바뀌지 않았어요.", "error");
     });
   }
 
@@ -1652,20 +1930,15 @@
     });
   }
 
-  function setField(key, value) {
-    var input = document.querySelector('input[data-key="' + key + '"]');
-    if (input) {
-      input.value = value;
-    }
-  }
-
   function applyExtractedText(text) {
     var extracted = formatParsed(window.parsePaymentText(text));
     KEYS.forEach(function (key) {
       values[key] = extracted[key];
-      setField(key, extracted[key]);
     });
     hasCurrent = true;
+    syncPopupInputs();
+    draftSnapshot = Object.assign({}, values);
+    draftHasCurrent = hasCurrent;
     return extracted;
   }
 
@@ -1805,6 +2078,7 @@
 
   function extractFromText(text) {
     var source = String(text == null ? "" : text);
+    byId("extract-text-content").textContent = source || "(읽은 텍스트가 없어요)";
     var rule = parsePaymentText(source);
     var ruleValues = formatParsed(rule);
     var hasMask = /[?■▩▨█*░□▒▧…]/.test(source);
@@ -1815,34 +2089,40 @@
 
     KEYS.forEach(function (key) {
       values[key] = currentValues[key];
-      setField(key, currentValues[key]);
     });
     hasCurrent = true;
+    syncPopupInputs();
+    draftSnapshot = Object.assign({}, values);
+    draftHasCurrent = hasCurrent;
 
     var missing = KEYS.filter(function (key) { return !currentValues[key]; });
 
     if (missing.length === 0) {
-      showResult("추출 완료. 5개 값이 모두 채워져 확인 팝업을 열었어요.", "ok");
-      byId("text-status").textContent = "규칙 파서로 추출했어요. 5개 값이 모두 채워졌어요.";
-      openPopup();
+      showResult("추출 완료. 5개 값이 모두 채워졌어요.", "ok");
+      byId("popup-text-status").textContent = "규칙 파서로 추출했어요. 5개 값이 모두 채워졌어요.";
+      if (byId("popup").hidden) {
+        openPopup();
+      }
     } else if (missing.length === KEYS.length) {
       showResult("결제 문자를 읽지 못해 5개 값을 모두 비웠어요.", "error");
-      byId("text-status").textContent = "이유: " + explainEmpty(source);
+      byId("popup-text-status").textContent = "이유: " + explainEmpty(source);
     } else {
-      showResult("빠진 칸이 있어 확인 팝업을 열었어요. 값을 고치거나 확인 불가를 체크해 주세요.", "rejected");
-      byId("text-status").textContent = "빠진 칸: " + missing.join(", ") + ". 나머지는 채워졌어요.";
-      openPopup();
+      showResult("빠진 칸이 있어 값을 고치거나 확인 불가를 체크해 주세요.", "rejected");
+      byId("popup-text-status").textContent = "빠진 칸: " + missing.join(", ") + ". 나머지는 채워졌어요.";
+      if (byId("popup").hidden) {
+        openPopup();
+      }
     }
 
-    renderComparison(ruleValues, null, "", currentValues, missing, [], skipped, hasMask, ruleFull, false, false);
+    renderComparison(ruleValues, null, "", currentValues, missing, [], skipped, hasMask, ruleFull, false, true);
   }
 
   async function extractFromImage(file) {
     if (isFile) {
-      byId("image-status").textContent = "파일 열기로 열면 추출이 지원되지 않아요. 서버로 열면 글자를 읽을 수 있어요.";
+      byId("popup-image-status").textContent = "파일 열기로 열면 추출이 지원되지 않아요. 서버로 열면 글자를 읽을 수 있어요.";
       return;
     }
-    byId("image-status").textContent = "이미지에서 글자를 읽는 중이에요...";
+    byId("popup-image-status").textContent = "이미지에서 글자를 읽는 중이에요...";
     try {
       var dataUrl = await fileToDataURL(file);
       var response = await fetch("/api/extract", {
@@ -1855,12 +2135,14 @@
         throw new Error(data.error || "추출에 실패했어요.");
       }
       applyExtractedText(data.text || "");
-      byId("extract-text").textContent = data.text || "(읽은 텍스트가 없어요)";
-      byId("image-status").textContent = "글자를 읽었어요. 값을 확인하거나 고친 뒤 승인해요.";
-      openPopup();
+      byId("extract-text-content").textContent = data.text || "(읽은 텍스트가 없어요)";
+      byId("popup-image-status").textContent = "글자를 읽었어요. 값을 확인하거나 고친 뒤 승인해요.";
+      if (byId("popup").hidden) {
+        openPopup();
+      }
     } catch (error) {
-      byId("extract-text").textContent = "";
-      byId("image-status").textContent = "글자 추출에 실패했어요. " + (error && error.message ? error.message : "잠시 후 다시 시도해 주세요.");
+      byId("extract-text-content").textContent = "";
+      byId("popup-image-status").textContent = "글자 추출에 실패했어요. " + (error && error.message ? error.message : "잠시 후 다시 시도해 주세요.");
     }
   }
 
@@ -1869,7 +2151,7 @@
     var preview = byId("image-preview");
     preview.hidden = true;
     preview.removeAttribute("src");
-    byId("image-status").textContent = "첨부를 지웠어요. 값은 그대로 남아 있어요.";
+    byId("popup-image-status").textContent = "첨부를 지웠어요. 값은 그대로 남아 있어요.";
   }
 
   byId("reset-filters").addEventListener("click", function () {
@@ -1914,7 +2196,7 @@
     });
   });
 
-  byId("open-popup").addEventListener("click", openPopup);
+  floatingOpen.addEventListener("click", openPopup);
   byId("approve").addEventListener("click", approve);
   byId("reject").addEventListener("click", reject);
   menuToggle.addEventListener("click", function () {
@@ -1946,15 +2228,7 @@
     }
     values[input.dataset.popupKey] = input.value;
     hasCurrent = true;
-    setField(input.dataset.popupKey, input.value);
-  });
-  byId("pending-fields").addEventListener("input", function (event) {
-    var input = event.target;
-    if (!input.matches('input[data-key]')) {
-      return;
-    }
-    values[input.dataset.key] = input.value;
-    hasCurrent = true;
+    showPopupResult("", null);
   });
   byId("popup-unconfirmed").addEventListener("change", function () {
     byId("popup-note").textContent = this.checked
@@ -1966,7 +2240,16 @@
     showResult("budget.json 파일을 내려받았어요. 저장 위치를 확인해 주세요.", "ok");
   });
   byId("clear-image").addEventListener("click", clearImage);
-  byId("popup").querySelector("[data-close]").addEventListener("click", closePopup);
+  byId("popup-close").addEventListener("click", function () {
+    closePopup();
+  });
+  byId("pick-image").addEventListener("click", function () {
+    byId("image-input").click();
+  });
+  byId("popup").querySelector("[data-close]").addEventListener("click", function () {
+    closePopup();
+  });
+  byId("popup").addEventListener("keydown", handlePopupKeydown);
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && sidebar.classList.contains("open")) {
       closeSidebar();
@@ -1974,6 +2257,14 @@
     }
     if (event.key === "Escape" && !byId("popup").hidden) {
       closePopup();
+      return;
+    }
+    if (event.key === "Tab" && !byId("popup").hidden) {
+      var items = popupFocusables();
+      if (items.length > 0 && !byId("popup").contains(document.activeElement)) {
+        event.preventDefault();
+        items[0].focus();
+      }
     }
   });
   byId("image-input").addEventListener("change", function (event) {
@@ -1983,7 +2274,7 @@
     }
     if (!file.type || file.type.indexOf("image/") !== 0) {
       clearImage();
-      byId("image-status").textContent = "이미지 파일이 아니에요. png나 jpg 파일을 골라 주세요.";
+      byId("popup-image-status").textContent = "이미지 파일이 아니에요. png나 jpg 파일을 골라 주세요.";
       return;
     }
     var preview = byId("image-preview");
@@ -1992,23 +2283,15 @@
     extractFromImage(file);
   });
 
-  byId("text-input").addEventListener("click", function () {
-    var panel = byId("text-panel");
-    panel.hidden = !panel.hidden;
-    if (!panel.hidden) {
-      byId("text-input-box").focus();
-      byId("text-status").textContent = "결제 메시지를 붙여넣고 '추출'을 눌러요.";
-    }
-  });
   byId("extract-text").addEventListener("click", function () {
     extractFromText(byId("text-input-box").value);
   });
   byId("clear-text").addEventListener("click", function () {
     byId("text-input-box").value = "";
-    byId("text-status").textContent = "입력칸을 지웠어요. 추출된 값은 그대로 있어요.";
+    byId("popup-text-status").textContent = "입력칸을 지웠어요. 추출된 값은 그대로 있어요.";
   });
 
-  makeFields();
+  renderPopupFields({});
   loadBudget();
 })();
 </script>
