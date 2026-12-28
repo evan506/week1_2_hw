@@ -31,6 +31,5 @@ node_modules/
 .cred
 github-publish/
 
-# 수업 자료와 결제 내역
+# 수업 자료
 sample/
-budget.json
