@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>responsive check</title>
+<style>
+  body { margin: 0; font: 12px sans-serif; background: #eef1f4; }
+  .wrap { padding: 8px; }
+  .label { margin: 8px 0 4px; font-weight: 700; }
+  iframe { border: 1px solid #8a949e; display: block; width: 100%; height: 450px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<pre id="out">running</pre>
+<script>
+  const widths = [320, 390, 768, 1280];
+  const wrap = document.getElementById("wrap");
+  const out = document.getElementById("out");
+  const frames = [];
+
+  widths.forEach((width, index) => {
+    const label = document.createElement("div");
+    label.className = "label";
+    label.textContent = width + "px";
+    const frame = document.createElement("iframe");
+    frame.src = "/app/index.html";
+    frame.style.width = width + "px";
+    frame.style.height = "450px";
+    wrap.append(label, frame);
+    frames.push(frame);
+  });
+
+  function ready(win) {
+    return new Promise((resolve) => {
+      if (win.document.readyState === "complete") {
+        setTimeout(resolve, 300);
+      } else {
+        win.addEventListener("load", () => setTimeout(resolve, 300), { once: true });
+      }
+    });
+  }
+
+  function measure(frame, width) {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        const doc = frame.contentDocument;
+        const win = frame.contentWindow;
+        const root = doc.documentElement;
+        const before = { scrollWidth: root.scrollWidth, clientWidth: root.clientWidth };
+        doc.getElementById("open-popup").click();
+        setTimeout(() => {
+          const box = doc.querySelector(".modal-box");
+          const rect = box ? box.getBoundingClientRect() : null;
+          const result = {
+            width: width,
+            overflowX: before.scrollWidth > before.clientWidth + 1,
+            scrollWidth: before.scrollWidth,
+            clientWidth: before.clientWidth,
+            modalOpen: !doc.getElementById("entry-modal").hidden,
+            modalRect: rect ? {
+              left: Math.round(rect.left),
+              right: Math.round(rect.right),
+              width: Math.round(rect.width),
+              height: Math.round(rect.height)
+            } : null,
+            viewportWidth: win.innerWidth,
+            modalInside: rect ? rect.left >= -1 && rect.right <= win.innerWidth + 1 : null
+          };
+          doc.querySelector(".modal-close").click();
+          resolve(result);
+        }, 250);
+      }, 400);
+    });
+  }
+
+  (async () => {
+    const results = [];
+    for (let i = 0; i < frames.length; i += 1) {
+      await ready(frames[i].contentWindow);
+      results.push(await measure(frames[i], widths[i]));
+    }
+    out.textContent = JSON.stringify(results, null, 2);
+  })();
+</script>
+</body>
+</html>

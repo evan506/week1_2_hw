@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>calendar harness</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 20px; }
+  #out { background: #111; color: #eee; padding: 16px; white-space: pre-wrap; font: 13px/1.45 ui-monospace, monospace; }
+  .pass { color: #0b6b3a; font-weight: 700; }
+  .fail { color: #b23a2f; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>달력 가독성 자동 점검</h1>
+<p>각 폭별로 iframe을 열어 달력 셀 표시, 빈 날짜, 글자 크기, 일별 합계, 월 이동, 반응형 재렌더를 확인해요.</p>
+<pre id="out">running</pre>
+<script>
+const WIDTHS = [320, 360, 390, 430, 768, 900, 1280];
+const results = [];
+const samples = {};
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function waitFor(predicate, timeout, label) {
+  const deadline = Date.now() + (timeout || 5000);
+  return new Promise((resolve, reject) => {
+    const tick = () => {
+      let value = false;
+      try { value = predicate(); } catch (error) { value = false; }
+      if (value) { resolve(true); return; }
+      if (Date.now() > deadline) { reject(new Error("timeout: " + (label || "condition"))); return; }
+      setTimeout(tick, 60);
+    };
+    tick();
+  });
+}
+
+function check(width, name, pass, detail) {
+  results.push({ width, name, pass: !!pass, detail: detail === undefined ? "" : String(detail) });
+}
+
+function modeFor(width) {
+  if (width >= 900) return "full";
+  if (width >= 361) return "compact";
+  return "sign";
+}
+
+function cellText(doc, date) {
+  const el = doc.querySelector('#calendar [data-date="' + date + '"]');
+  return el ? el.innerText.replace(/\n/g, " ").trim() : "";
+}
+
+function runWidth(width) {
+  return new Promise((resolve) => {
+    const frame = document.createElement("iframe");
+    frame.setAttribute("scrolling", "no");
+    frame.style.cssText = "width:" + width + "px;height:2500px;border:1px solid #999;margin:8px 0;";
+    frame.src = "/app/index.html";
+    document.body.appendChild(frame);
+    frame.addEventListener("load", () => {
+      setTimeout(() => { inspect(width, frame).then(resolve).catch((error) => {
+        check(width, "실행 예외", false, error.message);
+        frame.remove();
+        resolve();
+      }); }, 250);
+    });
+  });
+}
+
+async function inspect(width, frame) {
+  const doc = frame.contentDocument;
+  const win = frame.contentWindow;
+  const $ = (sel) => doc.querySelector(sel);
+  const $$ = (sel) => Array.from(doc.querySelectorAll(sel));
+  const expected = modeFor(width);
+
+  await waitFor(() => doc.getElementById("stat-income").textContent !== "—"
+    && doc.querySelector('#calendar [data-date="2026-12-01"]'), 6000, "calendar ready");
+
+  const calendarText = $("#calendar").innerText;
+  check(width, "빈 날짜에 '—' 없음", calendarText.indexOf("—") === -1, "calendar contains em dash");
+  check(width, "가로 넘침 없음", doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 1,
+    "scrollWidth=" + doc.documentElement.scrollWidth + " clientWidth=" + doc.documentElement.clientWidth);
+
+  const empty = $('[data-date="2026-12-04"]');
+  check(width, "거래 없는 날짜에 금액 줄 없음",
+    empty && !empty.querySelector(".day-line") && empty.textContent.indexOf("—") === -1,
+    empty ? JSON.stringify(empty.innerText) : "cell not found");
+
+  const day1 = $('[data-date="2026-12-01"]');
+  const text1 = day1 ? day1.innerText.replace(/\n/g, " ").trim() : "";
+  const day29 = $('[data-date="2026-12-29"]');
+  const text29 = day29 ? day29.innerText.replace(/\n/g, " ").trim() : "";
+  const day28 = $('[data-date="2026-12-28"]');
+  const text28 = day28 ? day28.innerText.replace(/\n/g, " ").trim() : "";
+
+  if (expected === "full") {
+    check(width, "데스크톱 실제 금액(천 단위 쉼표)", text1.indexOf("-60,000") !== -1 && text29.indexOf("+200,000") !== -1 && text29.indexOf("-19,000") !== -1,
+      "12/01=[" + text1 + "] 12/29=[" + text29 + "]");
+    check(width, "데스크톱 축약 없음", text1.indexOf("만") === -1 && text29.indexOf("만") === -1 && text28.indexOf("만") === -1,
+      "12/28=[" + text28 + "]");
+  } else if (expected === "compact") {
+    check(width, "모바일 만 단위 축약", text1.indexOf("6만") !== -1 && text29.indexOf("20만") !== -1 && text29.indexOf("1.9만") !== -1,
+      "12/01=[" + text1 + "] 12/29=[" + text29 + "]");
+    check(width, "모바일 10,000원 미만은 쉼표", text1.indexOf("60,000") === -1 && text29.indexOf("200,000") === -1,
+      "12/01=[" + text1 + "] 12/29=[" + text29 + "]");
+  } else {
+    check(width, "좁은 화면은 부호만 표시",
+      !day1.querySelector(".day-amount") && !day29.querySelector(".day-amount")
+        && day1.querySelectorAll(".day-sign").length === 1
+        && day29.querySelectorAll(".day-sign").length === 2,
+      "12/01=[" + text1 + "] 12/29=[" + text29 + "]");
+  }
+
+  const line = $('[data-date="2026-12-01"] .day-line');
+  const type = $('[data-date="2026-12-01"] .day-type');
+  const sign = $('[data-date="2026-12-01"] .day-sign');
+  const lineSize = line ? parseFloat(getComputedStyle(line).fontSize) : 0;
+  const typeSize = type ? parseFloat(getComputedStyle(type).fontSize) : 0;
+  const signSize = sign ? parseFloat(getComputedStyle(sign).fontSize) : 0;
+  if (expected === "sign") {
+    check(width, "좁은 화면 부호 글자 크기 유지", signSize >= 12, "sign=" + signSize);
+  } else {
+    check(width, "글자 크기 과도 축소 없음", lineSize >= 10 && typeSize >= 9, "line=" + lineSize + " type=" + typeSize);
+  }
+
+  $('[data-date="2026-12-29"]').click();
+  await sleep(150);
+  const rows = $$("#day-items .day-item");
+  const amounts = rows.map((row) => row.querySelector(".day-item-top strong").textContent);
+  check(width, "날짜 선택 시 정확한 거래 금액 표시",
+    rows.length === 3 && amounts.indexOf("200,000원") !== -1 && amounts.indexOf("15,000원") !== -1 && amounts.indexOf("4,000원") !== -1,
+    JSON.stringify(amounts));
+  const total = $("#day-total").textContent;
+  check(width, "날짜 선택 시 정확한 일별 합계 표시",
+    total.indexOf("수입 200,000원") !== -1 && total.indexOf("지출 19,000원") !== -1,
+    total);
+
+  $("#prev-month").click();
+  await sleep(150);
+  $("#prev-month").click();
+  await sleep(150);
+  check(width, "월 이동 시 달·지표 일치",
+    $("#calendar-month").textContent === "2026년 10월"
+      && $("#stat-income").textContent === "0원"
+      && $("#stat-expense").textContent === "0원"
+      && $("#stat-balance").textContent === "0원",
+    $("#calendar-month").textContent + " / " + $("#stat-income").textContent);
+  $("#next-month").click();
+  await sleep(150);
+  $("#next-month").click();
+  await sleep(150);
+  check(width, "월 이동 후 원래 달 복귀", $("#calendar-month").textContent === "2026년 12월", $("#calendar-month").textContent);
+
+  const beforeWidth = width;
+  frame.style.width = "1280px";
+  win.dispatchEvent(new win.Event("resize"));
+  await sleep(300);
+  const resizedFull = $('[data-date="2026-12-01"]').innerText.replace(/\n/g, " ").trim();
+  check(width, "폭 확대 시 전체 금액으로 재렌더",
+    resizedFull.indexOf("-60,000") !== -1 && resizedFull.indexOf("만") === -1,
+    resizedFull);
+  frame.style.width = beforeWidth + "px";
+  win.dispatchEvent(new win.Event("resize"));
+  await sleep(300);
+  const restored = $('[data-date="2026-12-01"]').innerText.replace(/\n/g, " ").trim();
+  const restoredOk = expected === "full"
+    ? restored.indexOf("-60,000") !== -1
+    : expected === "compact"
+      ? restored.indexOf("6만") !== -1
+      : restored.indexOf("-") !== -1 && restored.indexOf("60,000") === -1;
+  check(width, "폭 축소 시 축약으로 재렌더", restoredOk, restored);
+
+  samples[width] = { mode: expected, day1: text1, day29: text29, day28: text28, lineSize, typeSize };
+  frame.remove();
+}
+
+function summarize() {
+  const failed = results.filter((result) => !result.pass);
+  const lines = [];
+  lines.push("CALENDAR " + (failed.length ? "FAIL" : "PASS") + " " + (results.length - failed.length) + "/" + results.length);
+  WIDTHS.forEach((width) => {
+    const widthResults = results.filter((result) => result.width === width);
+    const widthFailed = widthResults.filter((result) => !result.pass);
+    lines.push(width + "px " + (widthFailed.length ? "FAIL" : "PASS")
+      + (widthFailed.length ? " — " + widthFailed.map((result) => result.name + ": " + result.detail).join(" | ") : ""));
+  });
+  lines.push("");
+  lines.push("samples");
+  [320, 390, 900, 1280].forEach((width) => {
+    if (!samples[width]) return;
+    lines.push(width + "px [" + samples[width].mode + "] 12/01=" + samples[width].day1 + " | 12/29=" + samples[width].day29 + " | 12/28=" + samples[width].day28);
+  });
+  const out = document.getElementById("out");
+  out.textContent = lines.join("\n");
+  out.className = failed.length ? "fail" : "pass";
+  document.title = "calendar-harness " + (failed.length ? "FAIL" : "PASS") + " " + (results.length - failed.length) + "/" + results.length;
+}
+
+(async () => {
+  for (const width of WIDTHS) {
+    await runWidth(width);
+  }
+  summarize();
+})().catch((error) => {
+  document.getElementById("out").textContent = "HARNESS ERROR " + error.message;
+});
+</script>
+</body>
+</html>
