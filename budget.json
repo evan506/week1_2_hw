@@ -1,1 +1,4365 @@
-[]
+[
+  {
+    "id": "0ebd0956-dd97-4698-83c7-520f5783b05f",
+    "type": "income",
+    "date": "2026-07-01",
+    "amount": 2350000,
+    "memo": "급여"
+  },
+  {
+    "id": "472c911a-a9f0-4891-a378-fd49c743825b",
+    "type": "expense",
+    "date": "2026-07-01",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "610db43f-a7a4-496a-849e-875eb84ce668",
+    "type": "expense",
+    "date": "2026-07-01",
+    "amount": 12500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "bf4981c7-9656-4dcc-b829-d598b22e3ceb",
+    "type": "expense",
+    "date": "2026-07-01",
+    "amount": 2500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "dec63581-7b02-4b09-b595-5ab18168e07f",
+    "type": "expense",
+    "date": "2026-07-02",
+    "amount": 660000,
+    "memo": "월세",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "9dd4b8f8-288b-4907-9a74-8a2c6ceca805",
+    "type": "expense",
+    "date": "2026-07-02",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "3bfcd48d-fa40-4801-94c6-cb9948c2dcdd",
+    "type": "expense",
+    "date": "2026-07-02",
+    "amount": 10000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "ee557e20-9bca-44a6-8614-c8804e7abdee",
+    "type": "expense",
+    "date": "2026-07-03",
+    "amount": 11000,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "19c4f268-1481-4939-a602-08f2e0d33b02",
+    "type": "expense",
+    "date": "2026-07-03",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "13d05792-4e1e-48df-8d21-76d3b89784fc",
+    "type": "expense",
+    "date": "2026-07-03",
+    "amount": 21000,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "3aad1b4e-f384-4157-89ff-42e5e7c1b1c5",
+    "type": "expense",
+    "date": "2026-07-05",
+    "amount": 39000,
+    "memo": "휴대폰 요금",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "126be4be-1e5b-4955-a75e-385ea71e4d2f",
+    "type": "expense",
+    "date": "2026-07-05",
+    "amount": 37000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "be05b2dd-b01b-4922-8a10-71676748bdea",
+    "type": "expense",
+    "date": "2026-07-05",
+    "amount": 9000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "2f59f713-ffa3-40a0-bef4-b8f968e74ad0",
+    "type": "expense",
+    "date": "2026-07-05",
+    "amount": 16500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "04321d16-dfcd-4856-806f-3fafa840c819",
+    "type": "expense",
+    "date": "2026-07-06",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "ede92d11-19f2-4811-9b80-f4b17eea9ff2",
+    "type": "expense",
+    "date": "2026-07-06",
+    "amount": 11000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c8a799db-63a2-4ee5-8613-56e9881992dc",
+    "type": "expense",
+    "date": "2026-07-06",
+    "amount": 8800,
+    "memo": "화장지",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "804d1e64-aa04-4a5f-b887-82fac2919c5b",
+    "type": "expense",
+    "date": "2026-07-07",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "61769a21-28d4-482a-a2ec-99edf057ef39",
+    "type": "expense",
+    "date": "2026-07-07",
+    "amount": 11000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "56bfe7ef-6f3a-42de-9e01-2d5db1e78bca",
+    "type": "expense",
+    "date": "2026-07-07",
+    "amount": 13000,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "5c18337a-58c0-4e61-82dc-8d2ff7d5bb8e",
+    "type": "expense",
+    "date": "2026-07-08",
+    "amount": 10900,
+    "memo": "음악 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "009ab1e1-93ed-42fc-825f-2dfdf7cb3035",
+    "type": "expense",
+    "date": "2026-07-08",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "799b399c-9a06-46ed-a798-6b5e6b774cba",
+    "type": "expense",
+    "date": "2026-07-08",
+    "amount": 12500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "3c67dc4e-7fec-4c21-a566-ab293a21d367",
+    "type": "expense",
+    "date": "2026-07-08",
+    "amount": 2500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "e4e0b2de-4272-4aab-b1ee-e3bb33d90951",
+    "type": "expense",
+    "date": "2026-07-09",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "7997abe2-80dc-48cb-8e74-4037be66f6f9",
+    "type": "expense",
+    "date": "2026-07-09",
+    "amount": 8500,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "686e7c18-f13d-4e77-a18f-d2dea2aa27ad",
+    "type": "expense",
+    "date": "2026-07-09",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "6ad15275-7b10-49c4-b624-55c281951993",
+    "type": "expense",
+    "date": "2026-07-09",
+    "amount": 20000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "58e04aad-88e9-440d-8a89-dd574205537b",
+    "type": "expense",
+    "date": "2026-07-09",
+    "amount": 15500,
+    "memo": "약국",
+    "category": "other",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "7a66ad96-7ba8-41cc-8a2f-686bc6915924",
+    "type": "expense",
+    "date": "2026-07-10",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "08e27fa9-836e-4656-b668-87831afd4324",
+    "type": "expense",
+    "date": "2026-07-10",
+    "amount": 7500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "93c51816-6409-4391-beb4-0061d4246b83",
+    "type": "expense",
+    "date": "2026-07-10",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "46e9f9ab-a304-4711-84ae-dcf0017a3849",
+    "type": "expense",
+    "date": "2026-07-10",
+    "amount": 19500,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "55757c18-676d-411b-82d7-228039eee494",
+    "type": "expense",
+    "date": "2026-07-11",
+    "amount": 26000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "13e3f66d-e0d4-4a21-9cb0-f02b7dfed6a4",
+    "type": "expense",
+    "date": "2026-07-12",
+    "amount": 17900,
+    "memo": "영상 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "dc9f63d2-9694-401e-a6ed-83d4fd6498c0",
+    "type": "expense",
+    "date": "2026-07-12",
+    "amount": 22500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "1ccb4387-7433-4bb0-a65b-a17d31c7e1ba",
+    "type": "expense",
+    "date": "2026-07-12",
+    "amount": 26000,
+    "memo": "전시 관람",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "6ec011bd-5508-4d1f-a9e2-fd4ba4f5f519",
+    "type": "expense",
+    "date": "2026-07-12",
+    "amount": 12500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "548152a4-db56-48f3-b4db-e1f86796090d",
+    "type": "expense",
+    "date": "2026-07-14",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "91b8d9fb-27a4-4a9a-a780-4e946c67b64a",
+    "type": "expense",
+    "date": "2026-07-14",
+    "amount": 9000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c2ecd9d4-12d3-494b-bfa4-61e7e3d91646",
+    "type": "expense",
+    "date": "2026-07-14",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "9495b1bf-d6bb-410f-a6f8-5d37ff3b9432",
+    "type": "expense",
+    "date": "2026-07-15",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "f5021f24-9419-4147-a1ef-531fddb16c60",
+    "type": "expense",
+    "date": "2026-07-15",
+    "amount": 11000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "76c27025-a3c7-4724-b89a-b515134fb54b",
+    "type": "expense",
+    "date": "2026-07-15",
+    "amount": 10200,
+    "memo": "세제",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "5532c235-521f-44ce-82db-086eb2a9a305",
+    "type": "expense",
+    "date": "2026-07-16",
+    "amount": 10000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "23d76635-6cbf-41a1-aae4-44ba4dd610bb",
+    "type": "expense",
+    "date": "2026-07-17",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "59d86dff-9d5d-49bc-9733-cee6c465ffe0",
+    "type": "expense",
+    "date": "2026-07-17",
+    "amount": 11000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "694850d6-ec5f-4e7c-9498-c984dba06204",
+    "type": "income",
+    "date": "2026-07-18",
+    "amount": 150000,
+    "memo": "주말 행사 지원비"
+  },
+  {
+    "id": "feb69167-0069-476f-ae2e-2d1b5916f9dc",
+    "type": "expense",
+    "date": "2026-07-18",
+    "amount": 22500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "af00667e-5233-45a1-b568-11c7d865378b",
+    "type": "expense",
+    "date": "2026-07-19",
+    "amount": 28500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "ec4aa262-0511-43e5-9b0a-bde4f6dceeb2",
+    "type": "expense",
+    "date": "2026-07-19",
+    "amount": 26000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "8d4a30b1-1f4c-4042-af6a-2b9157c5d4d4",
+    "type": "expense",
+    "date": "2026-07-19",
+    "amount": 20000,
+    "memo": "택시",
+    "category": "transport",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "612279e1-656c-4183-8457-5b16fa309996",
+    "type": "expense",
+    "date": "2026-07-20",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "ee7e435c-5622-4e68-a8f8-b0b62fc61562",
+    "type": "expense",
+    "date": "2026-07-20",
+    "amount": 11000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "97bd3c9b-8068-495b-9d90-60524c7c9c7a",
+    "type": "expense",
+    "date": "2026-07-20",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "99478919-63c8-46f6-acb2-0f1043d37af9",
+    "type": "expense",
+    "date": "2026-07-22",
+    "amount": 108300,
+    "memo": "관리비",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "a5a847a2-7a5c-4676-9b3b-e6af551b65d7",
+    "type": "expense",
+    "date": "2026-07-22",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "09392915-705c-40f3-8502-7a48c5a95096",
+    "type": "expense",
+    "date": "2026-07-22",
+    "amount": 11000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "84f305aa-8b97-4076-acff-5d77fd815eb6",
+    "type": "expense",
+    "date": "2026-07-22",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "8f7c801d-2f73-4967-b42e-d4e361fe7528",
+    "type": "expense",
+    "date": "2026-07-23",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "e870283b-4ce2-43d8-b447-c16a1336128f",
+    "type": "expense",
+    "date": "2026-07-23",
+    "amount": 12500,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c745c980-db66-4abf-8240-15a6f5c1bf2d",
+    "type": "expense",
+    "date": "2026-07-23",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "26a8cff3-3c6f-432f-a424-8f1594d3d5f0",
+    "type": "expense",
+    "date": "2026-07-24",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "aaf05dc0-eafb-4b49-99f1-f5595445def9",
+    "type": "expense",
+    "date": "2026-07-24",
+    "amount": 9000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "b41093f8-34c5-4aa4-b8b6-211bd6c8b7de",
+    "type": "expense",
+    "date": "2026-07-24",
+    "amount": 8600,
+    "memo": "생활용품",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "a627bc47-5a65-4e6b-9c76-abe72e6f9e67",
+    "type": "expense",
+    "date": "2026-07-25",
+    "amount": 31500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "5755c20a-c0ea-4d7a-a9f4-a569d00afebc",
+    "type": "expense",
+    "date": "2026-07-25",
+    "amount": 31000,
+    "memo": "도서 구입",
+    "category": "leisure",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "91ec94ae-136b-4913-a730-c06b7e6e0034",
+    "type": "expense",
+    "date": "2026-07-26",
+    "amount": 26000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "8c602d44-464a-4e32-b88c-6544fad47178",
+    "type": "expense",
+    "date": "2026-07-26",
+    "amount": 20000,
+    "memo": "전시 관람",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "18df77b2-e13a-4312-8bba-b8c25a33ac93",
+    "type": "expense",
+    "date": "2026-07-27",
+    "amount": 7500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "1a6b0a34-2a48-45a1-af17-bd405f4030a8",
+    "type": "expense",
+    "date": "2026-07-28",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "966da57e-9846-4054-91e8-09109d68e524",
+    "type": "expense",
+    "date": "2026-07-28",
+    "amount": 7500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "28d9c6d8-e0a1-4187-a37e-743d549b7a9a",
+    "type": "expense",
+    "date": "2026-07-28",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "fb85aa86-1de5-4125-83da-8093969b1ef3",
+    "type": "expense",
+    "date": "2026-07-28",
+    "amount": 13500,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "2a78fcc8-7738-45ad-96df-62b4d7237a2a",
+    "type": "expense",
+    "date": "2026-07-29",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "222d8c5f-423f-4845-829d-188aa4751bc1",
+    "type": "expense",
+    "date": "2026-07-29",
+    "amount": 8500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "d484e0c7-1954-4801-a76c-4128a65d98b5",
+    "type": "expense",
+    "date": "2026-07-29",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "0ba84cd5-713a-49d7-9a88-1cff8624cc65",
+    "type": "expense",
+    "date": "2026-07-30",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "e3b05c61-743c-4643-ad98-6ed5e8cecf05",
+    "type": "expense",
+    "date": "2026-07-30",
+    "amount": 9000,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "1d0a9968-8a97-412a-b147-49b1327860b3",
+    "type": "expense",
+    "date": "2026-07-30",
+    "amount": 12500,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "c6abae36-9e00-457c-ac07-9c6a4e70efee",
+    "type": "expense",
+    "date": "2026-07-31",
+    "amount": 8500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "8ea11236-4a2c-4a7e-abc0-587b43b46ebf",
+    "type": "expense",
+    "date": "2026-07-31",
+    "amount": 2500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "aa52622b-7e05-4129-8552-da0866894747",
+    "type": "income",
+    "date": "2026-08-01",
+    "amount": 2350000,
+    "memo": "급여"
+  },
+  {
+    "id": "e0d1e3f4-70e6-4bda-8c75-224360649712",
+    "type": "expense",
+    "date": "2026-08-01",
+    "amount": 23000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "923c67d0-d828-4ad1-83b7-3632a5891ff5",
+    "type": "expense",
+    "date": "2026-08-01",
+    "amount": 20000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "01d1dec8-b7ce-40aa-8588-ba9892f72eba",
+    "type": "expense",
+    "date": "2026-08-02",
+    "amount": 660000,
+    "memo": "월세",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "7c6f5a4d-0eb7-4110-a96b-a2c6112c2a3c",
+    "type": "expense",
+    "date": "2026-08-02",
+    "amount": 44500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "35b2a706-e1f0-4158-b472-e09dbf6b504f",
+    "type": "expense",
+    "date": "2026-08-02",
+    "amount": 12500,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "22459d39-e486-460d-9be7-06d28d334e33",
+    "type": "expense",
+    "date": "2026-08-03",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "b4a967ce-219f-4421-b7da-4ffa2d859094",
+    "type": "expense",
+    "date": "2026-08-03",
+    "amount": 7500,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "594cdc53-223c-4ed3-988d-fa5f93bc8b75",
+    "type": "expense",
+    "date": "2026-08-03",
+    "amount": 19500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "1a012c84-ea74-4a91-aa59-4b89876f94a6",
+    "type": "expense",
+    "date": "2026-08-05",
+    "amount": 39000,
+    "memo": "휴대폰 요금",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "ce94aecb-e242-48e6-b84a-4068ecf2482c",
+    "type": "expense",
+    "date": "2026-08-05",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "4ee6c4c8-d28e-49aa-bb5a-e87292dd32db",
+    "type": "expense",
+    "date": "2026-08-05",
+    "amount": 10000,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "b8e157fd-dd8e-455f-b857-76b5b617fa44",
+    "type": "expense",
+    "date": "2026-08-06",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "b10125c8-c750-472c-bd96-12089dffc423",
+    "type": "expense",
+    "date": "2026-08-06",
+    "amount": 12500,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "58f08430-dc2c-4bbc-af20-d9e0b5b68e20",
+    "type": "expense",
+    "date": "2026-08-06",
+    "amount": 19000,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "a4363103-1fab-46de-a89a-211c36a702a8",
+    "type": "expense",
+    "date": "2026-08-06",
+    "amount": 25900,
+    "memo": "화장지",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "fb8d912c-f6db-47f9-bff8-92c4516bf78f",
+    "type": "expense",
+    "date": "2026-08-07",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "03956153-dd25-45e2-a5b1-8878dce064f4",
+    "type": "expense",
+    "date": "2026-08-07",
+    "amount": 11000,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "172bfa3c-f86b-4e27-b985-a788b8e93eeb",
+    "type": "expense",
+    "date": "2026-08-08",
+    "amount": 10900,
+    "memo": "음악 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "7f3837fc-dcac-4bbc-ad8d-e5e7742c02be",
+    "type": "expense",
+    "date": "2026-08-08",
+    "amount": 27500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "72829174-40c7-4f65-9786-24cb4a691149",
+    "type": "expense",
+    "date": "2026-08-08",
+    "amount": 22000,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "754598dd-e6fa-4110-87b6-d7fec610da53",
+    "type": "expense",
+    "date": "2026-08-09",
+    "amount": 29500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "29c6da4c-b030-48f0-bfe0-66ca614b79d1",
+    "type": "expense",
+    "date": "2026-08-09",
+    "amount": 9000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "bb053f11-f755-402b-a713-075a3d0861f0",
+    "type": "expense",
+    "date": "2026-08-09",
+    "amount": 8500,
+    "memo": "약국",
+    "category": "other",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "a92300fd-272e-41b9-aa92-842047f1eda7",
+    "type": "expense",
+    "date": "2026-08-10",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "8972452d-ecce-4c61-b03f-2749149cc53f",
+    "type": "expense",
+    "date": "2026-08-10",
+    "amount": 10000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "4a776745-c900-4ff2-b179-154beee11bc2",
+    "type": "expense",
+    "date": "2026-08-11",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "7846d446-96ac-421c-99b1-0994ae41d8dd",
+    "type": "expense",
+    "date": "2026-08-11",
+    "amount": 11000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "f17c3989-9357-4853-bd0a-e671d73ca221",
+    "type": "expense",
+    "date": "2026-08-12",
+    "amount": 17900,
+    "memo": "영상 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "3fca3680-47e0-4543-af85-3918b350f805",
+    "type": "expense",
+    "date": "2026-08-12",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "d2c54493-f697-492e-bdac-98a8bd292b6a",
+    "type": "expense",
+    "date": "2026-08-12",
+    "amount": 8500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "6001b65d-a37e-4cd7-b105-cb54119fca3a",
+    "type": "expense",
+    "date": "2026-08-14",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "0a4279fb-f659-4c3b-a0c0-18328a84fc52",
+    "type": "expense",
+    "date": "2026-08-14",
+    "amount": 11000,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "148ed718-7a12-43e5-a292-b79e716c60cd",
+    "type": "expense",
+    "date": "2026-08-14",
+    "amount": 19000,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "8912b55f-2e3a-4083-bb57-f2c93b98f001",
+    "type": "expense",
+    "date": "2026-08-15",
+    "amount": 25000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "00882bf0-6eb1-4c2e-bc6d-d883270e27a9",
+    "type": "expense",
+    "date": "2026-08-15",
+    "amount": 14000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "a45ddbc9-0ea4-4829-9d9d-88706a647a7d",
+    "type": "expense",
+    "date": "2026-08-15",
+    "amount": 12000,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "d0df7945-7f05-4adc-ad45-de1f18ad9e6b",
+    "type": "expense",
+    "date": "2026-08-15",
+    "amount": 11900,
+    "memo": "세제",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "1e1dd4c6-4b9c-4d71-9772-7e068ff68378",
+    "type": "expense",
+    "date": "2026-08-16",
+    "amount": 33500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "11177aa9-2b0b-4da3-9a55-d4765f7dde5d",
+    "type": "expense",
+    "date": "2026-08-16",
+    "amount": 289000,
+    "memo": "여름 여행 숙박",
+    "category": "leisure",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "012dd847-a879-4172-bf81-401ea4c812e5",
+    "type": "expense",
+    "date": "2026-08-17",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "63ccdfb1-321e-448f-b58d-817c411e6785",
+    "type": "expense",
+    "date": "2026-08-17",
+    "amount": 7500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c5695a60-16d7-4a32-9ad9-c27cf87c4841",
+    "type": "expense",
+    "date": "2026-08-17",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "21365796-3b42-4b8b-8306-1b9eff721792",
+    "type": "expense",
+    "date": "2026-08-18",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "3652e63b-7488-4bf3-a049-8460c1631a99",
+    "type": "expense",
+    "date": "2026-08-18",
+    "amount": 11000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "576c440d-376c-4370-b2f2-8b523e95d62c",
+    "type": "expense",
+    "date": "2026-08-19",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "df671b03-24fe-48e8-82c6-e9dc5278d339",
+    "type": "expense",
+    "date": "2026-08-19",
+    "amount": 12500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "a3900e49-17b6-43a8-89f5-45bc08df577e",
+    "type": "expense",
+    "date": "2026-08-19",
+    "amount": 2500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "b7d2930f-98b3-4af9-bdd3-404974e54a0f",
+    "type": "expense",
+    "date": "2026-08-19",
+    "amount": 24000,
+    "memo": "택시",
+    "category": "transport",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "7095a8cb-610b-4f8e-b6d1-a9e4d782fa65",
+    "type": "expense",
+    "date": "2026-08-20",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "9c171714-a279-45ce-8a86-5ebc081058d7",
+    "type": "expense",
+    "date": "2026-08-20",
+    "amount": 7500,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c7d060d2-7c81-4595-8591-ebdf7624dfa9",
+    "type": "expense",
+    "date": "2026-08-20",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "324a8377-45cc-41f3-9ad7-11407918e9d9",
+    "type": "expense",
+    "date": "2026-08-22",
+    "amount": 122800,
+    "memo": "관리비",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "33ab55c2-5b02-4534-8025-bf4667027a35",
+    "type": "expense",
+    "date": "2026-08-22",
+    "amount": 31000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "54094df6-bded-4961-a053-fa3cda31fb30",
+    "type": "expense",
+    "date": "2026-08-22",
+    "amount": 20000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "f25a584d-9ae8-4766-b7de-ec01360cda0c",
+    "type": "expense",
+    "date": "2026-08-23",
+    "amount": 33500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "1f83cff8-bcb3-43a1-9c83-2ab1fc06d317",
+    "type": "expense",
+    "date": "2026-08-23",
+    "amount": 20000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "19023739-dca5-4bdb-83d5-a06a42f63a71",
+    "type": "expense",
+    "date": "2026-08-24",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "516a9423-7293-48fc-82c0-b1b4ab2d40a7",
+    "type": "expense",
+    "date": "2026-08-24",
+    "amount": 10000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "d3aa0b6d-a83f-4703-a895-83005dfecb7c",
+    "type": "expense",
+    "date": "2026-08-24",
+    "amount": 24700,
+    "memo": "생활용품",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "89a12ad0-8b57-45cd-ab4c-f51cb8fae9be",
+    "type": "expense",
+    "date": "2026-08-25",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "b91eead0-7b05-4338-8015-298e21472ce1",
+    "type": "expense",
+    "date": "2026-08-25",
+    "amount": 8500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "bdae9587-28c2-4192-b9ba-4de351a3afe9",
+    "type": "expense",
+    "date": "2026-08-25",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "f2d01ebe-35d0-44c1-8768-5c748d9b42bc",
+    "type": "expense",
+    "date": "2026-08-25",
+    "amount": 18000,
+    "memo": "도서 구입",
+    "category": "leisure",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "7fc10a97-5ba3-4f4b-94b7-e571db49d01a",
+    "type": "expense",
+    "date": "2026-08-26",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "32394ae8-e319-4a2c-9d7e-a8b3e7142577",
+    "type": "expense",
+    "date": "2026-08-26",
+    "amount": 11000,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "3f43ec89-3c28-4f4b-90d7-90a8efd24a65",
+    "type": "expense",
+    "date": "2026-08-27",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "a296961e-c77a-4ddd-b634-cb091d80cc76",
+    "type": "expense",
+    "date": "2026-08-27",
+    "amount": 8500,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "dcd604e8-888e-4b24-bb54-97ded42d3033",
+    "type": "expense",
+    "date": "2026-08-28",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "a824c825-2f72-434a-aeb3-d95f0c0b1233",
+    "type": "expense",
+    "date": "2026-08-28",
+    "amount": 10000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "6d7d79c5-5ec4-4f3a-8ca6-a6f78669475b",
+    "type": "expense",
+    "date": "2026-08-29",
+    "amount": 23000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "146841bf-6b47-48b9-901b-f2a00f260416",
+    "type": "expense",
+    "date": "2026-08-29",
+    "amount": 9000,
+    "memo": "전시 관람",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "f70772e9-06ba-4b01-a6a7-ac02d4e1e4cc",
+    "type": "expense",
+    "date": "2026-08-30",
+    "amount": 38500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "753fb54c-6742-40b0-b7fd-1076f6dc56d5",
+    "type": "expense",
+    "date": "2026-08-30",
+    "amount": 17500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "038576b8-74a9-4fa3-8af3-b9c9d9dc82f8",
+    "type": "expense",
+    "date": "2026-08-31",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "9ef2f7fc-b593-4fc7-8435-551f9b7be1ce",
+    "type": "expense",
+    "date": "2026-08-31",
+    "amount": 8500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "20ccba2f-eb85-4831-9cee-387f6842cbe7",
+    "type": "expense",
+    "date": "2026-08-31",
+    "amount": 2500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "0ee349cb-c70e-436f-93dd-ece87c2af4e8",
+    "type": "income",
+    "date": "2026-09-01",
+    "amount": 2350000,
+    "memo": "급여"
+  },
+  {
+    "id": "b04c58e3-4292-4df9-95ce-f178c2718340",
+    "type": "expense",
+    "date": "2026-09-01",
+    "amount": 12500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "2ceac947-2f5e-481d-81c6-b7b13adcf9c0",
+    "type": "expense",
+    "date": "2026-09-01",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "c3663c28-ebe4-4585-a5c5-437b348c793c",
+    "type": "expense",
+    "date": "2026-09-01",
+    "amount": 18500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "2535ca3e-0367-4602-a8f3-71fc63287b7f",
+    "type": "expense",
+    "date": "2026-09-02",
+    "amount": 660000,
+    "memo": "월세",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "6a790f99-3caf-47ff-9b71-d9a09822252f",
+    "type": "expense",
+    "date": "2026-09-02",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "766cf014-1030-465b-8f50-1943f4637a82",
+    "type": "expense",
+    "date": "2026-09-02",
+    "amount": 10000,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "08c07318-6a69-4ba4-a3e6-a870577b2f22",
+    "type": "expense",
+    "date": "2026-09-02",
+    "amount": 14500,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "82223235-2f8f-47d6-95a1-cbb2335fb1c0",
+    "type": "expense",
+    "date": "2026-09-03",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "2170e889-86b1-4797-af0e-886d0efbb40d",
+    "type": "expense",
+    "date": "2026-09-03",
+    "amount": 8500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "ba135c2f-70e0-455c-b48c-b6f8e21de21e",
+    "type": "expense",
+    "date": "2026-09-03",
+    "amount": 13500,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "a73f604a-558f-4f4b-a9ef-caece528d4f5",
+    "type": "expense",
+    "date": "2026-09-05",
+    "amount": 39000,
+    "memo": "휴대폰 요금",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "e228b3a7-2755-4b3e-be43-fe0d38e93185",
+    "type": "expense",
+    "date": "2026-09-05",
+    "amount": 44500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "3626407b-b1b5-4e39-8237-ec2f9220584d",
+    "type": "expense",
+    "date": "2026-09-06",
+    "amount": 41000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "dc3d252d-c463-42ef-9d7d-4f1dec3f8659",
+    "type": "expense",
+    "date": "2026-09-06",
+    "amount": 17500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "45134469-1701-4b80-940a-b73bbf3f5da4",
+    "type": "expense",
+    "date": "2026-09-06",
+    "amount": 10600,
+    "memo": "화장지",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "454af996-560c-4a68-9cdb-65e686c9633a",
+    "type": "expense",
+    "date": "2026-09-07",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "aeded43b-ae02-49dd-adc9-135319cffdca",
+    "type": "expense",
+    "date": "2026-09-07",
+    "amount": 12500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "7dc4dd6f-863f-4b82-b4af-ccfd558351f6",
+    "type": "expense",
+    "date": "2026-09-07",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "d727ab0c-07b0-4536-8ce3-6afcd9c48576",
+    "type": "expense",
+    "date": "2026-09-08",
+    "amount": 10900,
+    "memo": "음악 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "be3d88f2-b0dd-4518-93ec-ad6bce13fe62",
+    "type": "expense",
+    "date": "2026-09-08",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "f902309c-c2b9-413b-9614-fa89591ed857",
+    "type": "expense",
+    "date": "2026-09-08",
+    "amount": 10000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "36f3eef7-bc91-4996-b20c-91e6992bea65",
+    "type": "expense",
+    "date": "2026-09-08",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "2e31fe39-3f04-417b-8153-45e7be5defb4",
+    "type": "expense",
+    "date": "2026-09-09",
+    "amount": 7500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "44fdde17-9407-4d20-8b44-7f63211b2e2d",
+    "type": "expense",
+    "date": "2026-09-09",
+    "amount": 12000,
+    "memo": "약국",
+    "category": "other",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "92960905-3682-4ae2-8c0f-ebe4ee407ccd",
+    "type": "expense",
+    "date": "2026-09-10",
+    "amount": 10000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "f94b23e2-3deb-4b19-bd3f-18e5ada6e09f",
+    "type": "expense",
+    "date": "2026-09-10",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "4bc18363-b797-4d9a-950b-7a2eecd6b37a",
+    "type": "expense",
+    "date": "2026-09-10",
+    "amount": 18500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "a1781e97-7736-48f2-9c73-4b6310a75fac",
+    "type": "expense",
+    "date": "2026-09-11",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "24f544ec-af72-41be-bb27-0be0c66475d1",
+    "type": "expense",
+    "date": "2026-09-11",
+    "amount": 11000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "58848f25-2086-4f8e-8d8b-98c672d446cb",
+    "type": "expense",
+    "date": "2026-09-12",
+    "amount": 17900,
+    "memo": "영상 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "9ac801ff-cf71-4a50-bd78-d98fdb6f62d8",
+    "type": "expense",
+    "date": "2026-09-12",
+    "amount": 34000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "76c7ba0d-ff65-4710-9dd0-e5ab06d02a4d",
+    "type": "expense",
+    "date": "2026-09-12",
+    "amount": 26000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "e0dc5e4c-ba43-401c-bd6b-31a3be3210a1",
+    "type": "expense",
+    "date": "2026-09-14",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "12bc9241-40a7-4f55-bdc9-7c8fa75adee9",
+    "type": "expense",
+    "date": "2026-09-14",
+    "amount": 7500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "470ec3de-45bc-461c-9b35-a78a83b24c43",
+    "type": "expense",
+    "date": "2026-09-14",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "069086b5-59b6-489a-bb38-20ace7945a87",
+    "type": "expense",
+    "date": "2026-09-15",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "9f813604-b19a-41e1-8e10-5750d37b4bab",
+    "type": "expense",
+    "date": "2026-09-15",
+    "amount": 9000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "12108c51-0433-462d-a328-1f78b14d13fd",
+    "type": "expense",
+    "date": "2026-09-15",
+    "amount": 19500,
+    "memo": "세제",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "abb423ec-507f-40e2-97ce-a99ced8853a4",
+    "type": "expense",
+    "date": "2026-09-16",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "af57f7f5-def2-4f0b-9bbe-87415ebe93ec",
+    "type": "expense",
+    "date": "2026-09-16",
+    "amount": 7500,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "9938e74f-398d-46a1-9a8c-42bdf01662ce",
+    "type": "expense",
+    "date": "2026-09-16",
+    "amount": 15500,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "d20d67ad-3255-4066-bdee-30bbd1363181",
+    "type": "expense",
+    "date": "2026-09-17",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "e67b5cf9-c564-488b-a44e-a75abf317fd0",
+    "type": "expense",
+    "date": "2026-09-17",
+    "amount": 7500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "2b150b4e-d0ed-4b22-a69b-1d2a56855a20",
+    "type": "income",
+    "date": "2026-09-18",
+    "amount": 150000,
+    "memo": "주말 행사 지원비"
+  },
+  {
+    "id": "849ba470-9280-42d0-9f18-6c43321a2c2a",
+    "type": "expense",
+    "date": "2026-09-18",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "1aa3a36a-2b79-4ada-a7c6-850c682a0dbc",
+    "type": "expense",
+    "date": "2026-09-18",
+    "amount": 10000,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "873ae572-aa4f-425a-8794-d11dc3b50264",
+    "type": "expense",
+    "date": "2026-09-18",
+    "amount": 17500,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "5599a0c9-42f0-48c2-a673-513b800e1b46",
+    "type": "expense",
+    "date": "2026-09-19",
+    "amount": 23000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "d99cbd32-a4c6-4200-bf40-af3fbc04a729",
+    "type": "expense",
+    "date": "2026-09-19",
+    "amount": 14000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "a42887b3-6643-468f-a2ca-b50ab320ccd4",
+    "type": "expense",
+    "date": "2026-09-19",
+    "amount": 15500,
+    "memo": "택시",
+    "category": "transport",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "5b4d2c0d-678d-4b1a-bfdd-6676f325e4c1",
+    "type": "expense",
+    "date": "2026-09-20",
+    "amount": 34000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "95653008-1f3e-4f8c-8dde-35d57a1af9a7",
+    "type": "expense",
+    "date": "2026-09-22",
+    "amount": 97100,
+    "memo": "관리비",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "7150f121-1e32-4bf7-8ecb-30710001f705",
+    "type": "expense",
+    "date": "2026-09-22",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "d7911485-a3c6-4791-aa4d-3b0382f57ff7",
+    "type": "expense",
+    "date": "2026-09-22",
+    "amount": 12500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "91e68c68-c136-46ff-8a1e-17ef4c13f5e6",
+    "type": "expense",
+    "date": "2026-09-22",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "c43dc6d0-fd77-4419-bbe9-ea920cb72424",
+    "type": "expense",
+    "date": "2026-09-22",
+    "amount": 14500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "ab2c4356-cc55-4e8c-b38e-dc01efdec302",
+    "type": "expense",
+    "date": "2026-09-23",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "15c60fd0-48ce-4fe8-a7f3-2b53b45af6bc",
+    "type": "expense",
+    "date": "2026-09-23",
+    "amount": 12500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "de9ba5a6-aaf4-4d73-b168-a15d87026c23",
+    "type": "expense",
+    "date": "2026-09-23",
+    "amount": 14000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "b632e150-7698-45c4-a91c-eaf1e149306c",
+    "type": "expense",
+    "date": "2026-09-23",
+    "amount": 120000,
+    "memo": "명절 선물",
+    "category": "other",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "95021a86-e543-45e9-8ef0-a91601ea1e15",
+    "type": "expense",
+    "date": "2026-09-24",
+    "amount": 9000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "a92b11cf-eed7-4bec-8389-adb7effd49f2",
+    "type": "expense",
+    "date": "2026-09-24",
+    "amount": 9500,
+    "memo": "생활용품",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "748f3932-fb04-4fc5-a617-7329502168b3",
+    "type": "expense",
+    "date": "2026-09-25",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "3b96a7b4-5035-4567-a18c-822fbdd1e195",
+    "type": "expense",
+    "date": "2026-09-25",
+    "amount": 7500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "623fe7cd-adc3-4e5a-8127-1afcb20c4aba",
+    "type": "expense",
+    "date": "2026-09-25",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "85869204-494f-4ade-992b-0e32b40d8b5a",
+    "type": "expense",
+    "date": "2026-09-25",
+    "amount": 13500,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "eb3c1f3b-bbd5-48a9-b6dd-b597487e420e",
+    "type": "expense",
+    "date": "2026-09-25",
+    "amount": 31000,
+    "memo": "도서 구입",
+    "category": "leisure",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "aea0f8a4-5bd3-4656-9aeb-3d3a73ac663d",
+    "type": "expense",
+    "date": "2026-09-26",
+    "amount": 30500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "db9d473a-b2f7-47d6-b132-488115f892fc",
+    "type": "expense",
+    "date": "2026-09-26",
+    "amount": 22000,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "c48767ee-c5f6-4069-a647-4c7a08c7d98a",
+    "type": "expense",
+    "date": "2026-09-27",
+    "amount": 38500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "2ee039ee-7360-4142-8735-ba431f17a98e",
+    "type": "expense",
+    "date": "2026-09-27",
+    "amount": 26000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "b6c4511e-1965-4828-9176-78125dafa123",
+    "type": "expense",
+    "date": "2026-09-28",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "5f746c0c-f79e-4fb5-a1ad-39c3db64aff6",
+    "type": "expense",
+    "date": "2026-09-28",
+    "amount": 10000,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "105e2330-f4ef-4a1d-a0b8-6fc3fe63645b",
+    "type": "expense",
+    "date": "2026-09-28",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "21607326-adc9-45f5-8743-76c9ef0d01a1",
+    "type": "expense",
+    "date": "2026-09-28",
+    "amount": 21500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "e545e25d-11a1-433b-8606-0ae8409869c9",
+    "type": "expense",
+    "date": "2026-09-29",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "cb2d7197-61e8-4f08-9519-996e1466e105",
+    "type": "expense",
+    "date": "2026-09-29",
+    "amount": 8500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "b158a3fb-a8a2-4624-9777-8a9227287daa",
+    "type": "expense",
+    "date": "2026-09-30",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "e25ab5dd-d0e0-4cb2-8ec1-4da7d3ab4cd6",
+    "type": "expense",
+    "date": "2026-09-30",
+    "amount": 8500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "83151f03-7dba-42ce-88f8-eaac38400645",
+    "type": "income",
+    "date": "2026-10-01",
+    "amount": 2350000,
+    "memo": "급여"
+  },
+  {
+    "id": "6e9be3f8-4b39-465f-b1e9-cc5212d00759",
+    "type": "expense",
+    "date": "2026-10-01",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "84ac224a-2571-48cf-aadd-56a59d117e66",
+    "type": "expense",
+    "date": "2026-10-01",
+    "amount": 11000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "bf265c32-181b-4cf7-9f74-a0c00c4ec5e9",
+    "type": "expense",
+    "date": "2026-10-01",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "7932089c-758c-46c0-b470-29aa45a5c507",
+    "type": "expense",
+    "date": "2026-10-02",
+    "amount": 660000,
+    "memo": "월세",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "0b8b7827-9f4a-4a50-882f-9b01b15b8cee",
+    "type": "expense",
+    "date": "2026-10-02",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "8ddd3667-58ca-4e64-a6a0-6da71f8337eb",
+    "type": "expense",
+    "date": "2026-10-02",
+    "amount": 10000,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "0da354ed-9b00-406f-af53-a7ca37a69895",
+    "type": "expense",
+    "date": "2026-10-02",
+    "amount": 22000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "1b51af0e-19e0-405f-8361-650ef30750e2",
+    "type": "expense",
+    "date": "2026-10-03",
+    "amount": 45500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "b6a40b2d-4dd0-4439-9189-62f483d83283",
+    "type": "expense",
+    "date": "2026-10-03",
+    "amount": 26000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "6bed1764-f97c-4bc6-80ad-4e43f4fae862",
+    "type": "expense",
+    "date": "2026-10-05",
+    "amount": 39000,
+    "memo": "휴대폰 요금",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "3814d917-4683-4a58-9e75-dff0aa633e4c",
+    "type": "expense",
+    "date": "2026-10-05",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "2dc22c91-b95a-45bc-bb3e-fd45af56e90b",
+    "type": "expense",
+    "date": "2026-10-05",
+    "amount": 10000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "89795f0f-9b7a-4dd1-8376-ad5c1a9e44ab",
+    "type": "expense",
+    "date": "2026-10-05",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "1fbd7d55-d212-43dc-a852-c8a351ea7502",
+    "type": "expense",
+    "date": "2026-10-06",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "a27fdda1-0046-45dd-8abe-3ac4599b6ca3",
+    "type": "expense",
+    "date": "2026-10-06",
+    "amount": 7500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "5107996d-9a24-4ed7-9375-8e5c3388102e",
+    "type": "expense",
+    "date": "2026-10-06",
+    "amount": 15800,
+    "memo": "화장지",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "a24f87d8-ed13-4e08-89f0-4996bf6acc6b",
+    "type": "expense",
+    "date": "2026-10-07",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "7370ee06-8354-4c05-b413-ac811609c0f2",
+    "type": "expense",
+    "date": "2026-10-07",
+    "amount": 10000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "4bb7fa9a-d40d-4f67-9822-0b5357f119d1",
+    "type": "expense",
+    "date": "2026-10-08",
+    "amount": 10900,
+    "memo": "음악 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "bb7ac2db-3d80-483f-a36f-1c8ad3cb678c",
+    "type": "expense",
+    "date": "2026-10-08",
+    "amount": 11000,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "56a5f236-47ec-4df9-8e90-7a9177f70636",
+    "type": "expense",
+    "date": "2026-10-09",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "4356c818-c884-407b-b497-577be3544058",
+    "type": "expense",
+    "date": "2026-10-09",
+    "amount": 11000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "54d8fc92-0633-443c-9d9f-8a2789d38749",
+    "type": "expense",
+    "date": "2026-10-09",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "463ad47f-60b7-43ca-bd9a-0a5c664099c7",
+    "type": "expense",
+    "date": "2026-10-09",
+    "amount": 21000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "05bb7c3b-03ca-4271-a1bb-cbe4b16a89cc",
+    "type": "expense",
+    "date": "2026-10-09",
+    "amount": 12000,
+    "memo": "약국",
+    "category": "other",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "376e995c-ed9e-4369-925d-a3c9c025819f",
+    "type": "expense",
+    "date": "2026-10-10",
+    "amount": 24000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "7b80f0a7-b443-4ac1-b31d-2bd93478fe9b",
+    "type": "expense",
+    "date": "2026-10-10",
+    "amount": 14000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "f27e20af-5ff6-4be6-80f3-85911ae80363",
+    "type": "expense",
+    "date": "2026-10-11",
+    "amount": 34500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "f08f2b0d-7599-4b3f-84ee-ee27454cf9c5",
+    "type": "expense",
+    "date": "2026-10-11",
+    "amount": 26000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "8ee75cb1-96f6-4e7b-a009-82da35162747",
+    "type": "expense",
+    "date": "2026-10-12",
+    "amount": 17900,
+    "memo": "영상 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "b1e40752-9418-4605-a149-414562acf0a0",
+    "type": "expense",
+    "date": "2026-10-12",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "0abecbd8-c5db-4293-be38-34100912ee27",
+    "type": "expense",
+    "date": "2026-10-12",
+    "amount": 8500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "d4bd4b33-15b8-4e50-81a8-7e248d2bff37",
+    "type": "expense",
+    "date": "2026-10-14",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "d9283624-2f4b-44a5-879f-d84f7eeab893",
+    "type": "expense",
+    "date": "2026-10-14",
+    "amount": 10000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "402a6cd0-1aa9-41fb-86b3-c081d75b7bb8",
+    "type": "expense",
+    "date": "2026-10-14",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "40ee5a5d-2681-4aa8-9460-1848edaa7926",
+    "type": "expense",
+    "date": "2026-10-15",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "dc8ac7b9-7f47-4f94-9dc8-f1a1f544faa8",
+    "type": "expense",
+    "date": "2026-10-15",
+    "amount": 12500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "60d4e3a6-a5cb-4b27-9617-34403ebbba4e",
+    "type": "expense",
+    "date": "2026-10-15",
+    "amount": 21000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "a69b4e76-f8e0-4baa-91ac-660c8094ad81",
+    "type": "expense",
+    "date": "2026-10-15",
+    "amount": 26100,
+    "memo": "세제",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "18deb131-aa5f-49cb-810f-46908f502294",
+    "type": "expense",
+    "date": "2026-10-16",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "db345d65-1fc1-42f2-9d94-1bbc17af9b16",
+    "type": "expense",
+    "date": "2026-10-16",
+    "amount": 12500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "1d9a1b25-ff13-4423-84b7-d700dd06df2f",
+    "type": "expense",
+    "date": "2026-10-17",
+    "amount": 26000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "ef00cb2e-eb3e-4d08-be9a-62386c9010d7",
+    "type": "expense",
+    "date": "2026-10-17",
+    "amount": 9000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "8dfb13f1-6424-43fb-9981-2ed39d215b37",
+    "type": "expense",
+    "date": "2026-10-17",
+    "amount": 21000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "d86e32d1-23aa-4650-b824-81fe3218cd93",
+    "type": "expense",
+    "date": "2026-10-17",
+    "amount": 175000,
+    "memo": "책상 의자",
+    "category": "household",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "a8bd2226-269e-4ed4-a6ec-40633b22d6b9",
+    "type": "expense",
+    "date": "2026-10-18",
+    "amount": 35000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "aab8777a-fefb-48a7-a59e-8fc22cb04bb0",
+    "type": "expense",
+    "date": "2026-10-18",
+    "amount": 14000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "68d4ee81-55f2-48f3-be6f-3b573c73681d",
+    "type": "expense",
+    "date": "2026-10-19",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "f2ca1fdd-b442-4169-b202-ee6e809dbb20",
+    "type": "expense",
+    "date": "2026-10-19",
+    "amount": 12500,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "58779578-6f96-4aa6-9087-d94661b9f5b0",
+    "type": "expense",
+    "date": "2026-10-19",
+    "amount": 2500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "ce2cfdec-2bd9-40f7-b366-cf22b82b6562",
+    "type": "expense",
+    "date": "2026-10-19",
+    "amount": 21600,
+    "memo": "택시",
+    "category": "transport",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "53bdd36f-ed08-4296-8201-09c961492767",
+    "type": "expense",
+    "date": "2026-10-20",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "2a7e495a-4105-42d8-b3f7-a211f4e8c170",
+    "type": "expense",
+    "date": "2026-10-20",
+    "amount": 12500,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c60a804f-4826-460a-9cb5-7893cfcfccb1",
+    "type": "expense",
+    "date": "2026-10-20",
+    "amount": 22500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "c029ae86-77f3-4a5c-9f93-88aa88834ebc",
+    "type": "expense",
+    "date": "2026-10-22",
+    "amount": 82400,
+    "memo": "관리비",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "bf091669-4b51-471a-9471-52e4e44e3f6d",
+    "type": "expense",
+    "date": "2026-10-22",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "411ea82b-301a-45e2-a8b2-924b46d83ff1",
+    "type": "expense",
+    "date": "2026-10-22",
+    "amount": 8500,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "50cf731a-e07f-484c-a869-c096b0e3f152",
+    "type": "expense",
+    "date": "2026-10-23",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "fb350473-df91-4516-bd63-181638f5d053",
+    "type": "expense",
+    "date": "2026-10-23",
+    "amount": 11000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "18c33265-3401-496a-96c4-6fbe656dee59",
+    "type": "expense",
+    "date": "2026-10-23",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "2bc547a9-b1ad-4cc8-bf36-7115dc0238f6",
+    "type": "expense",
+    "date": "2026-10-24",
+    "amount": 45500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "91520d61-498b-48d8-920d-f809dc68accc",
+    "type": "expense",
+    "date": "2026-10-24",
+    "amount": 14000,
+    "memo": "전시 관람",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "56f23d5a-e64f-4315-bfaa-6a045db07001",
+    "type": "expense",
+    "date": "2026-10-24",
+    "amount": 9600,
+    "memo": "생활용품",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "ad4d4940-ea6b-4f8b-8432-68272392506d",
+    "type": "expense",
+    "date": "2026-10-25",
+    "amount": 33000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "1e5fc68b-3009-4935-83fa-9a88df500db3",
+    "type": "expense",
+    "date": "2026-10-25",
+    "amount": 20000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "56957d93-5616-46ca-a82d-ab2029ef58f0",
+    "type": "expense",
+    "date": "2026-10-25",
+    "amount": 20000,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "fd730051-96a2-406f-9d6a-20c2dbb5c278",
+    "type": "expense",
+    "date": "2026-10-25",
+    "amount": 18000,
+    "memo": "도서 구입",
+    "category": "leisure",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "e0614508-e9bd-4ff0-b0e5-a58d8bac77f0",
+    "type": "expense",
+    "date": "2026-10-26",
+    "amount": 11000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "b314b693-2692-49ba-a3ba-1e567ec8b065",
+    "type": "expense",
+    "date": "2026-10-26",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "b753c6af-0912-426b-9b93-e61a3b947c95",
+    "type": "expense",
+    "date": "2026-10-26",
+    "amount": 15500,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "a2e01c13-3e8f-4348-b937-74a7d6df1463",
+    "type": "expense",
+    "date": "2026-10-27",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "322ea618-2980-40ee-8185-bc55755566fa",
+    "type": "expense",
+    "date": "2026-10-27",
+    "amount": 7500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c31e4183-e143-4721-b715-464dd5a14fbc",
+    "type": "expense",
+    "date": "2026-10-27",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "bd073140-c7b0-4173-bbc2-c2378e021768",
+    "type": "expense",
+    "date": "2026-10-28",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "93d2b06f-99c5-433e-8f15-36603f68b4df",
+    "type": "expense",
+    "date": "2026-10-28",
+    "amount": 8500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "19ef96aa-f491-4460-bab7-94ff63cb43f9",
+    "type": "expense",
+    "date": "2026-10-28",
+    "amount": 19500,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "d39deb32-9731-442b-8810-a6318f326593",
+    "type": "expense",
+    "date": "2026-10-29",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "d07bfb4c-80a5-4da9-bf15-3c184ef3a014",
+    "type": "expense",
+    "date": "2026-10-29",
+    "amount": 7500,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "0b64bc04-5f44-44b1-8e03-239d53accd20",
+    "type": "expense",
+    "date": "2026-10-30",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "317ce23d-4e76-4989-8f2f-d42beceea5b6",
+    "type": "expense",
+    "date": "2026-10-30",
+    "amount": 12500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "dcc660ff-cc69-47bb-ac9d-a619212a9c7c",
+    "type": "expense",
+    "date": "2026-10-30",
+    "amount": 20000,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "214983c1-ceeb-4bb0-82f7-18ffc30e55e3",
+    "type": "expense",
+    "date": "2026-10-31",
+    "amount": 22500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "267946ca-c734-4a1d-ac5b-15d269c35d85",
+    "type": "expense",
+    "date": "2026-10-31",
+    "amount": 26000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "7ca46450-9014-483b-81dd-9bdae5e1c591",
+    "type": "income",
+    "date": "2026-11-01",
+    "amount": 2350000,
+    "memo": "급여"
+  },
+  {
+    "id": "2fd44f4c-4f8d-4958-8da9-edb6fb0d4823",
+    "type": "expense",
+    "date": "2026-11-01",
+    "amount": 23500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "d7dc1da2-94c0-4f77-a6ff-8e4b0b54fb1d",
+    "type": "expense",
+    "date": "2026-11-01",
+    "amount": 20000,
+    "memo": "전시 관람",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "f0f87b8d-d700-4b57-87a0-fbea422cc677",
+    "type": "expense",
+    "date": "2026-11-01",
+    "amount": 17500,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "b0eed775-53aa-4266-84d8-71dd2c34364a",
+    "type": "expense",
+    "date": "2026-11-02",
+    "amount": 660000,
+    "memo": "월세",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "c4c91235-d3f2-41c7-a258-b682ef9c121f",
+    "type": "expense",
+    "date": "2026-11-02",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "7bddd66b-619e-463d-97e6-347931bc1d8f",
+    "type": "expense",
+    "date": "2026-11-02",
+    "amount": 9000,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "add6a321-f588-4cb0-bfcd-a2b51dd3697d",
+    "type": "expense",
+    "date": "2026-11-03",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "9b84e608-c140-40a0-8283-0870b6d636e7",
+    "type": "expense",
+    "date": "2026-11-03",
+    "amount": 12500,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c3350d24-bdf0-4b7f-a84a-454261335555",
+    "type": "expense",
+    "date": "2026-11-03",
+    "amount": 2500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "847b951b-1eb7-4c71-b1b5-d9a8ab5caccc",
+    "type": "expense",
+    "date": "2026-11-03",
+    "amount": 20500,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "b50e9a36-caab-4145-97df-8463b4bc7694",
+    "type": "expense",
+    "date": "2026-11-05",
+    "amount": 39000,
+    "memo": "휴대폰 요금",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "9d18cfad-2534-4575-b6e7-32d32996d3af",
+    "type": "expense",
+    "date": "2026-11-05",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "72c7e9c4-d674-44ab-9093-d7010b69fd19",
+    "type": "expense",
+    "date": "2026-11-05",
+    "amount": 11000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "83e0dd9b-929a-48a3-8bf1-b47afa205d5c",
+    "type": "expense",
+    "date": "2026-11-06",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "2ce7171f-8fa6-42e3-90da-78079043ad26",
+    "type": "expense",
+    "date": "2026-11-06",
+    "amount": 8500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "eb8c4fd9-55d0-487b-96e5-ff748306409e",
+    "type": "expense",
+    "date": "2026-11-06",
+    "amount": 12500,
+    "memo": "화장지",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "7acb6ab4-8814-4f26-a5fd-9c9bcdd2b57b",
+    "type": "expense",
+    "date": "2026-11-07",
+    "amount": 38000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "6e5d54c9-aa56-4d41-a6d6-7b5fb9f4b65f",
+    "type": "expense",
+    "date": "2026-11-07",
+    "amount": 14000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "c08bfd55-a2df-4134-8b35-c3bacd0d11fe",
+    "type": "expense",
+    "date": "2026-11-08",
+    "amount": 10900,
+    "memo": "음악 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "da3e3443-5c6e-4a57-85be-c1e6b757b216",
+    "type": "expense",
+    "date": "2026-11-08",
+    "amount": 43000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "484b8af8-a855-48f5-8fa1-f8aab4efafb2",
+    "type": "expense",
+    "date": "2026-11-08",
+    "amount": 14000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "c493f5ff-8563-4e14-9f2d-320f3c2fc60f",
+    "type": "expense",
+    "date": "2026-11-09",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "20192211-0006-43f8-bce2-3018a3706d90",
+    "type": "expense",
+    "date": "2026-11-09",
+    "amount": 9000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c5c248df-dca6-4ccc-bb74-1e1a783d0fc8",
+    "type": "expense",
+    "date": "2026-11-09",
+    "amount": 2500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "92373fea-8348-4b4f-82c8-a285f1df8677",
+    "type": "expense",
+    "date": "2026-11-09",
+    "amount": 15500,
+    "memo": "약국",
+    "category": "other",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "598d5725-bfe6-4468-b16c-8fc01d06d85a",
+    "type": "expense",
+    "date": "2026-11-10",
+    "amount": 11000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "54a1195a-9523-4db7-a053-1e0bb103f47f",
+    "type": "expense",
+    "date": "2026-11-10",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "d2ae725e-bd30-43e2-8059-112bb32b36a6",
+    "type": "expense",
+    "date": "2026-11-10",
+    "amount": 12000,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "558b376a-992b-49b5-a874-7be03a383c2f",
+    "type": "expense",
+    "date": "2026-11-11",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "98db2912-9398-411f-abc2-53fbcb3dcfe2",
+    "type": "expense",
+    "date": "2026-11-11",
+    "amount": 12500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "08ea4166-e19d-4fae-ad6b-7491739b5f49",
+    "type": "expense",
+    "date": "2026-11-11",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "3797c2c0-946a-47aa-a533-da8bc04223fa",
+    "type": "expense",
+    "date": "2026-11-12",
+    "amount": 17900,
+    "memo": "영상 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "70e07db8-42bc-466e-bef7-12dbf28332ca",
+    "type": "expense",
+    "date": "2026-11-12",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "d708e13a-416d-487e-8a4d-1aa7b1a7c7b0",
+    "type": "expense",
+    "date": "2026-11-12",
+    "amount": 11000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "c994ce5a-4a6a-497f-b1ad-fc26c7d33d1f",
+    "type": "expense",
+    "date": "2026-11-12",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "a152b9d6-9369-4aba-893d-0bf98da42b6a",
+    "type": "expense",
+    "date": "2026-11-12",
+    "amount": 17500,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "5c52559a-f191-4714-852f-61a08958db31",
+    "type": "expense",
+    "date": "2026-11-14",
+    "amount": 38000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "5b592e4c-08a8-47bc-8e18-65a4a9811964",
+    "type": "expense",
+    "date": "2026-11-14",
+    "amount": 9000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "6637a5b1-260f-452d-aad2-b94f82a8d772",
+    "type": "expense",
+    "date": "2026-11-15",
+    "amount": 28000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "6a75045f-ffd6-484e-b54a-afcebf2854bc",
+    "type": "expense",
+    "date": "2026-11-15",
+    "amount": 20000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "1837c2c5-2cff-49d3-a844-ef97fdf53c3f",
+    "type": "expense",
+    "date": "2026-11-15",
+    "amount": 19200,
+    "memo": "세제",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "c25296e3-3a6a-4770-9cee-ed9553516f75",
+    "type": "expense",
+    "date": "2026-11-16",
+    "amount": 11000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "2806021d-60fa-440f-a464-9d4b105d8e43",
+    "type": "expense",
+    "date": "2026-11-17",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "6363015e-92d2-479d-95e5-954628de5c86",
+    "type": "expense",
+    "date": "2026-11-17",
+    "amount": 12500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "9a354a2a-c416-4f1f-8a73-02c16ed4edf0",
+    "type": "expense",
+    "date": "2026-11-17",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "600292d1-224e-433b-9975-3e3bfbafbe40",
+    "type": "income",
+    "date": "2026-11-18",
+    "amount": 150000,
+    "memo": "주말 행사 지원비"
+  },
+  {
+    "id": "6ce1f372-66d3-4338-826a-aff6393a817e",
+    "type": "expense",
+    "date": "2026-11-18",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "73e23a50-3cfe-46f2-bb28-52ccbc2d6805",
+    "type": "expense",
+    "date": "2026-11-18",
+    "amount": 8500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "eb816934-3ce7-4df8-a276-d5fb1f9b782a",
+    "type": "expense",
+    "date": "2026-11-19",
+    "amount": 12500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "8cfdc10f-a1ad-433c-82f7-d19f20f02b71",
+    "type": "expense",
+    "date": "2026-11-19",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "8c2e406f-0796-4eb5-8ff3-d8f306e0b6b9",
+    "type": "expense",
+    "date": "2026-11-19",
+    "amount": 24100,
+    "memo": "택시",
+    "category": "transport",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "06589ef2-a443-4a31-bfbf-f80403fef5df",
+    "type": "expense",
+    "date": "2026-11-20",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "9448e556-0eb2-4934-bea7-5c5d3ceb96df",
+    "type": "expense",
+    "date": "2026-11-20",
+    "amount": 9000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "9f6e4697-6a54-4c3b-8629-1a8e367ffab7",
+    "type": "expense",
+    "date": "2026-11-20",
+    "amount": 22000,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "7943efc8-92f1-4e03-9a2f-04528ae3b24a",
+    "type": "expense",
+    "date": "2026-11-22",
+    "amount": 94300,
+    "memo": "관리비",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "fe0fb31b-011a-4bc7-a996-013e7135dbc4",
+    "type": "expense",
+    "date": "2026-11-22",
+    "amount": 45500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "482a334a-f707-40a1-a0a2-69a316ef337d",
+    "type": "expense",
+    "date": "2026-11-22",
+    "amount": 26000,
+    "memo": "전시 관람",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "aae1674e-81af-4762-bb0d-d050552a9024",
+    "type": "expense",
+    "date": "2026-11-23",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "3e7deb52-b189-46ca-8e7a-7a5da817d9b2",
+    "type": "expense",
+    "date": "2026-11-23",
+    "amount": 10000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "9b39da1d-b4c9-428f-a298-7e9153e83147",
+    "type": "expense",
+    "date": "2026-11-23",
+    "amount": 18000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "3ea152d5-95c1-4a09-a964-3513d68ca5c0",
+    "type": "expense",
+    "date": "2026-11-24",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "caa16c72-7d75-415e-888b-ad5212130321",
+    "type": "expense",
+    "date": "2026-11-24",
+    "amount": 7500,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "33aa7278-8357-46db-9c45-82d15e24bc89",
+    "type": "expense",
+    "date": "2026-11-24",
+    "amount": 9300,
+    "memo": "생활용품",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "d43ab035-37f0-4a52-ad7f-69c2570a63c8",
+    "type": "expense",
+    "date": "2026-11-25",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "4df66a82-9ca9-4358-9864-ea690e502b95",
+    "type": "expense",
+    "date": "2026-11-25",
+    "amount": 11000,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "3abf312f-2ffe-4896-899e-69f0bd48599c",
+    "type": "expense",
+    "date": "2026-11-25",
+    "amount": 18000,
+    "memo": "도서 구입",
+    "category": "leisure",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "daf1ba00-2a1c-49cf-bc95-970e8b5f2b72",
+    "type": "expense",
+    "date": "2026-11-26",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "77773464-6af6-4e50-8c90-c25b0592441e",
+    "type": "expense",
+    "date": "2026-11-26",
+    "amount": 9000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "673613fe-d518-424a-8d37-ea287f52a472",
+    "type": "expense",
+    "date": "2026-11-26",
+    "amount": 22500,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "8bb67826-974c-48f3-bff5-18797a1ad0d4",
+    "type": "expense",
+    "date": "2026-11-27",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "6bc8f036-e715-4119-89bf-36cd08824ba2",
+    "type": "expense",
+    "date": "2026-11-27",
+    "amount": 12500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "19156258-b8bd-4581-aeb5-2fc0eb87f58a",
+    "type": "expense",
+    "date": "2026-11-27",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "c217f6f2-9f66-4358-8e1d-12f0313c22b7",
+    "type": "expense",
+    "date": "2026-11-28",
+    "amount": 45500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "478bfdf0-9c84-4c48-89d4-b5ce6c7a8228",
+    "type": "expense",
+    "date": "2026-11-28",
+    "amount": 19000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "9ff261e6-141a-46cb-8bf7-130d90e8e440",
+    "type": "expense",
+    "date": "2026-11-29",
+    "amount": 33000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "18dd2cce-32a1-4c40-adfd-a019e61fe7e3",
+    "type": "expense",
+    "date": "2026-11-29",
+    "amount": 9000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "b4c8ed8b-4b8e-4393-b79a-f5c4f5a7f7d2",
+    "type": "expense",
+    "date": "2026-11-29",
+    "amount": 22500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "d6ca2f52-e967-493d-a76b-dd9d0bf1a63f",
+    "type": "expense",
+    "date": "2026-11-30",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "4efa080c-d530-4f02-934e-401e3ed75cd5",
+    "type": "expense",
+    "date": "2026-11-30",
+    "amount": 12500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "08d90607-c8cb-4ea4-ab9e-12837868191a",
+    "type": "expense",
+    "date": "2026-11-30",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "1eae15a5-dae7-4541-860f-610d48783e27",
+    "type": "expense",
+    "date": "2026-11-30",
+    "amount": 15000,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "2e7bfe90-f448-479a-9186-125965a50e8a",
+    "type": "income",
+    "date": "2026-12-01",
+    "amount": 2350000,
+    "memo": "급여"
+  },
+  {
+    "id": "3b4655d0-eb8d-4ba7-89fc-ede437426387",
+    "type": "expense",
+    "date": "2026-12-01",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "e477ffe4-5411-45f3-8749-292bae1ec5ec",
+    "type": "expense",
+    "date": "2026-12-01",
+    "amount": 10000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "f453e842-334e-4689-89f4-1d47f9692f4d",
+    "type": "expense",
+    "date": "2026-12-01",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "e905a6ba-6a06-4aef-bb92-4f5cb0a19ef2",
+    "type": "expense",
+    "date": "2026-12-01",
+    "amount": 20000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "01bf3892-5457-44e7-8096-f2aecb32d557",
+    "type": "expense",
+    "date": "2026-12-02",
+    "amount": 660000,
+    "memo": "월세",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "2b573fae-e67d-4d13-a133-3bfbb335cbe7",
+    "type": "expense",
+    "date": "2026-12-02",
+    "amount": 10000,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "21597fde-ce24-4242-b23d-2c85249b5d3e",
+    "type": "expense",
+    "date": "2026-12-02",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "187c29f4-8460-4501-a8ee-7809b75cfb89",
+    "type": "expense",
+    "date": "2026-12-03",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "2a4c6302-3a59-404e-8a30-3f72d2f512dc",
+    "type": "expense",
+    "date": "2026-12-03",
+    "amount": 7500,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "7c12a412-1e08-4236-8e06-17fcde06b9e1",
+    "type": "expense",
+    "date": "2026-12-03",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "d2ab2e0f-cc55-4907-bb7c-23f03df082b5",
+    "type": "expense",
+    "date": "2026-12-03",
+    "amount": 18500,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "02f1f392-3736-4694-a4fd-af29d7ca9ff8",
+    "type": "expense",
+    "date": "2026-12-05",
+    "amount": 39000,
+    "memo": "휴대폰 요금",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "4a848a3f-c0d6-4aca-8fd0-5f528c02fb57",
+    "type": "expense",
+    "date": "2026-12-05",
+    "amount": 43500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "c61365bb-6937-42b5-9e1b-e2a35efe11fd",
+    "type": "expense",
+    "date": "2026-12-05",
+    "amount": 23000,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "a1706e0f-7753-4c87-ae2a-51b6d26d80c4",
+    "type": "expense",
+    "date": "2026-12-05",
+    "amount": 48000,
+    "memo": "연말 모임 식사",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "0fbfa7fe-c7a3-4fea-a29a-6516e02f761a",
+    "type": "expense",
+    "date": "2026-12-06",
+    "amount": 35500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "66bec21f-a1d1-4805-8833-9ede50fa1420",
+    "type": "expense",
+    "date": "2026-12-06",
+    "amount": 20000,
+    "memo": "전시 관람",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "1c462d48-9f76-4191-8ba2-a10a24db86a9",
+    "type": "expense",
+    "date": "2026-12-06",
+    "amount": 9800,
+    "memo": "화장지",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "5b6cf907-93e7-453d-b2ea-5f89308ea33d",
+    "type": "expense",
+    "date": "2026-12-07",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "f50d4a57-97f7-46c5-b69f-6c6aac2dcd2c",
+    "type": "expense",
+    "date": "2026-12-07",
+    "amount": 7500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "cc21f312-9df7-4362-8784-c5bcb3326ede",
+    "type": "expense",
+    "date": "2026-12-08",
+    "amount": 10900,
+    "memo": "음악 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "3adb554c-9832-4a1a-aa56-befeaa7a8346",
+    "type": "expense",
+    "date": "2026-12-08",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "d6aa21a2-551c-498c-aee5-c4c8f5f8c393",
+    "type": "expense",
+    "date": "2026-12-08",
+    "amount": 9000,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "bc1f09ee-a89e-4f1c-9236-2c49cd54328f",
+    "type": "expense",
+    "date": "2026-12-09",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "699c6fde-64a6-4dfb-94fb-0617cc55d3de",
+    "type": "expense",
+    "date": "2026-12-09",
+    "amount": 12500,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "30075da6-45e7-4489-8aa4-00f21190376e",
+    "type": "expense",
+    "date": "2026-12-09",
+    "amount": 15500,
+    "memo": "약국",
+    "category": "other",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "dec52d58-797f-4c12-a9bf-324c2c1aa28a",
+    "type": "expense",
+    "date": "2026-12-10",
+    "amount": 9000,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "36ab0ab4-993a-445d-8e15-bf536e8f99f2",
+    "type": "expense",
+    "date": "2026-12-10",
+    "amount": 2500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "167b84a6-aa3d-4b89-813a-dbc73d082b86",
+    "type": "expense",
+    "date": "2026-12-10",
+    "amount": 14000,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "89980cc2-d38b-44d2-b643-286781501c84",
+    "type": "expense",
+    "date": "2026-12-12",
+    "amount": 17900,
+    "memo": "영상 구독",
+    "category": "housing_fixed",
+    "payment_method": "자동이체"
+  },
+  {
+    "id": "84c90fdb-288b-4bbb-964f-ce226a16c62f",
+    "type": "expense",
+    "date": "2026-12-12",
+    "amount": 39000,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "2fb99fa2-11aa-47ea-afca-c62806bcfcd5",
+    "type": "expense",
+    "date": "2026-12-12",
+    "amount": 26000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "0e736f93-0626-409b-afe5-de03002d485f",
+    "type": "expense",
+    "date": "2026-12-12",
+    "amount": 62000,
+    "memo": "연말 모임 식사",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "bda4b643-440f-46cd-994b-1d5c9887c8d8",
+    "type": "expense",
+    "date": "2026-12-14",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "503e5720-dfcd-4bf7-9ead-52ecb2e01a4f",
+    "type": "expense",
+    "date": "2026-12-14",
+    "amount": 8500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "309ff48a-860c-4713-add1-2644a063c73b",
+    "type": "expense",
+    "date": "2026-12-14",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "daed7ed4-c1b2-4e5b-afa7-81b3a905cfc4",
+    "type": "expense",
+    "date": "2026-12-15",
+    "amount": 3100,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "f335fb75-f74b-49c9-93f0-73d9e4cbae06",
+    "type": "expense",
+    "date": "2026-12-15",
+    "amount": 8500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "a95a459c-9d00-4f55-951b-012e69bf1605",
+    "type": "expense",
+    "date": "2026-12-15",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "3aca8ebf-07ea-47d8-aa33-0a605fc11ea2",
+    "type": "expense",
+    "date": "2026-12-15",
+    "amount": 18400,
+    "memo": "세제",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "23615a80-b3aa-4557-8b9c-9a246f0be93b",
+    "type": "expense",
+    "date": "2026-12-16",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "abd4405c-47eb-49b6-90f4-e33dc779f467",
+    "type": "expense",
+    "date": "2026-12-16",
+    "amount": 10000,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "155588f5-44ac-4608-8855-9ab6d9ad149a",
+    "type": "expense",
+    "date": "2026-12-16",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "f53d0486-99f9-4860-86f4-f7f6b00fd5da",
+    "type": "expense",
+    "date": "2026-12-16",
+    "amount": 14500,
+    "memo": "포장 주문",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "08550722-1070-4f1f-9104-511eb5be2c2f",
+    "type": "expense",
+    "date": "2026-12-17",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "1418a15d-2385-4588-9286-442668336755",
+    "type": "expense",
+    "date": "2026-12-17",
+    "amount": 12500,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "8f402e12-2ea7-41c2-8aa5-0d227c08ada5",
+    "type": "expense",
+    "date": "2026-12-17",
+    "amount": 3500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "024b177d-32b9-48eb-adea-34c4949de30c",
+    "type": "expense",
+    "date": "2026-12-18",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "4762550e-a6b9-4eef-b358-8d9a7deb61c4",
+    "type": "expense",
+    "date": "2026-12-18",
+    "amount": 7500,
+    "memo": "덮밥",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "d80a569f-85cc-4360-8cbd-6737f1f3b79d",
+    "type": "expense",
+    "date": "2026-12-18",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "d768dfa4-095f-429b-b995-65dc453f4a2d",
+    "type": "expense",
+    "date": "2026-12-18",
+    "amount": 13000,
+    "memo": "배달",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "492f0777-e77b-4dcd-8571-1c5a74607ad8",
+    "type": "expense",
+    "date": "2026-12-18",
+    "amount": 53000,
+    "memo": "연말 모임 식사",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "42940752-a26e-4070-898a-99a8a416b461",
+    "type": "expense",
+    "date": "2026-12-19",
+    "amount": 25500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "85c22aac-bc7a-465a-905b-c8a0c25da56f",
+    "type": "expense",
+    "date": "2026-12-19",
+    "amount": 26000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "71e2b226-b0e5-47cf-86a5-198d0f8eae45",
+    "type": "expense",
+    "date": "2026-12-19",
+    "amount": 14000,
+    "memo": "저녁",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "8a2f119d-6eb2-4fdd-a393-e2cd38ba1821",
+    "type": "expense",
+    "date": "2026-12-19",
+    "amount": 16600,
+    "memo": "택시",
+    "category": "transport",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "4cfd7035-35bd-4993-88ff-a93215046039",
+    "type": "expense",
+    "date": "2026-12-20",
+    "amount": 39500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "2a6fdc98-24d5-47ce-b691-b1ae8ea22e22",
+    "type": "expense",
+    "date": "2026-12-20",
+    "amount": 14000,
+    "memo": "영화",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "d800fbc0-fda9-4a25-bb77-275fbc03c40c",
+    "type": "expense",
+    "date": "2026-12-22",
+    "amount": 112500,
+    "memo": "관리비",
+    "category": "housing_fixed",
+    "payment_method": "계좌이체"
+  },
+  {
+    "id": "3ba6c5b4-7f54-4555-9d21-fa3b21862bc8",
+    "type": "expense",
+    "date": "2026-12-22",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "73812bf9-df78-43dc-97cc-1864ec118c4c",
+    "type": "expense",
+    "date": "2026-12-22",
+    "amount": 7500,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "91381c51-7ad0-4706-ae81-5b210aed8f72",
+    "type": "expense",
+    "date": "2026-12-23",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "8b412d84-9a22-450a-978b-f3ffb09cf899",
+    "type": "expense",
+    "date": "2026-12-23",
+    "amount": 8500,
+    "memo": "구내식당",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "41e21bfa-a96e-4af4-b363-3911bd0cda72",
+    "type": "expense",
+    "date": "2026-12-24",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "07844fa1-2d03-459b-9349-812c6fc5bc8e",
+    "type": "expense",
+    "date": "2026-12-24",
+    "amount": 9000,
+    "memo": "백반",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "d24e5c07-a597-4849-aab5-5ac235a8fe78",
+    "type": "expense",
+    "date": "2026-12-24",
+    "amount": 5200,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "7bea249b-030b-41d2-b5a4-da569d5933d7",
+    "type": "expense",
+    "date": "2026-12-24",
+    "amount": 9000,
+    "memo": "생활용품",
+    "category": "household",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "457597da-19a3-4aac-8ba6-10339c33d45b",
+    "type": "expense",
+    "date": "2026-12-25",
+    "amount": 3000,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "7ed3f2ce-2cee-42b9-b909-ba99b965111c",
+    "type": "expense",
+    "date": "2026-12-25",
+    "amount": 8500,
+    "memo": "",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "665f7207-17d8-4356-81f7-ead33a2ec80e",
+    "type": "expense",
+    "date": "2026-12-25",
+    "amount": 31000,
+    "memo": "도서 구입",
+    "category": "leisure",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "a1dea7a4-9b7f-4367-90ff-b77643e0ff0b",
+    "type": "expense",
+    "date": "2026-12-25",
+    "amount": 76000,
+    "memo": "연말 모임 식사",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "f76cf6b5-06e3-4969-b3ff-ed252e2512c4",
+    "type": "expense",
+    "date": "2026-12-26",
+    "amount": 35500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "fdfcf156-cafe-4d85-85a4-f13260b556d1",
+    "type": "expense",
+    "date": "2026-12-26",
+    "amount": 20000,
+    "memo": "볼링",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "b7301323-39b4-490f-af04-6a0a65a5d5ed",
+    "type": "expense",
+    "date": "2026-12-27",
+    "amount": 30500,
+    "memo": "식료품 장보기",
+    "category": "food",
+    "payment_method": "신용카드"
+  },
+  {
+    "id": "48bd3e48-398b-48aa-ad34-991e5124f6d9",
+    "type": "expense",
+    "date": "2026-12-27",
+    "amount": 14000,
+    "memo": "전시 관람",
+    "category": "leisure",
+    "payment_method": "네이버페이"
+  },
+  {
+    "id": "f0a5237c-9358-4936-9f27-5fb7db5cfaab",
+    "type": "expense",
+    "date": "2026-12-28",
+    "amount": 3200,
+    "memo": "출퇴근",
+    "category": "transport",
+    "payment_method": "교통카드"
+  },
+  {
+    "id": "fc5d3a2e-d24b-4aa4-9bf4-998e14a95be1",
+    "type": "expense",
+    "date": "2026-12-28",
+    "amount": 11000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "체크카드"
+  },
+  {
+    "id": "91b6468b-bf63-4067-9978-722e4418bf55",
+    "type": "expense",
+    "date": "2026-12-28",
+    "amount": 4500,
+    "memo": "커피",
+    "category": "food",
+    "payment_method": "카카오페이"
+  },
+  {
+    "id": "250a5e24-00c5-46e0-95b1-fcdb375ea293",
+    "type": "expense",
+    "date": "2026-12-29",
+    "amount": 15000,
+    "memo": "점심",
+    "category": "food",
+    "payment_method": "카카오페이머니"
+  },
+  {
+    "id": "186259de-d56c-4ee7-af75-adfaa72b5fa5",
+    "type": "expense",
+    "date": "2026-12-29",
+    "amount": 4000,
+    "memo": "간식",
+    "category": "food",
+    "payment_method": "카카오페이머니"
+  },
+  {
+    "id": "baac4458-7564-4558-9c94-1e691287e3c8",
+    "type": "income",
+    "date": "2026-12-29",
+    "amount": 200000,
+    "memo": "중고 판매"
+  }
+]

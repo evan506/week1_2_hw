@@ -74,6 +74,10 @@
     font-size: 13px;
     color: var(--muted);
   }
+  .calendar-status {
+    margin-top: 8px;
+    font-size: 12.5px;
+  }
   .hint[data-kind="error"] {
     color: var(--danger);
     font-weight: 600;
@@ -123,111 +127,193 @@
     line-height: 1;
   }
   .icon-button:hover { border-color: #9aa6b2; }
-  main {
-    max-width: 1100px;
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 22px 20px 110px;
+    padding: 0 28px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #ffffff;
     display: grid;
-    gap: 18px;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+  .brand-mark svg { width: 16px; height: 16px; }
+  .month-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  .nav-arrow {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    padding: 0 0 2px;
+  }
+  .nav-arrow:hover { border-color: #9aa6b2; background: #f8fafb; }
+  .month-label {
+    min-width: 132px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .today-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .today-btn:hover { background: #f8fafb; }
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px 120px;
   }
   .card {
     min-width: 0;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 22px;
+    padding: 20px;
   }
-  .card-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .card-head h2 { margin-top: 2px; }
-  .stats {
+  .summary {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .stat {
-    min-width: 0;
-    padding: 14px 16px;
+    background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #f8fafb;
+    border-radius: 14px;
+    padding: 18px 24px;
+    margin: 18px 0;
   }
-  .stat-label {
+  .summary-item {
+    min-width: 0;
+    padding: 0 24px;
+    border-left: 1px solid var(--line-soft);
+  }
+  .summary-item:first-child { border-left: 0; padding-left: 0; }
+  .summary-item:last-child { padding-right: 0; }
+  .summary-label {
     display: block;
     font-size: 13px;
+    font-weight: 600;
     color: var(--muted);
   }
-  .stat strong {
+  .summary-value {
     display: block;
-    margin-top: 4px;
-    font-size: 20px;
-    line-height: 1.4;
+    margin-top: 2px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
     font-variant-numeric: tabular-nums;
   }
-  .stat strong.negative { color: var(--expense); }
-  .stat strong.unavailable { color: var(--muted); }
-  .calendar-nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 0 0 auto;
-  }
-  .calendar-month {
-    margin: 0 0 10px;
-    font-size: 20px;
-    font-weight: 700;
+  .summary-value.income { color: var(--income); }
+  .summary-value.expense { color: var(--expense); }
+  .summary-value.negative { color: var(--expense); }
+  .summary-value.unavailable { color: var(--muted); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
   }
   .weekdays {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 6px;
     margin-bottom: 6px;
   }
   .weekdays span {
     padding: 0 4px;
     text-align: center;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--muted);
   }
   .calendar {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 6px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--card);
   }
   .calendar-day {
     min-width: 0;
-    min-height: 104px;
-    padding: 7px;
+    min-height: 96px;
+    padding: 7px 8px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #f8fafb;
+    border: 0;
+    border-right: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--card);
     color: var(--ink);
     text-align: left;
+    border-radius: 0;
   }
-  .calendar-day:hover { border-color: #9aa6b2; }
+  .calendar-day:nth-child(7n) { border-right: 0; }
+  .calendar-day:nth-last-child(-n + 7) { border-bottom: 0; }
+  .calendar-day:hover { background: #f8fafb; }
   .calendar-day.blank {
-    background: transparent;
+    background: var(--card);
     border-color: transparent;
     cursor: default;
   }
-  .calendar-day.has-data {
-    background: #eef5fa;
-    border-color: #b9cfe0;
-  }
+  .calendar-day.blank:hover { background: var(--card); }
+  .calendar-day.other-month { background: #fcfdff; color: #9aa1a8; }
+  .calendar-day.has-data { background: #fbfcfe; }
   .calendar-day.selected {
-    background: #dce9f2;
-    border-color: var(--accent);
-    box-shadow: inset 0 0 0 2px rgba(31, 95, 139, 0.12);
+    background: var(--soft);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .calendar-day.selected:hover { background: #e2ecf5; }
+  .calendar-day .day-number {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
   .calendar-day.today .day-number {
     display: inline-flex;
@@ -240,10 +326,7 @@
     color: #ffffff;
     font-size: 12px;
   }
-  .day-number {
-    font-size: 14px;
-    font-weight: 700;
-  }
+  .calendar-day.selected .day-number { font-weight: 700; }
   .day-lines {
     display: grid;
     gap: 2px;
@@ -251,121 +334,138 @@
     min-width: 0;
   }
   .day-line {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    min-width: 0;
+    display: block;
     font-size: 11px;
-    line-height: 1.3;
+    font-weight: 600;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-overflow: clip;
   }
   .day-line.income { color: var(--income); }
   .day-line.expense { color: var(--expense); }
   .day-amount { font-weight: 700; }
-  .day-type { font-size: 10px; font-weight: 700; }
-  .day-sign {
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  .list-head-actions {
+  .day-type { font-size: 9px; font-weight: 700; margin-left: 3px; }
+
+  .list-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 12px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line-soft);
   }
-  .day-list {
-    display: grid;
-    gap: 10px;
+  .list-head-text { min-width: 0; }
+  .list-head h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
   }
-  .day-item {
+  .list-weekday {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 5px;
+  }
+  .day-total {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .add-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .add-btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+  .tx-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .day-item.tx {
     width: 100%;
     display: grid;
-    gap: 4px;
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: #f8fafb;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 13px 2px;
+    border: 0;
+    border-top: 1px solid var(--line-soft);
+    border-radius: 0;
+    background: transparent;
     color: var(--ink);
     text-align: left;
   }
-  .day-item:hover { border-color: #9aa6b2; }
-  .day-item.selected {
-    border-color: var(--accent);
-    background: var(--soft);
+  .day-item.tx:first-child { border-top: 0; }
+  .day-item.tx:hover { background: #f8fafb; }
+  .tx-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
   }
-  .day-item-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
+  .tx-icon svg { width: 18px; height: 18px; }
+  .day-item.tx[data-category="food"] { --icon: #c2410c; --icon-bg: #fdeee7; }
+  .day-item.tx[data-category="transport"] { --icon: #1d5c8b; --icon-bg: #e8f1f8; }
+  .day-item.tx[data-category="leisure"] { --icon: #6d4aa8; --icon-bg: #f0eaf8; }
+  .day-item.tx[data-category="household"] { --icon: #2f7a45; --icon-bg: #e9f3ec; }
+  .day-item.tx[data-category="housing_fixed"] { --icon: #9a6a22; --icon-bg: #f7efe2; }
+  .day-item.tx[data-category="other"] { --icon: #5b626b; --icon-bg: #f0f1f3; }
+  .day-item.tx[data-type="income"] { --icon: #0b6b3a; --icon-bg: #e7f2eb; }
+  .tx-icon {
+    background: var(--icon-bg);
+    color: var(--icon);
   }
-  .day-item-top strong {
-    font-size: 18px;
-    font-variant-numeric: tabular-nums;
-  }
-  .pill {
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid var(--line);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .pill.income { color: var(--income); border-color: #b9d9c6; background: #eef8f1; }
-  .pill.expense { color: var(--expense); border-color: #e3bdb8; background: #fdf0ee; }
-  .day-item-meta {
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .day-item-memo {
-    font-size: 14px;
-    white-space: pre-wrap;
-  }
-  .day-item-memo.empty { color: var(--muted); }
-  .day-item-main {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-  .day-item-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 24px;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #6b7280;
-    color: #ffffff;
-  }
-  .day-item-icon svg { width: 16px; height: 16px; }
-  .day-item-icon[data-category="food"] { background: #d95d39; }
-  .day-item-icon[data-category="transport"] { background: #3d7ea6; }
-  .day-item-icon[data-category="leisure"] { background: #8a6bb1; }
-  .day-item-icon[data-category="household"] { background: #4f9d69; }
-  .day-item-icon[data-category="housing_fixed"] { background: #b07d3a; }
-  .day-item-icon[data-category="other"] { background: #6b7280; }
-  .day-item-name {
-    min-width: 0;
+  .tx-body { min-width: 0; }
+  .tx-name {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 15px;
   }
-  .empty-state {
-    padding: 24px 16px;
-    border: 1px dashed #b9c0c7;
-    border-radius: 12px;
+  .tx-meta,
+  .day-item-meta {
+    display: block;
+    margin-top: 1px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .tx-amt {
+    font-size: 14.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+  .tx-amt.income { color: var(--income); }
+  .tx-amt.expense { color: var(--expense); }
+  .empty {
+    padding: 38px 16px 42px;
     text-align: center;
     color: var(--muted);
   }
-  .empty-state .hint { margin-top: 6px; }
+  .empty-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
   .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -516,11 +616,14 @@
     font-size: 14px;
     color: var(--muted);
   }
-  .floating-button {
+  .fab {
+    display: none;
     position: fixed;
     right: 20px;
-    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     z-index: 30;
+    align-items: center;
+    gap: 6px;
     border: 1px solid var(--accent);
     border-radius: 999px;
     background: var(--accent);
@@ -530,7 +633,7 @@
     font-weight: 700;
     box-shadow: 0 10px 24px rgba(31, 95, 139, 0.28);
   }
-  .floating-button:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .fab:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
   .modal {
     position: fixed;
     inset: 0;
@@ -624,16 +727,19 @@
   }
   body.modal-open { overflow: hidden; }
   @media (max-width: 900px) {
-    .list-head-actions { align-items: flex-start; flex-direction: column; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .add-btn { display: none; }
+    .fab { display: inline-flex; }
+    main { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
   }
   @media (max-width: 720px) {
-    main { padding: 16px 12px 100px; }
-    .card { padding: 18px 16px; }
-    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .stat { padding: 12px 14px; }
-    .stat strong { font-size: 18px; }
+    main { padding: 0 12px calc(104px + env(safe-area-inset-bottom, 0px)); }
+    .card { padding: 16px; }
+    .summary { padding: 14px 18px; }
+    .summary-item { padding: 0 14px; }
+    .summary-value { font-size: 20px; }
     .calendar-day { min-height: 92px; padding: 6px; }
-    .day-line { flex-direction: column; align-items: flex-start; gap: 0; font-size: 10px; }
+    .day-line { font-size: 10px; }
     .day-type { font-size: 9px; }
     .form-grid { grid-template-columns: 1fr; }
     .span-2 { grid-column: auto; }
@@ -646,23 +752,413 @@
     .modal-foot button { flex: 1 1 auto; }
   }
   @media (max-width: 430px) {
+    .topbar-inner { padding: 0 16px; height: 58px; }
+    .month-label { min-width: 0; font-size: 15.5px; }
+    .today-btn { padding: 8px 10px; }
     .calendar-day { min-height: 82px; }
     .calendar-day .day-number { font-size: 13px; }
     .category-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stats { grid-template-columns: 1fr; }
-    .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-    .stat strong { margin-top: 0; font-size: 18px; }
-    .floating-button {
+    .summary { padding: 12px 16px; }
+    .summary-item { padding: 0 12px; }
+    .summary-value { font-size: 18px; }
+    .fab {
       right: 12px;
       left: 12px;
-      bottom: max(12px, env(safe-area-inset-bottom, 0px));
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      justify-content: center;
       text-align: center;
     }
+  }
+  @media (max-width: 389px) {
+    .topbar-inner {
+      height: auto;
+      flex-wrap: wrap;
+      padding: 8px 16px;
+      row-gap: 6px;
+    }
+    .brand { order: 1; }
+    .month-nav {
+      order: 2;
+      width: 100%;
+      justify-content: center;
+    }
+    .nav-arrow { width: 32px; height: 32px; }
+    .today-btn { padding: 7px 10px; }
+  }
+
+  .ax-analysis-entry-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .ax-analysis-entry {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #c3d6e3;
+    border-radius: 10px;
+    background: var(--soft);
+    color: var(--accent-dark);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ax-analysis-entry:hover:not(:disabled) { background: #dfeaf3; border-color: #a9c4d6; }
+  .ax-analysis-entry:disabled { opacity: 0.55; cursor: not-allowed; }
+  .ax-analysis-entry .ax-arrow { font-size: 15px; line-height: 1; }
+  .ax-entry-hint { font-size: 12.5px; color: var(--muted); }
+
+  .ax-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+  }
+  .ax-panel-backdrop { position: absolute; inset: 0; background: rgba(18, 24, 31, 0.52); }
+  .ax-panel-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(1040px, 100%);
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(18, 24, 31, 0.28);
+  }
+  .ax-panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px 24px 0;
+    flex: 0 0 auto;
+  }
+  .ax-panel-head h2 { font-size: 21px; }
+  .ax-panel-nav { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .ax-nav-arrow {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .ax-nav-arrow:hover:not(:disabled) { border-color: #9aa6b2; background: #f8fafb; }
+  .ax-nav-arrow:disabled { opacity: 0.45; cursor: not-allowed; }
+  .ax-panel-close {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ax-panel-close:hover { border-color: #9aa6b2; }
+  .ax-panel-subhead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 10px 24px 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .ax-panel-subhead strong { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ax-panel-body { min-height: 0; overflow-y: auto; padding: 18px 24px 28px; }
+  body.ax-panel-open { overflow: hidden; }
+
+  .ax-section { margin-top: 26px; }
+  .ax-section:first-child { margin-top: 4px; }
+  .ax-section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .ax-section-head h2 { font-size: 18px; }
+  .ax-section-lead { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  .ax-summary-card { border: 1px solid var(--line); border-radius: 14px; background: #fbfcfd; padding: 20px; }
+  .ax-summary-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
+  .ax-summary-hero-total { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ax-summary-hero-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .ax-summary-hero-value {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--expense);
+    font-variant-numeric: tabular-nums;
+  }
+  .ax-summary-hero-delta {
+    text-align: right;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .ax-summary-hero-delta .up { color: var(--expense); }
+  .ax-summary-hero-delta .down { color: var(--accent-dark); }
+  .ax-summary-hero-delta .flat { color: var(--muted); }
+  .ax-summary-hero-rate { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .ax-summary-period {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .ax-summary-period strong { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ax-summary-note { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .ax-summary-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  .ax-meta-item { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #ffffff; }
+  .ax-meta-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .ax-meta-value { display: block; margin-top: 2px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ax-meta-sub { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .ax-insights { display: grid; gap: 10px; }
+  .ax-insight { border: 1px solid var(--line); border-radius: 12px; background: #fbfcfd; padding: 15px 16px; }
+  .ax-insight-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .ax-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .ax-tag.up { background: #fdeceb; color: var(--danger); }
+  .ax-tag.down { background: #e8f1f8; color: var(--accent-dark); }
+  .ax-tag.neutral { background: #f1f2f4; color: var(--muted); }
+  .ax-insight-title { font-size: 14.5px; font-weight: 700; }
+  .ax-insight-text { margin-top: 6px; font-size: 14px; line-height: 1.7; }
+  .ax-action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; }
+  .ax-link-button {
+    border: 0;
+    border-bottom: 1px solid #a9c4d6;
+    background: transparent;
+    color: var(--accent-dark);
+    padding: 6px 1px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .ax-link-button:hover { border-bottom-color: var(--accent-dark); }
+  .ax-link-button:focus-visible { outline: 3px solid #9cc3dd; outline-offset: 2px; }
+  .ax-detail-host { margin-top: 12px; }
+  .ax-detail { border: 1px solid var(--line-soft); border-radius: 10px; background: #ffffff; padding: 12px 14px; }
+  .ax-detail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .ax-detail-title { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+  .ax-detail-scope { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ax-tx-row { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line-soft); }
+  .ax-tx-row:first-child { border-top: 0; }
+  .ax-tx-date { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ax-tx-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.45; }
+  .ax-tx-sub { display: block; margin-top: 1px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .ax-tx-amount { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ax-tx-empty { padding: 14px 0; font-size: 12.5px; color: var(--muted); }
+  .ax-bundle-section { margin-top: 18px; }
+  .ax-bundle-group + .ax-bundle-group { margin-top: 16px; }
+  .ax-bundle-group h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--ink-2); }
+  .ax-bundle-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    align-items: center;
+    padding: 11px 2px;
+    border-top: 1px solid var(--line-soft);
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+  }
+  .ax-bundle-item { border-top: 1px solid var(--line-soft); }
+  .ax-bundle-item:first-child { border-top: 0; }
+  .ax-bundle-item .ax-bundle-row { border-top: 0; }
+  .ax-bundle-row:hover { background: #f8fafb; }
+  .ax-bundle-main { min-width: 0; }
+  .ax-bundle-memo { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+  .ax-bundle-sub { display: block; margin-top: 1px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .ax-bundle-amount { text-align: right; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ax-bundle-amount .delta-up { color: var(--expense); }
+  .ax-bundle-amount .delta-down { color: var(--accent-dark); }
+  .ax-bundle-status { display: block; margin-top: 1px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .ax-more-button {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--ink-2);
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .ax-more-button:hover { border-color: #9aa6b2; background: #f8fafb; }
+  .ax-category-list { border-top: 1px solid var(--line); }
+  .ax-category-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 2px;
+    border: 0;
+    border-top: 1px solid var(--line-soft);
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+  }
+  .ax-category-row:first-child { border-top: 0; }
+  .ax-category-row:hover { background: #f8fafb; }
+  .ax-cat-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: 0 0 auto; }
+  .ax-cat-icon svg { width: 18px; height: 18px; }
+  .ax-category-row[data-category="food"] { --icon: #c2410c; --icon-bg: #fdeee7; }
+  .ax-category-row[data-category="transport"] { --icon: #1d5c8b; --icon-bg: #e8f1f8; }
+  .ax-category-row[data-category="leisure"] { --icon: #6d4aa8; --icon-bg: #f0eaf8; }
+  .ax-category-row[data-category="household"] { --icon: #2f7a45; --icon-bg: #e9f3ec; }
+  .ax-category-row[data-category="housing_fixed"] { --icon: #9a6a22; --icon-bg: #f7efe2; }
+  .ax-category-row[data-category="other"] { --icon: #5b626b; --icon-bg: #f0f1f3; }
+  .ax-cat-icon { background: var(--icon-bg); color: var(--icon); }
+  .ax-cat-main { min-width: 0; }
+  .ax-cat-title { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+  .ax-cat-sub { display: block; margin-top: 1px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .ax-bar { display: block; width: 100%; max-width: 420px; height: 7px; margin-top: 7px; border-radius: 999px; background: #e9ecef; overflow: hidden; }
+  .ax-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--icon, var(--accent)); }
+  .ax-cat-amount {
+    min-width: 118px;
+    text-align: right;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .ax-cat-amount .ax-share { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .ax-cat-delta { grid-column: 2 / 4; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ax-cat-delta .delta-up { color: var(--expense); }
+  .ax-cat-delta .delta-down { color: var(--accent-dark); }
+  .ax-cat-delta .delta-new { color: var(--danger); }
+  .ax-cat-delta .flat { color: var(--muted); }
+  .ax-evidence { margin-top: 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: #ffffff; padding: 10px 14px; }
+  .ax-evidence summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink-2); list-style-position: inside; }
+  .ax-evidence-list { max-height: 320px; overflow-y: auto; margin-top: 10px; border-top: 1px solid var(--line-soft); }
+  .ax-evidence-note { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+  .ax-detail-tabs { display: inline-flex; gap: 4px; margin: 10px 0 8px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: #f4f6f8; }
+  .ax-detail-tab {
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .ax-detail-tab:hover { background: #ffffff; }
+  .ax-detail-tab.active { background: #ffffff; color: var(--ink); box-shadow: 0 1px 2px rgba(18, 24, 31, 0.12); }
+  .ax-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .ax-detail-grid > div { min-width: 0; }
+  .ax-category-block { margin-top: 10px; }
+  .ax-category-block:first-child { margin-top: 0; }
+  .ax-category-block:first-child .ax-category-row { border-top: 0; }
+  .ax-category-block + .ax-category-block .ax-category-row { border-top: 1px solid var(--line-soft); }
+  .ax-empty-state { padding: 30px 16px; text-align: center; color: var(--muted); }
+  .ax-empty-state strong { display: block; font-size: 15px; color: var(--ink-2); margin-bottom: 4px; }
+  .ax-notice { margin-top: 26px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafb; }
+  .ax-notice strong { font-size: 13px; }
+  .ax-notice ul { margin: 8px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.7; color: var(--muted); }
+  .ax-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 900px) {
+    .ax-panel { padding: 12px; }
+    .ax-panel-box { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+    .ax-panel-head { padding: 16px 16px 0; }
+    .ax-panel-subhead { padding: 8px 16px 0; }
+    .ax-panel-body { padding: 16px 16px 24px; }
+    .ax-summary-meta { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .ax-analysis-entry-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .ax-analysis-entry { width: 100%; justify-content: center; }
+    .ax-summary-hero { align-items: flex-start; flex-direction: column; gap: 6px; }
+    .ax-summary-hero-delta { text-align: left; }
+    .ax-summary-hero-value { font-size: 30px; }
+    .ax-category-row { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; }
+    .ax-cat-amount { min-width: 100px; font-size: 13.5px; }
+    .ax-detail-grid { grid-template-columns: minmax(0, 1fr); }
+    .ax-tx-row { grid-template-columns: 54px minmax(0, 1fr) auto; gap: 8px; }
+    .ax-nav-arrow { width: 32px; height: 32px; }
+  }
+  @media (max-width: 430px) {
+    .ax-panel-head { flex-wrap: wrap; }
+    .ax-panel-nav { margin-left: auto; }
+    .ax-summary-card { padding: 16px; }
+    .ax-summary-hero-value { font-size: 28px; }
+    .ax-bundle-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .ax-bundle-amount { text-align: left; }
+    .ax-category-row {
+      grid-template-columns: 34px minmax(0, 1fr);
+      grid-template-areas:
+        "icon main"
+        "icon amount";
+      row-gap: 2px;
+    }
+    .ax-category-row > .ax-cat-icon { grid-area: icon; }
+    .ax-category-row > .ax-cat-main { grid-area: main; }
+    .ax-category-row > .ax-cat-amount { grid-area: amount; }
+    .ax-category-row > .ax-cat-delta { grid-column: 1 / 3; }
+    .ax-detail-grid { grid-template-columns: minmax(0, 1fr); }
+    .ax-tx-row { grid-template-columns: 48px minmax(0, 1fr) auto; }
+    .ax-tx-date { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ax-panel *, .ax-panel *::before, .ax-panel *::after { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
 <body>
 <h1 class="visually-hidden">결제 가계부</h1>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+      </span>
+      <span class="brand-name">결제 가계부</span>
+    </div>
+    <nav class="month-nav" aria-label="월 이동">
+      <button id="prev-month" class="nav-arrow" type="button" aria-label="이전 달">‹</button>
+      <span id="calendar-month" class="month-label" aria-live="polite"></span>
+      <button id="next-month" class="nav-arrow" type="button" aria-label="다음 달">›</button>
+      <button id="today-month" class="today-btn" type="button">오늘</button>
+    </nav>
+  </div>
+</header>
 
 <main id="page-main">
   <div id="load-banner" class="load-banner" role="alert" hidden>
@@ -673,58 +1169,55 @@
     <button id="retry-load" class="ghost-button" type="button">다시 시도</button>
   </div>
 
-  <section class="card" aria-labelledby="stats-title">
-    <div class="card-head">
-      <div>
-        <p class="eyebrow">사용 현황</p>
-        <h2 id="stats-title">수입·지출·잔액</h2>
-      </div>
+  <section class="summary" id="summary" aria-labelledby="stats-title">
+    <h2 id="stats-title" class="visually-hidden">이번 달 수입·지출·잔액</h2>
+    <div class="summary-item">
+      <span class="summary-label">수입</span>
+      <strong id="stat-income" class="summary-value income">0원</strong>
     </div>
-    <div id="stats" class="stats">
-      <div class="stat"><span class="stat-label">월 수입</span><strong id="stat-income">0원</strong></div>
-      <div class="stat"><span class="stat-label">월 지출</span><strong id="stat-expense">0원</strong></div>
-      <div class="stat"><span class="stat-label">잔액</span><strong id="stat-balance">0원</strong></div>
+    <div class="summary-item">
+      <span class="summary-label">지출</span>
+      <strong id="stat-expense" class="summary-value expense">0원</strong>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">잔액</span>
+      <strong id="stat-balance" class="summary-value">0원</strong>
+    </div>
+    <div class="ax-analysis-entry-row">
+      <button id="open-analysis" class="ax-analysis-entry" type="button" disabled>소비 분석 <span class="ax-arrow" aria-hidden="true">→</span></button>
+      <span class="ax-entry-hint">선택한 달의 분석 결과를 패널로 열어요.</span>
     </div>
   </section>
 
-  <section class="card" aria-labelledby="calendar-title">
-    <div class="card-head">
-      <div>
-        <p class="eyebrow">월별 달력</p>
-        <h2 id="calendar-title">기록 날짜별 달력</h2>
+  <div class="layout">
+    <section class="card" aria-labelledby="calendar-title">
+      <h2 id="calendar-title" class="visually-hidden">기록 달력</h2>
+      <div class="weekdays" aria-hidden="true">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
       </div>
-      <div class="calendar-nav">
-        <button id="prev-month" class="icon-button" type="button" aria-label="이전 달">‹</button>
-        <button id="today-month" class="ghost-button" type="button">오늘</button>
-        <button id="next-month" class="icon-button" type="button" aria-label="다음 달">›</button>
-      </div>
-    </div>
-    <div id="calendar-month" class="calendar-month" aria-live="polite"></div>
-    <div class="weekdays" aria-hidden="true">
-      <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
-    </div>
-    <div id="calendar" class="calendar" role="group" aria-label="월별 기록 달력"></div>
-    <p id="month-summary" class="hint"></p>
-  </section>
+      <div id="calendar" class="calendar" role="group" aria-label="월별 기록 달력"></div>
+      <p id="month-summary" class="hint calendar-status"></p>
+    </section>
 
-  <section class="card" aria-labelledby="list-title">
-    <div class="card-head">
-      <div>
-        <p class="eyebrow">선택한 날짜</p>
-        <h2 id="list-title"><span id="selected-date">-</span></h2>
+    <section class="card" aria-labelledby="list-title">
+      <div class="list-head">
+        <div class="list-head-text">
+          <h2 id="list-title"><span id="selected-date">-</span><span id="selected-weekday" class="list-weekday"></span></h2>
+          <p id="day-total" class="day-total" aria-live="polite" hidden></p>
+        </div>
+        <button id="add-button" class="add-btn" type="button">기록 추가</button>
       </div>
-      <p class="hint">행을 누르면 수정할 수 있어요.</p>
-    </div>
-    <div id="day-items" class="day-list"></div>
-    <p id="day-total" class="day-total" aria-live="polite" hidden></p>
-    <div id="day-empty" class="empty-state" hidden>
-      <p id="day-empty-message">이 날짜에는 기록이 없어요.</p>
-    </div>
-    <p id="list-status" class="list-status" role="status" aria-live="polite"></p>
-  </section>
+      <div id="day-items" class="tx-list"></div>
+      <div id="day-empty" class="empty" hidden>
+        <p id="day-empty-message" class="empty-title">아직 기록된 내역이 없어요.</p>
+        <p class="hint">기록 추가로 지출이나 수입을 넣을 수 있어요.</p>
+      </div>
+      <p id="list-status" class="list-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
 </main>
 
-<button id="open-popup" class="floating-button" type="button">기록 추가</button>
+<button id="open-popup" class="fab" type="button">기록 추가</button>
 
 <div id="entry-modal" class="modal" hidden>
   <div class="modal-backdrop" data-close-modal></div>
@@ -772,6 +1265,28 @@
   </div>
 </div>
 
+<div id="analysis-panel" class="ax-panel" hidden>
+  <div class="ax-panel-backdrop" data-close-panel></div>
+  <section class="ax-panel-box" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <header class="ax-panel-head">
+      <div>
+        <p class="eyebrow">소비 분석</p>
+        <h2 id="panel-title">—</h2>
+      </div>
+      <div class="ax-panel-nav">
+        <button id="panel-prev" class="ax-nav-arrow" type="button" aria-label="이전 달">‹</button>
+        <button id="panel-next" class="ax-nav-arrow" type="button" aria-label="다음 달">›</button>
+        <button id="close-analysis" class="ax-panel-close" type="button">닫기</button>
+      </div>
+    </header>
+    <div class="ax-panel-subhead">
+      <span>분석 기간 <strong id="panel-period">—</strong></span>
+      <span>비교 기간 <strong id="panel-compare">—</strong></span>
+    </div>
+    <div id="panel-body" class="ax-panel-body"></div>
+  </section>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -799,6 +1314,8 @@
     other: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>'
   };
 
+  var INCOME_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>';
+
   var budget = [];
   var saving = false;
   var viewYear = new Date().getFullYear();
@@ -806,12 +1323,12 @@
   var selectedDate = todayISO();
   var editingId = null;
   var returnFocusId = null;
+  var returnFocusEl = null;
   var deleteArmed = false;
   var currentType = "expense";
   var canWrite = true;
   var loadError = "";
   var hasLoaded = false;
-  var calendarMode = "";
   var resizeTimer = null;
 
   function byId(id) {
@@ -861,19 +1378,18 @@
     return Math.round(amount).toLocaleString("ko-KR");
   }
 
-  function calendarModeForWidth(width) {
-    if (width >= 900) {
-      return "full";
-    }
-    if (width >= 361) {
-      return "compact";
-    }
-    return "sign";
-  }
-
   function formatDateLabel(iso) {
     var matched = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
     return matched ? matched[1] + ". " + matched[2] + ". " + matched[3] + "." : iso;
+  }
+
+  function weekdayKo(iso) {
+    var matched = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!matched) {
+      return "";
+    }
+    var date = new Date(Number(matched[1]), Number(matched[2]) - 1, Number(matched[3]));
+    return ["일", "월", "화", "수", "목", "금", "토"][date.getDay()];
   }
 
   function categoryLabel(code) {
@@ -1042,25 +1558,20 @@
     statNodes[2].classList.toggle("negative", balance < 0);
   }
 
-  function renderCalendar() {
-    var nextMode = calendarModeForWidth(window.innerWidth);
-    if (calendarMode !== nextMode) {
-      calendarMode = nextMode;
+  var measureCanvas = document.createElement("canvas");
+  var measureCtx = measureCanvas.getContext("2d");
+
+  function calendarAmountText(type, amount, level) {
+    var sign = type === "income" ? "+" : "-";
+    if (level === 0) {
+      return sign;
     }
-    byId("calendar-month").textContent = viewYear + "년 " + (viewMonth + 1) + "월";
+    return sign + formatCalendarAmount(amount, level !== 1);
+  }
+
+  function calendarCellsHTML(level) {
     var prefix = viewYear + "-" + pad2(viewMonth + 1);
     var failed = Boolean(loadError);
-    var monthItems = failed ? [] : entriesForMonth(viewYear, viewMonth);
-    var summary = byId("month-summary");
-    if (failed) {
-      summary.textContent = "거래 정보를 불러오지 못했어요. 금액을 표시할 수 없어요.";
-      summary.setAttribute("data-kind", "error");
-    } else {
-      summary.textContent = monthItems.length ? "" : "이 달에는 기록이 없어요.";
-      summary.removeAttribute("data-kind");
-    }
-    byId("calendar").setAttribute("aria-label", failed ? "월별 기록 달력, 거래 정보를 불러오지 못한 상태" : "월별 기록 달력");
-
     var startOffset = new Date(viewYear, viewMonth, 1).getDay();
     var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
     var today = todayISO();
@@ -1095,33 +1606,36 @@
       if (iso === today) {
         classes.push("today");
       }
-      var label = viewYear + "년 " + (viewMonth + 1) + "월 " + day + "일";
+      var labelParts = [viewYear + "년 " + (viewMonth + 1) + "월 " + day + "일", weekdayKo(iso)];
       if (!failed && items.length > 0) {
-        label += ", ";
         if (income > 0) {
-          label += "수입 " + formatKRW(income) + ", ";
+          labelParts.push("수입 " + formatKRW(income));
         }
         if (expense > 0) {
-          label += "지출 " + formatKRW(expense);
+          labelParts.push("지출 " + formatKRW(expense));
         }
       } else if (!failed) {
-        label += ", 기록 없음";
+        labelParts.push("기록 없음");
       }
+      if (iso === selectedDate) {
+        labelParts.push("선택됨");
+      }
+      var label = labelParts.join(", ");
       var lines = "";
-      if (calendarMode === "sign") {
+      if (!failed) {
         if (income > 0) {
-          lines += '<span class="day-line income"><span class="day-sign">+</span></span>';
+          if (level === 3) {
+            lines += '<span class="day-line income"><span class="day-amount">+' + escapeHtml(formatCalendarAmount(income, true)) + '</span><span class="day-type">수입</span></span>';
+          } else {
+            lines += '<span class="day-line income">' + escapeHtml(calendarAmountText("income", income, level)) + "</span>";
+          }
         }
         if (expense > 0) {
-          lines += '<span class="day-line expense"><span class="day-sign">-</span></span>';
-        }
-      } else {
-        var fullAmounts = calendarMode === "full";
-        if (income > 0) {
-          lines += '<span class="day-line income"><span class="day-amount">+' + escapeHtml(formatCalendarAmount(income, fullAmounts)) + '</span><span class="day-type">수입</span></span>';
-        }
-        if (expense > 0) {
-          lines += '<span class="day-line expense"><span class="day-amount">-' + escapeHtml(formatCalendarAmount(expense, fullAmounts)) + '</span><span class="day-type">지출</span></span>';
+          if (level === 3) {
+            lines += '<span class="day-line expense"><span class="day-amount">-' + escapeHtml(formatCalendarAmount(expense, true)) + '</span><span class="day-type">지출</span></span>';
+          } else {
+            lines += '<span class="day-line expense">' + escapeHtml(calendarAmountText("expense", expense, level)) + "</span>";
+          }
         }
       }
       cells.push(
@@ -1136,7 +1650,101 @@
     while (cells.length % 7 !== 0) {
       cells.push('<div class="calendar-day blank" aria-hidden="true"></div>');
     }
-    byId("calendar").innerHTML = cells.join("");
+    return cells.join("");
+  }
+
+  function chooseCalendarLevel() {
+    var calendar = byId("calendar");
+    var cell = calendar.querySelector(".calendar-day:not(.blank):not(.other-month)");
+    var lineProbe = calendar.querySelector(".day-line");
+    if (!cell || !lineProbe) {
+      return 3;
+    }
+    var base = parseFloat(window.getComputedStyle(lineProbe).fontSize) || 11;
+    var cellStyle = window.getComputedStyle(cell);
+    var lineStyle = window.getComputedStyle(lineProbe);
+    var contentWidth = cell.clientWidth - parseFloat(cellStyle.paddingLeft) - parseFloat(cellStyle.paddingRight);
+    if (contentWidth <= 0) {
+      return 0;
+    }
+
+    var monthItems = entriesForMonth(viewYear, viewMonth);
+    var incomeByDay = {};
+    var expenseByDay = {};
+    monthItems.forEach(function (entry) {
+      if (entry.type === "income") {
+        incomeByDay[entry.date] = (incomeByDay[entry.date] || 0) + entryAmount(entry);
+      } else {
+        expenseByDay[entry.date] = (expenseByDay[entry.date] || 0) + entryAmount(entry);
+      }
+    });
+
+    function measureLine(type, amount, level) {
+      measureCtx.font = lineStyle.fontWeight + " " + base + "px " + lineStyle.fontFamily;
+      var width = measureCtx.measureText(calendarAmountText(type, amount, level)).width;
+      if (level === 3) {
+        measureCtx.font = "700 9px " + lineStyle.fontFamily;
+        width += measureCtx.measureText(type === "income" ? "수입" : "지출").width + 3;
+      }
+      return width;
+    }
+
+    function widestFor(level) {
+      var widest = 0;
+      Object.keys(incomeByDay).forEach(function (date) {
+        if (incomeByDay[date] > 0) {
+          widest = Math.max(widest, measureLine("income", incomeByDay[date], level));
+        }
+      });
+      Object.keys(expenseByDay).forEach(function (date) {
+        if (expenseByDay[date] > 0) {
+          widest = Math.max(widest, measureLine("expense", expenseByDay[date], level));
+        }
+      });
+      return widest;
+    }
+
+    var levels = [3, 2, 1, 0];
+    for (var index = 0; index < levels.length; index += 1) {
+      if (widestFor(levels[index]) <= contentWidth) {
+        return levels[index];
+      }
+    }
+    return 0;
+  }
+
+  function renderCalendar() {
+    byId("calendar-month").textContent = viewYear + "년 " + (viewMonth + 1) + "월";
+    var prefix = viewYear + "-" + pad2(viewMonth + 1);
+    var failed = Boolean(loadError);
+    var monthItems = failed ? [] : entriesForMonth(viewYear, viewMonth);
+    var summary = byId("month-summary");
+    if (failed) {
+      summary.textContent = "거래 정보를 불러오지 못했어요. 금액을 표시할 수 없어요.";
+      summary.setAttribute("data-kind", "error");
+    } else {
+      summary.textContent = monthItems.length ? "" : "이 달에는 기록이 없어요.";
+      summary.removeAttribute("data-kind");
+    }
+    byId("calendar").setAttribute("aria-label", failed ? "월별 기록 달력, 거래 정보를 불러오지 못한 상태" : "월별 기록 달력");
+
+    var activeDate = null;
+    var activeElement = document.activeElement;
+    if (activeElement && activeElement.classList && activeElement.classList.contains("calendar-day") && byId("entry-modal").hidden) {
+      activeDate = activeElement.getAttribute("data-date");
+    }
+
+    byId("calendar").innerHTML = calendarCellsHTML(3);
+    var level = chooseCalendarLevel();
+    if (level !== 3) {
+      byId("calendar").innerHTML = calendarCellsHTML(level);
+    }
+    if (activeDate) {
+      var restored = byId("calendar").querySelector('.calendar-day[data-date="' + activeDate + '"]');
+      if (restored) {
+        restored.focus();
+      }
+    }
   }
 
   function renderDayList() {
@@ -1144,6 +1752,7 @@
       return entry.date === selectedDate;
     });
     byId("selected-date").textContent = formatDateLabel(selectedDate);
+    byId("selected-weekday").textContent = weekdayKo(selectedDate);
 
     var income = 0;
     var expense = 0;
@@ -1160,14 +1769,7 @@
       total.hidden = true;
       total.textContent = "";
     } else {
-      var parts = [];
-      if (income > 0) {
-        parts.push("수입 " + formatKRW(income));
-      }
-      if (expense > 0) {
-        parts.push("지출 " + formatKRW(expense));
-      }
-      total.textContent = "이 날 " + parts.join(" · ");
+      total.textContent = items.length + "건 · 수입 " + formatKRW(income) + " · 지출 " + formatKRW(expense);
       total.hidden = false;
     }
 
@@ -1181,7 +1783,7 @@
     }
 
     if (items.length === 0) {
-      byId("day-empty-message").textContent = "이 날짜에는 기록이 없어요.";
+      byId("day-empty-message").textContent = "아직 기록된 내역이 없어요.";
       byId("day-empty").hidden = false;
       return;
     }
@@ -1191,20 +1793,25 @@
       var isIncome = entry.type === "income";
       var button = document.createElement("button");
       button.type = "button";
-      button.className = "day-item";
+      button.className = "day-item tx";
       button.dataset.id = entry.id;
+      button.dataset.type = entry.type;
+      if (!isIncome) {
+        button.dataset.category = entry.category;
+      }
 
-      var top = document.createElement("span");
-      top.className = "day-item-top";
-      var amount = document.createElement("strong");
-      amount.textContent = formatKRW(entryAmount(entry));
-      var pill = document.createElement("span");
-      pill.className = "pill " + (isIncome ? "income" : "expense");
-      pill.textContent = isIncome ? "수입" : "지출";
-      top.append(amount, pill);
+      var icon = document.createElement("span");
+      icon.className = "tx-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = isIncome ? INCOME_ICON : categoryIcon(entry.category);
 
+      var body = document.createElement("span");
+      body.className = "tx-body";
+      var name = document.createElement("span");
+      name.className = "tx-name";
+      name.textContent = isIncome ? (entry.memo || "수입") : (entry.memo || categoryLabel(entry.category));
       var meta = document.createElement("span");
-      meta.className = "day-item-meta";
+      meta.className = "tx-meta day-item-meta";
       if (isIncome) {
         meta.hidden = true;
       } else {
@@ -1217,20 +1824,13 @@
         }
         meta.textContent = metaParts.join(" · ");
       }
+      body.append(name, meta);
 
-      var main = document.createElement("span");
-      main.className = "day-item-main";
-      if (!isIncome) {
-        var icon = document.createElement("span");
-        icon.className = "day-item-icon";
-        icon.dataset.category = entry.category;
-        icon.innerHTML = categoryIcon(entry.category);
-        main.append(icon);
-      }
-      var name = document.createElement("span");
-      name.className = "day-item-name";
-      name.textContent = entry.memo || (isIncome ? "수입" : categoryLabel(entry.category));
-      main.append(name);
+      var amount = document.createElement("span");
+      amount.className = "tx-amt " + (isIncome ? "income" : "expense");
+      amount.textContent = (isIncome ? "+" : "-") + entryAmount(entry).toLocaleString("ko-KR") + "원";
+
+      button.append(icon, body, amount);
 
       var label = formatKRW(entryAmount(entry)) + " " + (isIncome ? "수입" : "지출");
       if (!isIncome) {
@@ -1243,7 +1843,6 @@
         label += ", " + entry.memo;
       }
       button.setAttribute("aria-label", label);
-      button.append(top, main, meta);
       list.append(button);
     });
   }
@@ -1404,12 +2003,13 @@
     return { ok: true, value: value };
   }
 
-  function openAddPopup() {
+  function openAddPopup(opener) {
     if (saving || !canWrite) {
       return;
     }
     editingId = null;
     returnFocusId = null;
+    returnFocusEl = opener || null;
     deleteArmed = false;
     byId("modal-title").textContent = "기록 추가";
     byId("modal-date").textContent = formatDateLabel(selectedDate);
@@ -1432,6 +2032,7 @@
     }
     editingId = entry.id;
     returnFocusId = entry.id;
+    returnFocusEl = null;
     deleteArmed = false;
     byId("modal-title").textContent = "기록 수정";
     byId("modal-date").textContent = formatDateLabel(entry.date);
@@ -1479,6 +2080,10 @@
   function restoreFocus() {
     var target = returnFocusId ? rowElementById(returnFocusId) : null;
     returnFocusId = null;
+    if (!target && returnFocusEl) {
+      target = returnFocusEl;
+      returnFocusEl = null;
+    }
     if (!target) {
       target = byId("open-popup");
     }
@@ -1761,6 +2366,8 @@
     renderStats();
     renderCalendar();
     renderDayList();
+    axRefreshEntryState();
+    if (!byId("analysis-panel").hidden) axRenderPanel(false);
   }
 
   byId("entry-form").addEventListener("submit", saveFromModal);
@@ -1768,7 +2375,8 @@
   byId("cancel-edit").addEventListener("click", function () { closeModal(); restoreFocus(); });
   byId("modal-close").addEventListener("click", function () { closeModal(); restoreFocus(); });
   byId("entry-modal").querySelector("[data-close-modal]").addEventListener("click", function () { closeModal(); restoreFocus(); });
-  byId("open-popup").addEventListener("click", openAddPopup);
+  byId("open-popup").addEventListener("click", function (event) { openAddPopup(event.currentTarget); });
+  byId("add-button").addEventListener("click", function (event) { openAddPopup(event.currentTarget); });
   byId("type-expense").addEventListener("click", function () { applyTypeUI("expense"); });
   byId("type-income").addEventListener("click", function () { applyTypeUI("income"); });
 
@@ -1869,6 +2477,879 @@
     renderAll();
   }
 
+  var axState = {
+    catTab: "current",
+    expandedCategory: null,
+    expandedBundleKey: null,
+    showAllBundles: false,
+    allExpensesOpen: false,
+    allPreviousOpen: false,
+    criteriaOpen: false
+  };
+  var axView = { year: viewYear, month: viewMonth };
+  var axPanelScrollY = null;
+
+  function axParseISO(value) {
+    if (typeof value !== "string") return null;
+    var matched = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!matched) return null;
+    var date = new Date(Number(matched[1]), Number(matched[2]) - 1, Number(matched[3]));
+    if (date.getFullYear() !== Number(matched[1]) ||
+      date.getMonth() !== Number(matched[2]) - 1 ||
+      date.getDate() !== Number(matched[3])) return null;
+    return date;
+  }
+
+  function axISO(date) {
+    return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate());
+  }
+
+  function axStartOfMonth(year, month) {
+    return new Date(year, month, 1);
+  }
+
+  function axEndOfMonth(year, month) {
+    return new Date(year, month + 1, 0);
+  }
+
+  function axSameDayLastMonth(date, day) {
+    var year = date.getFullYear();
+    var month = date.getMonth() - 1;
+    if (month < 0) {
+      year -= 1;
+      month += 12;
+    }
+    var last = new Date(year, month + 1, 0).getDate();
+    return new Date(year, month, Math.min(day, last));
+  }
+
+  function axFmt(value) {
+    var amount = Number(value);
+    if (!Number.isFinite(amount)) return "—";
+    return Math.round(amount).toLocaleString("ko-KR") + "원";
+  }
+
+  function axFmtSigned(value) {
+    var amount = Number(value);
+    if (!Number.isFinite(amount)) return "—";
+    if (amount > 0) return "+" + Math.round(amount).toLocaleString("ko-KR") + "원";
+    if (amount < 0) return "-" + Math.round(Math.abs(amount)).toLocaleString("ko-KR") + "원";
+    return "0원";
+  }
+
+  function axFmtDeltaRate(delta, previous) {
+    if (previous > 0) {
+      return (delta > 0 ? "+" : "") + (delta / previous * 100).toFixed(1) + "%";
+    }
+    if (delta > 0) return "신규";
+    return "—";
+  }
+
+  function axFmtCountDelta(delta) {
+    if (delta > 0) return "+" + delta + "건";
+    if (delta < 0) return delta + "건";
+    return "0건";
+  }
+
+  function axFmtDate(value) {
+    var date = axParseISO(value);
+    return date ? date.getFullYear() + ". " + pad2(date.getMonth() + 1) + ". " + pad2(date.getDate()) + "." : value;
+  }
+
+  function axFmtShortDate(value) {
+    var date = axParseISO(value);
+    return date ? (date.getMonth() + 1) + ". " + date.getDate() + "." : value;
+  }
+
+  function axFmtPeriod(start, end) {
+    var from = axParseISO(start);
+    var to = axParseISO(end);
+    if (!from || !to) return start + "~" + end;
+    if (from.getFullYear() === to.getFullYear() && from.getMonth() === to.getMonth()) {
+      return (from.getMonth() + 1) + ". " + from.getDate() + "~" + to.getDate() + ".";
+    }
+    return axFmtDate(start) + "~" + axFmtDate(end);
+  }
+
+  function axPeriodText(start, end) {
+    var from = axParseISO(start);
+    var to = axParseISO(end);
+    if (!from || !to) return start + "~" + end;
+    if (from.getFullYear() === to.getFullYear() && from.getMonth() === to.getMonth()) {
+      return from.getFullYear() + "년 " + (from.getMonth() + 1) + "월 " + from.getDate() + "일~" + to.getDate() + "일";
+    }
+    return axFmtDate(start) + "~" + axFmtDate(to);
+  }
+
+  function axFmtMonth(year, month) {
+    return year + "년 " + (month + 1) + "월";
+  }
+
+  function axWeekday(iso) {
+    var date = axParseISO(iso);
+    return date ? ["일", "월", "화", "수", "목", "금", "토"][date.getDay()] : "";
+  }
+
+  function axCategoryLabel(code) {
+    var category = CATEGORIES.filter(function (item) { return item.code === code; })[0];
+    return category ? category.label : code;
+  }
+
+  function axNormalizeEntry(entry) {
+    if (!entry || typeof entry !== "object" || entry.type !== "expense") return null;
+    var date = axParseISO(entry.date);
+    var amount = typeof entry.amount === "number" && Number.isFinite(entry.amount) ? entry.amount : null;
+    if (!entry.id || !date || !amount || amount <= 0) return null;
+    var memo = typeof entry.memo === "string" ? entry.memo.trim() : "";
+    var method = typeof entry.payment_method === "string" ? entry.payment_method.trim() : "";
+    if (CATEGORIES.some(function (category) { return category.code === entry.category; }) === false) return null;
+    if (method === "") return null;
+    return {
+      id: entry.id,
+      type: "expense",
+      date: axISO(date),
+      amount: amount,
+      memo: memo,
+      category: entry.category,
+      payment_method: method
+    };
+  }
+
+  function axHasExpenses(start, end) {
+    return budget.some(function (entry) {
+      return entry.type === "expense" && entry.date >= start && entry.date <= end;
+    });
+  }
+
+  function axAggregate(start, end) {
+    var list = budget
+      .map(axNormalizeEntry)
+      .filter(Boolean)
+      .filter(function (entry) { return entry.date >= start && entry.date <= end; })
+      .slice()
+      .sort(function (a, b) { return a.date.localeCompare(b.date) || a.id.localeCompare(b.id); });
+    var byCat = new Map();
+    var bundles = new Map();
+    var total = 0;
+    list.forEach(function (entry) {
+      total += entry.amount;
+      if (!byCat.has(entry.category)) byCat.set(entry.category, { amount: 0, count: 0 });
+      var category = byCat.get(entry.category);
+      category.amount += entry.amount;
+      category.count += 1;
+      if (entry.memo) {
+        var key = entry.category + "\u0000" + entry.memo;
+        if (!bundles.has(key)) bundles.set(key, { category: entry.category, memo: entry.memo, amount: 0, count: 0 });
+        var bundle = bundles.get(key);
+        bundle.amount += entry.amount;
+        bundle.count += 1;
+      }
+    });
+    return {
+      start: start,
+      end: end,
+      total: total,
+      count: list.length,
+      avg: list.length ? total / list.length : null,
+      byCat: byCat,
+      bundles: bundles,
+      list: list
+    };
+  }
+
+  function axBundleChanges(current, previous) {
+    var keys = new Set();
+    current.bundles.forEach(function (_, key) { keys.add(key); });
+    previous.bundles.forEach(function (_, key) { keys.add(key); });
+    var out = [];
+    keys.forEach(function (key) {
+      var cur = current.bundles.get(key) || { category: "", memo: "", amount: 0, count: 0 };
+      var prev = previous.bundles.get(key) || { category: "", memo: "", amount: 0, count: 0 };
+      out.push({
+        key: key,
+        category: cur.category || prev.category,
+        memo: cur.memo || prev.memo,
+        cur: cur,
+        prev: prev,
+        delta: cur.amount - prev.amount,
+        curCount: cur.count,
+        prevCount: prev.count
+      });
+    });
+    return out.filter(function (bundle) { return bundle.delta !== 0; })
+      .sort(function (a, b) { return Math.abs(b.delta) - Math.abs(a.delta); });
+  }
+
+  function axCategoryRows(current, currentChange, previous) {
+    var codes = new Set();
+    current.byCat.forEach(function (_, code) { codes.add(code); });
+    previous.byCat.forEach(function (_, code) { codes.add(code); });
+    return Array.from(codes).map(function (code) {
+      var cur = current.byCat.get(code) || { amount: 0, count: 0 };
+      var change = currentChange.byCat.get(code) || { amount: 0, count: 0 };
+      var prev = previous.byCat.get(code) || { amount: 0, count: 0 };
+      return {
+        code: code,
+        cur: cur,
+        change: change,
+        prev: prev,
+        delta: change.amount - prev.amount,
+        countDelta: change.count - prev.count
+      };
+    }).sort(function (a, b) {
+      if (b.cur.amount !== a.cur.amount) return b.cur.amount - a.cur.amount;
+      if (b.prev.amount !== a.prev.amount) return b.prev.amount - a.prev.amount;
+      return CATEGORIES.findIndex(function (category) { return category.code === a.code; }) -
+        CATEGORIES.findIndex(function (category) { return category.code === b.code; });
+    });
+  }
+
+  function axPeriodFor(year, month) {
+    var today = new Date();
+    if (year > today.getFullYear() || (year === today.getFullYear() && month > today.getMonth())) return null;
+    var start = axStartOfMonth(year, month);
+    var isCurrent = year === today.getFullYear() && month === today.getMonth();
+    var end = isCurrent ? today : axEndOfMonth(year, month);
+    if (end < start) return null;
+    return {
+      year: year,
+      month: month,
+      start: axISO(start),
+      end: axISO(end),
+      ongoing: isCurrent,
+      label: axFmtMonth(year, month)
+    };
+  }
+
+  function axComparisonFor(selected) {
+    var year = selected.month === 0 ? selected.year - 1 : selected.year;
+    var month = selected.month === 0 ? 11 : selected.month - 1;
+    if (selected.ongoing) {
+      var day = Number(selected.end.slice(8, 10));
+      var last = new Date(year, month + 1, 0).getDate();
+      var changeDay = Math.min(day, last);
+      return {
+        start: axISO(axStartOfMonth(year, month)),
+        end: axISO(new Date(year, month, changeDay)),
+        currentStart: axISO(axStartOfMonth(selected.year, selected.month)),
+        currentEnd: axISO(new Date(selected.year, selected.month, changeDay)),
+        label: axFmtMonth(year, month) + " " + changeDay + "일",
+        ongoing: true,
+        changeDay: changeDay,
+        sameLength: changeDay === day
+      };
+    }
+    return {
+      start: axISO(axStartOfMonth(year, month)),
+      end: axISO(axEndOfMonth(year, month)),
+      currentStart: selected.start,
+      currentEnd: selected.end,
+      label: axFmtMonth(year, month),
+      ongoing: false,
+      changeDay: 0,
+      sameLength: true
+    };
+  }
+
+  function axComparisonNote(selected, comparison, compareAvailable) {
+    if (!comparison) return "비교할 이전 달이 없어 " + selected.label + " 지출만 보여 줘요.";
+    if (!compareAvailable) return "비교 기간에 지출 기록이 없어 전월과 비교하지 않았어요. " + selected.label + " 소비만 보여 줘요.";
+    if (selected.ongoing) {
+      return selected.label + "은 " + axPeriodText(selected.start, selected.end) + "이고, 비교 기간은 같은 일수로 맞춘 " + axPeriodText(comparison.start, comparison.end) + "이에요.";
+    }
+    return selected.label + "은 " + axPeriodText(selected.start, selected.end) + " 전체이고, 비교 기간은 " + axPeriodText(comparison.start, comparison.end) + " 전체예요.";
+  }
+
+  function axBundleSentence(bundle, periodLabel) {
+    var label = bundle.memo || "해당 지출";
+    if (bundle.prevCount === 0) {
+      return label + " 지출이 " + periodLabel + "에 새로 발생했어요. " + axFmt(bundle.cur.amount) + " 규모의 지출이 기록됐어요.";
+    }
+    if (bundle.curCount === 0) {
+      return label + " 지출이 비교 기간에는 있었지만 " + periodLabel + "에는 기록이 없어요. 비교 기간의 " + axFmt(bundle.prev.amount) + " 사용분이 줄었어요.";
+    }
+    if (bundle.delta > 0) {
+      var up = label + " 지출이 " + axFmt(bundle.delta) + " 늘었어요.";
+      if (bundle.curCount !== bundle.prevCount) {
+        up += " 결제 횟수가 " + bundle.prevCount + "회에서 " + bundle.curCount + "회로 " + (bundle.curCount > bundle.prevCount ? "늘었어요" : "줄었어요") + ".";
+      }
+      return up;
+    }
+    if (bundle.delta < 0) {
+      var down = label + " 지출이 " + axFmt(-bundle.delta) + " 줄었어요.";
+      if (bundle.curCount !== bundle.prevCount) {
+        down += " 결제 횟수가 " + bundle.prevCount + "회에서 " + bundle.curCount + "회로 " + (bundle.curCount > bundle.prevCount ? "늘었어요" : "줄었어요") + ".";
+      }
+      return down;
+    }
+    return label + " 지출은 같았어요. 결제 횟수가 " + bundle.prevCount + "회에서 " + bundle.curCount + "회로 바뀌었어요.";
+  }
+
+  function axCategorySentence(code, current, previous) {
+    var cur = current.byCat.get(code) || { amount: 0, count: 0 };
+    var prev = previous.byCat.get(code) || { amount: 0, count: 0 };
+    var delta = cur.amount - prev.amount;
+    var label = axCategoryLabel(code);
+    if (delta === 0) return label + "은 비교 기간과 금액이 같아요.";
+    return label + "은 비교 기간보다 " + axFmt(Math.abs(delta)) + " " + (delta > 0 ? "늘었어요." : "줄었어요.");
+  }
+
+  function axResidualSentence(bundle, current, previous) {
+    var cur = current.byCat.get(bundle.category) || { amount: 0, count: 0 };
+    var prev = previous.byCat.get(bundle.category) || { amount: 0, count: 0 };
+    var delta = (cur.amount - bundle.cur.amount) - (prev.amount - bundle.prev.amount);
+    if (Math.abs(delta) < 1000) return null;
+    var label = axCategoryLabel(bundle.category);
+    return "이 항목을 제외한 나머지 " + label + "은 비교 기간보다 " + axFmt(Math.abs(delta)) + " " + (delta > 0 ? "늘었어요." : "줄었어요.");
+  }
+
+  function axBuildInsights(current, previous, compareAvailable, selected) {
+    var periodLabel = selected.ongoing ? "이번 달" : selected.label;
+    if (!compareAvailable) {
+      if (current.total === 0) {
+        return [{
+          type: "empty", tag: "안내", className: "neutral",
+          title: periodLabel + " 지출 기록",
+          text: periodLabel + "에는 지출 기록이 없어요. 비교 기간에도 지출 기록이 없어 비교하지 않았어요."
+        }];
+      }
+      return [{
+        type: "info", tag: "안내", className: "neutral",
+        title: "비교할 기록이 없어요",
+        text: "비교 기간에 지출 기록이 없어 " + periodLabel + " 지출을 전월과 비교하지 않았어요. " + periodLabel + " 소비만으로 판단하지 않아요."
+      }];
+    }
+    if (current.total === 0) {
+      return [{
+        type: "empty", tag: "안내", className: "neutral",
+        title: periodLabel + " 지출 기록",
+        text: periodLabel + "에는 지출 기록이 없어요. 비교 기간에는 " + axFmt(previous.total) + "을 사용했어요. 이번 달 소비가 줄었다고 단정하지 않아요."
+      }];
+    }
+    var changes = axBundleChanges(current, previous);
+    if (changes.length === 0) {
+      if (current.total === previous.total) {
+        return [{
+          type: "same", tag: "변화 없음", className: "neutral",
+          title: "지출 총액이 같아요",
+          text: periodLabel + "과 비교 기간의 지출 총액이 같아요. 같은 카테고리와 같은 메모로 모은 항목의 증감도 확인되지 않았어요."
+        }];
+      }
+      return [{
+        type: "info", tag: "안내", className: "neutral",
+        title: "같은 지출 내용으로 설명할 변화가 없어요",
+        text: "같은 카테고리와 같은 메모로 모은 항목에서는 변화가 확인되지 않았어요. 지출 총액은 " + axFmtSigned(current.total - previous.total) + " 달라졌어요."
+      }];
+    }
+    var top = changes[0];
+    var used = new Set([top.key]);
+    var items = [{
+      type: "change",
+      tag: top.delta > 0 ? "증가" : "감소",
+      className: top.delta > 0 ? "up" : "down",
+      title: axCategoryLabel(top.category) + " · " + top.memo,
+      text: axCategorySentence(top.category, current, previous) + " " + axBundleSentence(top, periodLabel) + (function () {
+        var residual = axResidualSentence(top, current, previous);
+        return residual ? " " + residual : "";
+      })(),
+      bundleIndex: 0
+    }];
+    var next = changes.find(function (bundle) { return bundle.delta !== top.delta && !used.has(bundle.key); }) ||
+      changes.find(function (bundle) { return !used.has(bundle.key); });
+    if (next) {
+      used.add(next.key);
+      items.push({
+        type: "change",
+        tag: next.delta > 0 ? "증가" : "감소",
+        className: next.delta > 0 ? "up" : "down",
+        title: axCategoryLabel(next.category) + " · " + next.memo,
+        text: axCategorySentence(next.category, current, previous) + " " + axBundleSentence(next, periodLabel),
+        bundleIndex: changes.indexOf(next)
+      });
+    }
+    var third = changes.find(function (bundle) { return !used.has(bundle.key) && bundle.category !== top.category; });
+    if (third) {
+      used.add(third.key);
+      items.push({
+        type: "change",
+        tag: third.delta > 0 ? "증가" : "감소",
+        className: third.delta > 0 ? "up" : "down",
+        title: axCategoryLabel(third.category) + " · " + third.memo,
+        text: axCategorySentence(third.category, current, previous) + " " + axBundleSentence(third, periodLabel),
+        bundleIndex: changes.indexOf(third)
+      });
+    }
+    return items.slice(0, 3);
+  }
+
+  function axTxRowsHTML(list, emptyLabel) {
+    if (!list.length) return '<div class="ax-tx-empty">' + escapeHtml(emptyLabel || "해당 기간에 이 카테고리의 지출 기록이 없어요.") + "</div>";
+    return '<div class="ax-tx-list">' + list.map(function (entry) {
+      var label = entry.memo || axCategoryLabel(entry.category);
+      var sub = axCategoryLabel(entry.category) + " · " + escapeHtml(entry.payment_method) + (entry.memo ? "" : " · 지출 내용 없음");
+      return '<div class="ax-tx-row">' +
+        '<span class="ax-tx-date">' + axFmtShortDate(entry.date) + "</span>" +
+        '<span class="ax-tx-main">' +
+          '<span class="ax-tx-name">' + escapeHtml(label) + "</span>" +
+          '<span class="ax-tx-sub">' + sub + "</span>" +
+        "</span>" +
+        '<span class="ax-tx-amount">' + axFmt(entry.amount) + "</span>" +
+      "</div>";
+    }).join("") + "</div>";
+  }
+
+  function axBundleDetailHTML(index, changes, current, previous, selected) {
+    var bundle = changes[index];
+    if (!bundle) return "";
+    var periodLabel = selected.ongoing ? "이번 달" : selected.label;
+    var currentItems = current.list.filter(function (entry) {
+      return entry.category === bundle.category && entry.memo === bundle.memo;
+    });
+    var previousItems = previous.list.filter(function (entry) {
+      return entry.category === bundle.category && entry.memo === bundle.memo;
+    });
+    return '<div class="ax-detail">' +
+      '<div class="ax-detail-head"><span class="ax-detail-title">' + escapeHtml(bundle.memo) + " · " + escapeHtml(axCategoryLabel(bundle.category)) + '</span><span class="ax-detail-scope">증감 비교 기간의 거래를 나란히 보여 줘요.</span></div>' +
+      '<div class="ax-detail-grid">' +
+        "<div><p class=\"ax-detail-scope\">" + escapeHtml(periodLabel) + " · " + currentItems.length + "건 · " + axFmt(currentItems.reduce(function (sum, entry) { return sum + entry.amount; }, 0)) + "</p>" + axTxRowsHTML(currentItems, periodLabel + "에는 해당 지출 기록이 없어요.") + "</div>" +
+        "<div><p class=\"ax-detail-scope\">비교 기간 · " + previousItems.length + "건 · " + axFmt(previousItems.reduce(function (sum, entry) { return sum + entry.amount; }, 0)) + "</p>" + axTxRowsHTML(previousItems, "비교 기간에는 해당 지출 기록이 없어요.") + "</div>" +
+      "</div>" +
+    "</div>";
+  }
+
+  function axCategoryDetailHTML(code, current, previous, tab, selected) {
+    var currentItems = current.list.filter(function (entry) { return entry.category === code; });
+    var previousItems = previous.list.filter(function (entry) { return entry.category === code; });
+    var rows = tab === "current" ? currentItems : previousItems;
+    var scope = tab === "current"
+      ? axPeriodText(selected.start, selected.end) + " · " + currentItems.length + "건 · " + axFmt(currentItems.reduce(function (sum, entry) { return sum + entry.amount; }, 0))
+      : "비교 기간 · " + previousItems.length + "건 · " + axFmt(previousItems.reduce(function (sum, entry) { return sum + entry.amount; }, 0));
+    return '<div class="ax-detail">' +
+      '<div class="ax-detail-head"><span class="ax-detail-title">' + escapeHtml(axCategoryLabel(code)) + " 거래</span><span class=\"ax-detail-scope\">" + escapeHtml(scope) + "</span></div>" +
+      '<div class="ax-detail-tabs" role="tablist" aria-label="거래 기간">' +
+        '<button type="button" class="ax-detail-tab' + (tab === "current" ? " active" : "") + '" data-ax-cat-tab="current" role="tab" aria-selected="' + (tab === "current") + '">' + escapeHtml(selected.label) + "</button>" +
+        '<button type="button" class="ax-detail-tab' + (tab === "previous" ? " active" : "") + '" data-ax-cat-tab="previous" role="tab" aria-selected="' + (tab === "previous") + '">비교 기간</button>' +
+      "</div>" +
+      axTxRowsHTML(rows) +
+      '<div class="ax-evidence-note">읽기 전용 목록이에요. 등록·수정·삭제는 이 패널에서 제공하지 않아요.</div>' +
+    "</div>";
+  }
+
+  function axInsightHTML(item, changes, selected) {
+    var action = "";
+    if (item.type === "change" && item.bundleIndex != null) {
+      var bundle = changes[item.bundleIndex];
+      if (bundle && bundle.curCount + bundle.prevCount > 0) {
+        var periodShort = selected.ongoing ? "이번 달" : selected.label;
+        var label = bundle.curCount > 0 && bundle.prevCount > 0
+          ? "관련 거래 " + periodShort + " " + bundle.curCount + "건 · 비교 기간 " + bundle.prevCount + "건 보기"
+          : "관련 거래 " + (bundle.curCount > 0 ? periodShort + " " + bundle.curCount : "비교 기간 " + bundle.prevCount) + "건 보기";
+        action = '<button type="button" class="ax-link-button" data-ax-open-bundle="' + item.bundleIndex + '" data-ax-bundle-key="ax-bundle-' + item.bundleIndex + '-insight" aria-expanded="false">' + escapeHtml(label) + "</button>";
+      }
+    }
+    return '<article class="ax-insight">' +
+      '<div class="ax-insight-head"><span class="ax-tag ' + (item.className || "neutral") + '">' + escapeHtml(item.tag) + "</span><h3 class=\"ax-insight-title\">" + escapeHtml(item.title) + "</h3></div>" +
+      '<p class="ax-insight-text">' + escapeHtml(item.text) + "</p>" +
+      (action ? '<div class="ax-action-row">' + action + "</div>" : "") +
+      '<div class="ax-detail-host" data-ax-detail-host="ax-bundle-' + item.bundleIndex + '-insight"></div>' +
+    "</article>";
+  }
+
+  function axRenderPanel(keepScroll) {
+    var panel = byId("analysis-panel");
+    var body = byId("panel-body");
+    var scroll = keepScroll ? body.scrollTop : null;
+    var selected = axPeriodFor(axView.year, axView.month);
+    var comparison = selected ? axComparisonFor(selected) : null;
+    var current = selected ? axAggregate(selected.start, selected.end) : { start: "", end: "", total: 0, count: 0, avg: null, byCat: new Map(), bundles: new Map(), list: [] };
+    var previous = comparison ? axAggregate(comparison.start, comparison.end) : { start: "", end: "", total: 0, count: 0, avg: null, byCat: new Map(), bundles: new Map(), list: [] };
+    var currentChange = comparison ? axAggregate(comparison.currentStart, comparison.currentEnd) : current;
+    var compareAvailable = !!comparison && axHasExpenses(comparison.start, comparison.end);
+    var changes = axBundleChanges(currentChange, previous);
+    var rows = axCategoryRows(current, currentChange, previous).filter(function (row) { return row.cur.amount > 0; });
+    var insights = axBuildInsights(currentChange, previous, compareAvailable, selected || { year: axView.year, month: axView.month, start: "", end: "", ongoing: false, label: axFmtMonth(axView.year, axView.month) });
+    var delta = currentChange.total - previous.total;
+    var rate = axFmtDeltaRate(delta, previous.total);
+    var countDelta = currentChange.count - previous.count;
+    var avgDelta = currentChange.avg != null && previous.avg != null ? currentChange.avg - previous.avg : null;
+    var deltaClass = !compareAvailable || current.count === 0 ? "flat" : delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+    var periodLabel = selected ? (selected.ongoing ? "이번 달" : selected.label) : axFmtMonth(axView.year, axView.month);
+
+    var summaryHTML;
+    if (!selected) {
+      summaryHTML = '<div class="ax-empty-state"><strong>아직 시작되지 않은 달이에요.</strong>분석할 지출이 없어요. 이전 달로 이동해 분석을 확인해요.</div>';
+    } else if (current.total === 0) {
+      summaryHTML = '<div class="ax-summary-card">' +
+        '<div class="ax-summary-hero">' +
+          '<div class="ax-summary-hero-total"><span class="ax-summary-hero-label">총지출</span><strong class="ax-summary-hero-value">0원</strong></div>' +
+          '<div class="ax-summary-hero-delta flat">이번 달 지출 기록이 없어요</div>' +
+        "</div>" +
+        '<div class="ax-summary-period"><span>분석 대상 기간 <strong>' + escapeHtml(axPeriodText(selected.start, selected.end)) + "</strong></span>" +
+        (comparison ? "<span>비교 대상 기간 <strong>" + escapeHtml(axPeriodText(comparison.start, comparison.end)) + "</strong></span>" : "") + "</div>" +
+        '<div class="ax-summary-meta">' +
+          '<div class="ax-meta-item"><span class="ax-meta-label">지출 건수</span><strong class="ax-meta-value">0건</strong><span class="ax-meta-sub">' + (compareAvailable ? "비교 " + previous.count + "건" : "비교할 기록 없음") + "</span></div>" +
+          '<div class="ax-meta-item"><span class="ax-meta-label">건당 평균 지출</span><strong class="ax-meta-value">—</strong><span class="ax-meta-sub">지출이 없어 계산할 수 없어요</span></div>' +
+        "</div>" +
+        '<p class="ax-summary-note">' + escapeHtml(axComparisonNote(selected, comparison, compareAvailable)) + " 지출 기록이 없어 전월과 비교하지 않았어요. 소비 감소를 단정하지 않아요.</p>" +
+      "</div>";
+    } else {
+      summaryHTML = '<div class="ax-summary-card">' +
+        '<div class="ax-summary-hero">' +
+          '<div class="ax-summary-hero-total"><span class="ax-summary-hero-label">총지출</span><strong class="ax-summary-hero-value">' + axFmt(current.total) + "</strong></div>" +
+          '<div class="ax-summary-hero-delta ' + deltaClass + '">' +
+            (compareAvailable ? axFmtSigned(delta) : "비교할 기록이 없어요") +
+            (compareAvailable ? '<span class="ax-summary-hero-rate">' + rate + "</span>" : "") +
+          "</div>" +
+        "</div>" +
+        '<div class="ax-summary-period">' +
+          "<span>분석 대상 기간 <strong>" + escapeHtml(axPeriodText(selected.start, selected.end)) + "</strong></span>" +
+          (comparison ? "<span>비교 대상 기간 <strong>" + escapeHtml(axPeriodText(comparison.start, comparison.end)) + "</strong></span>" : "") +
+          (selected.ongoing && comparison && comparison.currentEnd !== selected.end ? "<span>증감 비교 기간 <strong>" + escapeHtml(axPeriodText(comparison.currentStart, comparison.currentEnd)) + "</strong></span>" : "") +
+        "</div>" +
+        '<div class="ax-summary-meta">' +
+          '<div class="ax-meta-item"><span class="ax-meta-label">지출 건수</span><strong class="ax-meta-value">' + current.count + "건</strong><span class=\"ax-meta-sub\">" + (compareAvailable ? "비교 " + previous.count + "건 · " + axFmtCountDelta(countDelta) : "비교할 기록 없음") + "</span></div>" +
+          '<div class="ax-meta-item"><span class="ax-meta-label">건당 평균 지출</span><strong class="ax-meta-value">' + (current.avg != null ? axFmt(current.avg) : "—") + "</strong><span class=\"ax-meta-sub\">" + (compareAvailable && previous.avg != null ? "비교 " + axFmt(previous.avg) + " · " + axFmtSigned(avgDelta) : "비교값 없음") + "</span></div>" +
+        "</div>" +
+        '<p class="ax-summary-note">' + escapeHtml(axComparisonNote(selected, comparison, compareAvailable)) + "</p>" +
+      "</div>";
+    }
+
+    var insightHTML = insights.map(function (item) { return axInsightHTML(item, changes, selected); }).join("");
+
+    var bundleIncreases = changes.filter(function (bundle) { return bundle.delta > 0; }).slice(0, 5);
+    var bundleDecreases = changes.filter(function (bundle) { return bundle.delta < 0; }).slice(0, 5);
+    var allIncreases = changes.filter(function (bundle) { return bundle.delta > 0; });
+    var allDecreases = changes.filter(function (bundle) { return bundle.delta < 0; });
+    var shownKeys = new Set();
+    (axState.showAllBundles ? allIncreases : bundleIncreases).forEach(function (bundle) { shownKeys.add(bundle.key); });
+    (axState.showAllBundles ? allDecreases : bundleDecreases).forEach(function (bundle) { shownKeys.add(bundle.key); });
+    var rest = changes.filter(function (bundle) { return !shownKeys.has(bundle.key); });
+
+    function bundleRowHTML(bundle, index) {
+      var status = bundle.prevCount === 0 ? "새로 발생" : bundle.curCount === 0 ? periodLabel + " 기록 없음" : bundle.curCount !== bundle.prevCount ? "건수와 금액 변동" : "금액 변동";
+      var key = "ax-bundle-" + index + "-list";
+      return '<div class="ax-bundle-item"><button type="button" class="ax-bundle-row" data-ax-open-bundle="' + index + '" data-ax-bundle-key="' + key + '" aria-expanded="false">' +
+        '<span class="ax-bundle-main"><span class="ax-bundle-memo">' + escapeHtml(bundle.memo) + "</span><span class=\"ax-bundle-sub\">" + escapeHtml(axCategoryLabel(bundle.category)) + " · " + bundle.prevCount + "건 → " + bundle.curCount + "건</span></span>" +
+        '<span class="ax-bundle-amount"><span class="' + (bundle.delta > 0 ? "delta-up" : "delta-down") + '">' + axFmtSigned(bundle.delta) + "</span><span class=\"ax-bundle-status\">" + status + "</span></span>" +
+      "</button><div class=\"ax-detail-host\" data-ax-detail-host=\"" + key + "\"></div></div>";
+    }
+
+    var bundleListHTML = "";
+    if (changes.length && compareAvailable) {
+      bundleListHTML =
+        '<div class="ax-bundle-section">' +
+          '<div class="ax-bundle-group"><h3>늘어난 소비 (상위 5개)</h3>' +
+            ((axState.showAllBundles ? allIncreases : bundleIncreases).length ? (axState.showAllBundles ? allIncreases : bundleIncreases).map(function (bundle) { return bundleRowHTML(bundle, changes.indexOf(bundle)); }).join("") : '<p class="ax-tx-empty">늘어난 소비가 없어요.</p>') +
+          "</div>" +
+          '<div class="ax-bundle-group"><h3>줄어든 소비 (상위 5개)</h3>' +
+            ((axState.showAllBundles ? allDecreases : bundleDecreases).length ? (axState.showAllBundles ? allDecreases : bundleDecreases).map(function (bundle) { return bundleRowHTML(bundle, changes.indexOf(bundle)); }).join("") : '<p class="ax-tx-empty">줄어든 소비가 없어요.</p>') +
+          "</div>" +
+          (rest.length ? '<button type="button" class="ax-more-button" data-ax-show-bundles="true" aria-expanded="' + axState.showAllBundles + '">' + (axState.showAllBundles ? "더 보기 닫기" : "더 보기") + "</button>" : "") +
+        "</div>" +
+        '<p class="ax-evidence-note">지출 내용이 적히지 않은 거래는 모아서 계산하지 않고, 아래 전체 거래 목록과 카테고리별 거래에서 확인해요.</p>';
+    } else if (changes.length) {
+      bundleListHTML = '<p class="ax-evidence-note">비교 기간에 지출 기록이 없어 변화 항목을 표시하지 않아요.</p>';
+    }
+
+    var categoryHTML = rows.map(function (row) {
+      var category = CATEGORIES.filter(function (item) { return item.code === row.code; })[0];
+      var share = current.total > 0 ? row.cur.amount / current.total * 100 : null;
+      var width = current.total > 0 ? Math.max(0, Math.min(100, share)) : 0;
+      var rateText = compareAvailable ? axFmtDeltaRate(row.delta, row.prev.amount) : "—";
+      var rateClass = compareAvailable ? (row.delta > 0 ? "delta-up" : row.delta < 0 ? "delta-down" : "flat") : "flat";
+      if (compareAvailable && row.prev.amount === 0 && row.delta > 0) rateClass = "delta-new";
+      var expanded = axState.expandedCategory === row.code;
+      return '<div class="ax-category-block">' +
+        '<button type="button" class="ax-category-row" data-ax-open-category="' + row.code + '" data-category="' + row.code + '" aria-expanded="' + expanded + '">' +
+          '<span class="ax-cat-icon">' + CATEGORY_ICONS[row.code] + "</span>" +
+          '<span class="ax-cat-main">' +
+            '<span class="ax-cat-title">' + escapeHtml(category.label) + "</span>" +
+            '<span class="ax-cat-sub">' + row.cur.count + "건 · 비교 " + row.prev.count + "건</span>" +
+            '<span class="ax-bar"><span style="width:' + width + '%"></span></span>' +
+          "</span>" +
+          '<span class="ax-cat-amount">' + axFmt(row.cur.amount) + '<span class="ax-share">비중 ' + (share == null ? "—" : share.toFixed(1) + "%") + "</span></span>" +
+          '<span class="ax-cat-delta"><span class="' + rateClass + '">' + (compareAvailable ? axFmtSigned(row.delta) + " (" + rateText + ")" : "—") + "</span></span>" +
+        "</button>" +
+        (expanded ? '<div class="ax-detail-host" data-ax-detail-host="category-' + row.code + '">' + axCategoryDetailHTML(row.code, current, previous, axState.catTab, selected) + "</div>" : "") +
+      "</div>";
+    }).join("");
+
+    var currentAll = current.list;
+    var previousAll = previous.list;
+    var evidenceHTML =
+      '<details class="ax-evidence" data-ax-evidence-scope="current"' + (axState.allExpensesOpen ? " open" : "") + ">" +
+        "<summary>" + escapeHtml(periodLabel) + " 지출 전체 보기 (" + currentAll.length + "건)</summary>" +
+        '<div class="ax-evidence-list">' + axTxRowsHTML(currentAll) + "</div>" +
+        '<div class="ax-evidence-note">' + escapeHtml(axPeriodText(selected.start, selected.end)) + " 지출 기록이에요. 기간이 바뀌면 이 목록도 다시 계산돼요.</div>" +
+      "</details>" +
+      '<details class="ax-evidence" data-ax-evidence-scope="previous"' + (axState.allPreviousOpen ? " open" : "") + ">" +
+        "<summary>비교 기간 지출 전체 보기 (" + previousAll.length + "건)</summary>" +
+        '<div class="ax-evidence-list">' + axTxRowsHTML(previousAll) + "</div>" +
+        '<div class="ax-evidence-note">비교 기간 ' + escapeHtml(axPeriodText(comparison.start, comparison.end)) + "의 지출 기록이에요.</div>" +
+      "</details>";
+
+    var criteriaHTML =
+      '<details class="ax-evidence"' + (axState.criteriaOpen ? " open" : "") + ">" +
+        "<summary>분석 기준과 안내</summary>" +
+        '<div class="ax-evidence-list">' +
+          '<div class="ax-notice"><strong>표시 기준과 한계</strong>' +
+            "<ul>" +
+              "<li>지출 기록만 계산했어요. 수입은 분석 금액·비중·증감에서 제외했어요.</li>" +
+              "<li>비중은 분석 대상 기간의 전체 지출을 분모로 계산했어요.</li>" +
+              "<li>같은 카테고리와 같은 메모를 기준으로 모아 계산했어요. 결제 수단이 달라도 같은 항목으로 계산하고, 지출 내용이 적히지 않은 거래는 모아서 계산하지 않아요.</li>" +
+              "<li>진행 중인 달은 기준일까지, 비교 기간은 같은 일수로 맞춰요. 완료된 달은 전월 전체와 비교해요.</li>" +
+              "<li>기록된 거래 기준이며, 거래가 없던 날과 기록하지 않은 날은 구분할 수 없어요.</li>" +
+              "<li>적힌 내용의 이유를 원인으로 해석하지 않았어요. 수입-지출 차액은 실제 저축액이 아니에요.</li>" +
+            "</ul>" +
+          "</div>" +
+        "</div>" +
+      "</details>";
+
+    var panelBody;
+    if (!selected) {
+      panelBody = '<section class="ax-section"><div class="ax-empty-state"><strong>아직 시작되지 않은 달이에요.</strong>분석할 지출이 없어요. 이전 달로 이동해 분석을 확인해요.</div></section>';
+    } else {
+      panelBody =
+        '<section class="ax-section" aria-labelledby="ax-summary-title">' +
+          '<div class="ax-section-head"><h2 id="ax-summary-title">전체 소비 요약</h2></div>' +
+          summaryHTML +
+        "</section>" +
+        '<section class="ax-section" aria-labelledby="ax-changes-title">' +
+          '<div class="ax-section-head"><h2 id="ax-changes-title">' + escapeHtml(periodLabel) + " 달라진 소비</h2></div>" +
+          '<p class="ax-section-lead">' + escapeHtml(periodLabel) + "에서 늘어난 소비와 줄어든 소비를 큰 순서로 보여 줘요. 각 항목을 누르면 관련 거래를 펼쳐 볼 수 있어요.</p>" +
+          '<div class="ax-insights">' + insightHTML + "</div>" +
+        "</section>" +
+        '<section class="ax-section" aria-labelledby="ax-category-title">' +
+          '<div class="ax-section-head"><h2 id="ax-category-title">카테고리별 소비 구성</h2></div>' +
+          '<p class="ax-section-lead">' + escapeHtml(periodLabel) + " 지출 금액 내림차순이에요. 막대의 길이는 분석 대상 기간 전체 지출 대비 비중과 같아요. 행을 누르면 해당 카테고리의 거래를 펼쳐 볼 수 있어요.</p>" +
+          '<div class="ax-category-list">' + (rows.length ? categoryHTML : '<div class="ax-empty-state"><strong>' + escapeHtml(periodLabel) + " 지출 기록이 없어요.</strong>카테고리 구성을 계산할 수 없어요.</div>") + "</div>" +
+          '<details class="ax-evidence"' + (axState.showAllBundles ? " open" : "") + ">" +
+            "<summary>소비 변화 자세히 보기</summary>" +
+            '<div class="ax-evidence-list">' + bundleListHTML + "</div>" +
+          "</details>" +
+        "</section>" +
+        '<section class="ax-section" aria-labelledby="ax-evidence-title">' +
+          '<div class="ax-section-head"><h2 id="ax-evidence-title">근거 거래 확인</h2></div>' +
+          '<p class="ax-section-lead">분석 결과의 근거가 되는 거래를 패널 안에서 펼쳐 확인해요. 모든 목록은 읽기 전용이에요.</p>' +
+          evidenceHTML +
+        "</section>" +
+        criteriaHTML;
+    }
+
+    byId("panel-title").textContent = selected ? axFmtMonth(selected.year, selected.month) : axFmtMonth(axView.year, axView.month);
+    byId("panel-period").textContent = selected ? axPeriodText(selected.start, selected.end) : "—";
+    byId("panel-compare").textContent = comparison ? axPeriodText(comparison.start, comparison.end) : "비교할 이전 달 없음";
+    byId("panel-prev").disabled = axView.year === 0 && axView.month === 0;
+    byId("panel-next").disabled = !selected;
+    body.innerHTML = panelBody;
+
+    if (scroll != null) body.scrollTop = scroll;
+
+    Array.prototype.forEach.call(body.querySelectorAll("details.ax-evidence[data-ax-evidence-scope]"), function (details) {
+      details.addEventListener("toggle", function () {
+        if (details.getAttribute("data-ax-evidence-scope") === "current") axState.allExpensesOpen = details.open;
+        else if (details.getAttribute("data-ax-evidence-scope") === "previous") axState.allPreviousOpen = details.open;
+      });
+    });
+
+    Array.prototype.forEach.call(body.querySelectorAll("details.ax-evidence"), function (details) {
+      if (details.closest(".ax-evidence") && details.getAttribute("data-ax-evidence-scope") === null) {
+        details.addEventListener("toggle", function () { axState.criteriaOpen = details.open; });
+      }
+    });
+
+    Array.prototype.forEach.call(body.querySelectorAll("[data-ax-detail-host]"), function (host) {
+      var key = host.getAttribute("data-ax-detail-host");
+      if (key.indexOf("category-") === 0) {
+        var code = key.replace("category-", "");
+        if (axState.expandedCategory === code) host.innerHTML = axCategoryDetailHTML(code, current, previous, axState.catTab, selected);
+      } else if (key.indexOf("ax-bundle-") === 0) {
+        var matched = key.match(/^ax-bundle-(\d+)-(insight|list)$/);
+        if (matched && axState.expandedBundleKey === key) host.innerHTML = axBundleDetailHTML(Number(matched[1]), changes, currentChange, previous, selected);
+      }
+    });
+  }
+
+  function axResetState() {
+    axState.catTab = "current";
+    axState.expandedCategory = null;
+    axState.expandedBundleKey = null;
+    axState.showAllBundles = false;
+    axState.allExpensesOpen = false;
+    axState.allPreviousOpen = false;
+    axState.criteriaOpen = false;
+  }
+
+  function axRefreshEntryState() {
+    byId("open-analysis").disabled = Boolean(loadError) || !hasLoaded;
+  }
+
+  function axOpenPanel() {
+    if (loadError || !hasLoaded) return;
+    axView.year = viewYear;
+    axView.month = viewMonth;
+    axResetState();
+    axPanelScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    byId("analysis-panel").hidden = false;
+    document.body.classList.add("ax-panel-open");
+    byId("page-main").inert = true;
+    byId("open-popup").inert = true;
+    byId("open-analysis").inert = true;
+    axRenderPanel(false);
+    byId("close-analysis").focus();
+  }
+
+  function axClosePanel() {
+    byId("analysis-panel").hidden = true;
+    document.body.classList.remove("ax-panel-open");
+    byId("page-main").inert = false;
+    byId("open-popup").inert = false;
+    byId("open-analysis").inert = false;
+    if (axPanelScrollY != null) {
+      window.scrollTo(0, axPanelScrollY);
+      axPanelScrollY = null;
+    }
+    byId("open-analysis").focus();
+  }
+
+  function axPanelFocusables() {
+    return Array.prototype.slice.call(byId("analysis-panel").querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function (element) {
+      return element.getClientRects().length > 0 && element.offsetParent !== null;
+    });
+  }
+
+  function axSetView(year, month) {
+    if (year < 0) return;
+    axView.year = year;
+    axView.month = month;
+    axResetState();
+    axRenderPanel(true);
+  }
+
+  byId("open-analysis").addEventListener("click", axOpenPanel);
+  byId("close-analysis").addEventListener("click", axClosePanel);
+  byId("analysis-panel").addEventListener("click", function (event) {
+    if (event.target.hasAttribute("data-close-panel")) axClosePanel();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (byId("analysis-panel").hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      axClosePanel();
+      return;
+    }
+    if (event.key === "Tab") {
+      var items = axPanelFocusables();
+      if (items.length === 0) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  byId("panel-prev").addEventListener("click", function () {
+    var year = axView.year;
+    var month = axView.month - 1;
+    if (month < 0) {
+      year -= 1;
+      month = 11;
+    }
+    if (year < 0) return;
+    axSetView(year, month);
+  });
+
+  byId("panel-next").addEventListener("click", function () {
+    var year = axView.year;
+    var month = axView.month + 1;
+    if (month > 11) {
+      year += 1;
+      month = 0;
+    }
+    axSetView(year, month);
+  });
+
+  byId("panel-body").addEventListener("click", function (event) {
+    var openBundle = event.target.closest("[data-ax-open-bundle]");
+    if (openBundle) {
+      var index = Number(openBundle.getAttribute("data-ax-open-bundle"));
+      var key = openBundle.getAttribute("data-ax-bundle-key");
+      axState.expandedBundleKey = axState.expandedBundleKey === key ? null : key;
+      var scope = openBundle.closest(".ax-bundle-item, .ax-insight") || byId("panel-body");
+      var host = scope.querySelector('[data-ax-detail-host="' + key + '"]');
+      if (host) {
+        if (axState.expandedBundleKey == null) {
+          host.innerHTML = "";
+        } else {
+          var selected = axPeriodFor(axView.year, axView.month);
+          var comparison = selected ? axComparisonFor(selected) : null;
+          var current = selected ? axAggregate(selected.start, selected.end) : null;
+          var previous = comparison ? axAggregate(comparison.start, comparison.end) : null;
+          var change = comparison ? axAggregate(comparison.currentStart, comparison.currentEnd) : current;
+          if (current && previous && change) {
+            host.innerHTML = axBundleDetailHTML(index, axBundleChanges(change, previous), change, previous, selected);
+          }
+        }
+      }
+      openBundle.setAttribute("aria-expanded", String(axState.expandedBundleKey != null));
+      return;
+    }
+    var categoryButton = event.target.closest("[data-ax-open-category]");
+    if (categoryButton) {
+      var code = categoryButton.getAttribute("data-ax-open-category");
+      axState.expandedCategory = axState.expandedCategory === code ? null : code;
+      Array.prototype.forEach.call(byId("panel-body").querySelectorAll("[data-ax-detail-host]"), function (host) {
+        if (host.getAttribute("data-ax-detail-host").indexOf("category-") === 0 && host.getAttribute("data-ax-detail-host") !== "category-" + code) host.remove();
+      });
+      Array.prototype.forEach.call(byId("panel-body").querySelectorAll(".ax-category-row"), function (row) {
+        row.setAttribute("aria-expanded", String(row.getAttribute("data-ax-open-category") === axState.expandedCategory));
+      });
+      if (axState.expandedCategory) {
+        var selected = axPeriodFor(axView.year, axView.month);
+        var comparison = selected ? axComparisonFor(selected) : null;
+        if (selected && comparison) {
+          var host = byId("panel-body").querySelector('[data-ax-detail-host="category-' + code + '"]');
+          if (!host) {
+            host = document.createElement("div");
+            host.className = "ax-detail-host";
+            host.setAttribute("data-ax-detail-host", "category-" + code);
+            categoryButton.insertAdjacentElement("afterend", host);
+          }
+          host.innerHTML = axCategoryDetailHTML(code, axAggregate(selected.start, selected.end), axAggregate(comparison.start, comparison.end), axState.catTab, selected);
+        }
+      }
+      return;
+    }
+    var tab = event.target.closest("[data-ax-cat-tab]");
+    if (tab) {
+      axState.catTab = tab.getAttribute("data-ax-cat-tab");
+      var code2 = axState.expandedCategory;
+      if (code2) {
+        var selected2 = axPeriodFor(axView.year, axView.month);
+        var comparison2 = selected2 ? axComparisonFor(selected2) : null;
+        var host2 = byId("panel-body").querySelector('[data-ax-detail-host="category-' + code2 + '"]');
+        if (host2 && selected2 && comparison2) {
+          host2.innerHTML = axCategoryDetailHTML(code2, axAggregate(selected2.start, selected2.end), axAggregate(comparison2.start, comparison2.end), axState.catTab, selected2);
+        }
+      }
+      return;
+    }
+    var showMore = event.target.closest("[data-ax-show-bundles]");
+    if (showMore) {
+      axState.showAllBundles = !axState.showAllBundles;
+      axRenderPanel(true);
+      return;
+    }
+  });
+
+  axRefreshEntryState();
   renderCategoryOptions();
   renderAll();
   loadBudget();

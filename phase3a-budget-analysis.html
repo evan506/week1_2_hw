@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="solar-report">
+<title>예산 데이터 탐색 및 분석 방향 (Phase 3-A)</title>
+<style>
+:root { --ink: #1f2937; --muted: #667085; --line: #e4e7ec; --soft: #f6f7f9; --accent: #2f5fd0; --accent-soft: #eef3fd; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--soft); color: var(--ink); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.page { max-width: 860px; margin: 28px auto; padding: 48px 56px 56px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.report-head { padding-bottom: 18px; margin-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.report-head p { margin: 8px 0 0; color: #344054; }
+h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.3; letter-spacing: -0.01em; }
+h2 { margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.4; }
+h3 { margin: 26px 0 8px; font-size: 17px; line-height: 1.45; }
+h4, h5, h6 { margin: 20px 0 6px; font-size: 15.5px; color: #344054; }
+p { margin: 10px 0; }
+ul, ol { margin: 10px 0; padding-left: 1.4em; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--soft); font: 0.9em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+pre { margin: 14px 0; padding: 14px 16px; border-radius: 8px; background: #111827; color: #f3f4f6; overflow-x: auto; }
+pre code { padding: 0; background: none; color: inherit; font-size: 13.5px; white-space: pre; overflow-wrap: normal; word-break: normal; }
+img { max-width: 100%; height: auto; }
+.table-wrap { margin: 14px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--soft); font-weight: 700; border-bottom: 1px solid #cfd4dc; }
+tbody tr:last-child td { border-bottom: 0; }
+table.dense { font-size: 13.5px; }
+table.dense th, table.dense td { padding: 8px 9px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.center { text-align: center; }
+.nw { white-space: nowrap; }
+.long { min-width: 16em; }
+td:not(.nw):not(.long) { min-width: 8em; }
+.note { margin: 14px 0; padding: 12px 16px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+.note p { margin: 4px 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+.kpi-label { color: var(--muted); font-size: 13px; }
+.kpi-value { margin-top: 2px; font-size: 23px; font-weight: 700; line-height: 1.35; }
+.kpi-long { font-size: 18px; }
+.kpi-note { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.chart { margin: 18px 0; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.chart figcaption { margin-bottom: 8px; font-size: 14.5px; font-weight: 700; }
+.chart svg { display: block; width: 100%; height: auto; }
+.toc { margin: 16px 0; padding: 12px 18px; border-radius: 8px; background: var(--soft); }
+.toc ul { margin: 0; padding-left: 0; list-style: none; }
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .page { margin: 0; padding: 26px 18px 34px; border: 0; border-radius: 0; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 19px; margin-top: 32px; }
+}
+@page { size: A4; margin: 18mm; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .page { max-width: none; margin: 0; padding: 0; border: 0; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  tr, figure, .chart, .kpi, .note, pre, img { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .table-wrap { overflow: visible; }
+  table { font-size: 9.5pt; }
+  .nw { white-space: normal; }
+  .long, td:not(.nw):not(.long) { min-width: 0; }
+  pre { white-space: pre-wrap; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="report-head"><h1 id="s1">예산 데이터 탐색 및 분석 방향 (Phase 3-A)</h1><p>2026-07-01부터 2026-12-29까지 약 6개월간의 거래 487건(지출 477건, 수입 10건)을 분석했어요. 총지출은 11,212,400원, 총수입은 14,750,000원이며, 고정성 지출이 44.5%, 식비가 36.6%를 차지해요. 12월은 29일까지만 포함되어 있어 월별 비교에서는 기간 차이를 함께 봐야 해요. 계산 가능한 사실과 해석을 구분하고, 현재 데이터로 신뢰성 있게 제공할 수 있는 지표와 추가 데이터가 필요한 지표를 나눠 정리했어요.</p><div class="kpis"><div class="kpi"><div class="kpi-label">총지출</div><div class="kpi-value">11,212,400원</div><div class="kpi-note">약 6개월, 지출 477건</div></div><div class="kpi"><div class="kpi-label">고정성 지출 비중</div><div class="kpi-value">44.5%</div><div class="kpi-note">월세·관리비·구독·통신 4,984,200원</div></div><div class="kpi"><div class="kpi-label">식비 비중</div><div class="kpi-value">36.6%</div><div class="kpi-note">4,106,200원, 274건</div></div><div class="kpi"><div class="kpi-label">순저축</div><div class="kpi-value">3,537,600원</div><div class="kpi-note">수입 14,750,000원 − 지출 11,212,400원</div></div></div></header><section><h2 id="s2">1. 현재 데이터의 구성과 분석 가능 범위</h2><ul><li><code>budget.json</code>은 거래 487건의 배열이고, 모든 항목이 <code>id</code>, <code>type</code>, <code>date</code>, <code>amount</code>, <code>memo</code>를 공통으로 가져요. 지출 477건에는 <code>category</code>(6개 값)와 <code>payment_method</code>(8개 값)가 더 있고, 수입 10건에는 두 필드가 없어요.</li><li>기간은 2026-07-01부터 2026-12-29까지이고, 거래가 있는 날은 163일, 거래가 없는 날은 19일이에요. 3일 이상 연속 결측 구간은 없어요.</li><li>분석 가능한 범위는 월별·카테고리별·결제수단별 합계, 거래 건수와 건당 금액, 요일·일자 패턴, 반복 주기와 대형 지출 식별이에요.</li><li>수입 10건은 카테고리와 결제수단이 없어 수입 구성은 메모로만 확인할 수 있어요. 예산 한도나 목표, 잔액, 환불·이체, 가맹점·위치, 구독 해지 정보는 이 파일에 없고, 파일 이름과 달리 예산 항목 자체는 존재하지 않아요.</li></ul></section><section><h2 id="s3">2. 실제 데이터에서 발견한 주요 소비 패턴 및 수치적 근거</h2><h3 id="s4">2.1 월별 흐름</h3><figure class="chart"><figcaption>월별 지출액</figcaption><svg viewBox="0 0 640 330" role="img" aria-label="월별 지출액" font-size="14" font-family="inherit" xmlns="http://www.w3.org/2000/svg"><text x="632" y="18" text-anchor="end" fill="#667085" font-size="13">단위: 원</text><line x1="87.1" y1="296.0" x2="626" y2="296.0" stroke="#1f2937" stroke-width="1"/><text x="79.1" y="300.0" text-anchor="end" fill="#667085" font-size="13">0</text><line x1="87.1" y1="246.0" x2="626" y2="246.0" stroke="#e4e7ec" stroke-width="1"/><text x="79.1" y="250.0" text-anchor="end" fill="#667085" font-size="13">500,000</text><line x1="87.1" y1="196.0" x2="626" y2="196.0" stroke="#e4e7ec" stroke-width="1"/><text x="79.1" y="200.0" text-anchor="end" fill="#667085" font-size="13">1,000,000</text><line x1="87.1" y1="146.0" x2="626" y2="146.0" stroke="#e4e7ec" stroke-width="1"/><text x="79.1" y="150.0" text-anchor="end" fill="#667085" font-size="13">1,500,000</text><line x1="87.1" y1="96.0" x2="626" y2="96.0" stroke="#e4e7ec" stroke-width="1"/><text x="79.1" y="100.0" text-anchor="end" fill="#667085" font-size="13">2,000,000</text><line x1="87.1" y1="46.0" x2="626" y2="46.0" stroke="#e4e7ec" stroke-width="1"/><text x="79.1" y="50.0" text-anchor="end" fill="#667085" font-size="13">2,500,000</text><text x="132.0" y="316.0" text-anchor="middle" fill="#1f2937">2026-07</text><text x="221.8" y="316.0" text-anchor="middle" fill="#1f2937">2026-08</text><text x="311.6" y="316.0" text-anchor="middle" fill="#1f2937">2026-09</text><text x="401.4" y="316.0" text-anchor="middle" fill="#1f2937">2026-10</text><text x="491.3" y="316.0" text-anchor="middle" fill="#1f2937">2026-11</text><text x="581.1" y="316.0" text-anchor="middle" fill="#1f2937">2026-12</text><rect x="101.0" y="131.9" width="62.0" height="164.1" rx="2" fill="#2f5fd0"/><text x="132.0" y="126.9" text-anchor="middle" fill="#1f2937" font-size="13">1,641,400</text><rect x="190.8" y="93.3" width="62.0" height="202.7" rx="2" fill="#2f5fd0"/><text x="221.8" y="88.3" text-anchor="middle" fill="#1f2937" font-size="13">2,026,500</text><rect x="280.6" y="112.9" width="62.0" height="183.1" rx="2" fill="#2f5fd0"/><text x="311.6" y="107.9" text-anchor="middle" fill="#1f2937" font-size="13">1,831,400</text><rect x="370.4" y="97.9" width="62.0" height="198.1" rx="2" fill="#2f5fd0"/><text x="401.4" y="92.9" text-anchor="middle" fill="#1f2937" font-size="13">1,981,100</text><rect x="460.3" y="116.3" width="62.0" height="179.7" rx="2" fill="#2f5fd0"/><text x="491.3" y="111.3" text-anchor="middle" fill="#1f2937" font-size="13">1,796,500</text><rect x="550.1" y="102.5" width="62.0" height="193.6" rx="2" fill="#2f5fd0"/><text x="581.1" y="97.5" text-anchor="middle" fill="#1f2937" font-size="13">1,935,500</text></svg></figure><div class="table-wrap"><table><thead><tr><th class="nw">월</th><th class="num nw">거래 건수</th><th class="num nw">지출액</th><th class="num nw">저축액</th><th class="num nw">저축률</th></tr></thead><tbody><tr><td class="nw">2026-07</td><td class="num nw">80</td><td class="num nw">1,641,400원</td><td class="num nw">858,600원</td><td class="num nw">34.3%</td></tr><tr><td class="nw">2026-08</td><td class="num nw">76</td><td class="num nw">2,026,500원</td><td class="num nw">323,500원</td><td class="num nw">13.8%</td></tr><tr><td class="nw">2026-09</td><td class="num nw">78</td><td class="num nw">1,831,400원</td><td class="num nw">668,600원</td><td class="num nw">26.7%</td></tr><tr><td class="nw">2026-10</td><td class="num nw">83</td><td class="num nw">1,981,100원</td><td class="num nw">368,900원</td><td class="num nw">15.7%</td></tr><tr><td class="nw">2026-11</td><td class="num nw">80</td><td class="num nw">1,796,500원</td><td class="num nw">703,500원</td><td class="num nw">28.1%</td></tr><tr><td class="nw">2026-12(29일까지)</td><td class="num nw">80</td><td class="num nw">1,935,500원</td><td class="num nw">614,500원</td><td class="num nw">24.1%</td></tr></tbody></table></div><p>수입은 급여 2,350,000원이 매월 들어오고, 주말 행사 지원비 150,000원이 7월 18일·9월 18일·11월 18일에만, 중고 판매 200,000원이 12월 29일에 한 번 들어왔어요. 급여만 기준으로 하면 저축액은 2,887,600원, 저축률은 20.5%예요. 8월과 10월의 저축률이 낮은 달에는 각각 여름 여행 숙박 289,000원과 책상 의자 175,000원이 포함되어 있어요. 다만 이런 일회성 지출만이 차이를 만든 것인지 다른 변동 소비까지 함께 늘어난 것인지는 이 데이터만으로 단정할 수 없어요.</p><h3 id="s5">2.2 카테고리 구성</h3><div class="table-wrap"><table><thead><tr><th class="nw">카테고리</th><th class="num nw">건수</th><th class="num nw">금액</th><th class="num nw">비중</th></tr></thead><tbody><tr><td class="nw">고정성 주거·구독·통신</td><td class="num nw">30</td><td class="num nw">4,984,200원</td><td class="num nw">44.5%</td></tr><tr><td class="nw">식비</td><td class="num nw">274</td><td class="num nw">4,106,200원</td><td class="num nw">36.6%</td></tr><tr><td class="nw">여가</td><td class="num nw">41</td><td class="num nw">1,056,000원</td><td class="num nw">9.4%</td></tr><tr><td class="nw">생활용품</td><td class="num nw">19</td><td class="num nw">434,400원</td><td class="num nw">3.9%</td></tr><tr><td class="nw">교통</td><td class="num nw">106</td><td class="num nw">432,600원</td><td class="num nw">3.9%</td></tr><tr><td class="nw">기타</td><td class="num nw">7</td><td class="num nw">199,000원</td><td class="num nw">1.8%</td></tr><tr><td class="nw">합계</td><td class="num nw">477</td><td class="num nw">11,212,400원</td><td class="num nw">100%</td></tr></tbody></table></div><p>고정성 지출은 월세 6건 3,960,000원, 관리비 6건 617,400원, 휴대폰 요금 6건 234,000원, 영상 구독 6건 107,400원, 음악 구독 6건 65,400원으로 구성돼요. 여가 1,056,000원에는 여름 여행 숙박 289,000원이 포함되어 있어서, 이를 제외하면 767,000원(6.8%)이에요. 기타 199,000원에는 명절 선물 120,000원이 포함돼요.</p><h3 id="s6">2.3 고정비와 반복 주기</h3><div class="table-wrap"><table><thead><tr><th class="nw">항목</th><th class="num nw">횟수</th><th class="num nw">금액</th><th class="nw">특징</th></tr></thead><tbody><tr><td class="nw">월세</td><td class="num nw">6</td><td class="num nw">3,960,000원</td><td>매월 2일, 660,000원 고정</td></tr><tr><td class="nw">관리비</td><td class="num nw">6</td><td class="num nw">617,400원</td><td>매월 22일 전후, 82,400~122,800원으로 변동</td></tr><tr><td class="nw">휴대폰 요금</td><td class="num nw">6</td><td class="num nw">234,000원</td><td class="nw">매월 39,000원</td></tr><tr><td class="nw">영상 구독</td><td class="num nw">6</td><td class="num nw">107,400원</td><td class="nw">매월 17,900원</td></tr><tr><td class="nw">음악 구독</td><td class="num nw">6</td><td class="num nw">65,400원</td><td class="nw">매월 10,900원</td></tr></tbody></table></div><p>월세·구독·통신 요금은 6개월 동안 매월 같은 날짜에 반복됐고, 약국도 매월 9일, 도서 구입은 매월 25일에 각각 6회씩 나타났어요. 출퇴근은 100건 모두 월~금요일에 3,000~3,200원으로 기록됐어요. 관리비는 같은 항목인데도 금액이 달랐어요.</p><h3 id="s7">2.4 대형 지출 집중과 건당 금액</h3><ul><li>상위 10건이 4,666,800원으로 전체 지출의 41.6%를 차지하고, 이 중 월세 6건이 3,960,000원(35.3%)이에요.</li><li>건당 금액은 중위 10,600원, 평균 23,506원, 25백분위 3,500원, 75백분위 19,500원, 최대 660,000원이에요. 평균과 중위값의 차이가 큰 이유는 월세 같은 대형 거래가 소수 있기 때문이에요.</li><li>메모가 빈 지출 25건은 241,500원(지출의 2.2%)이고, 전부 식비·체크카드이며 평일에만 발생했어요. 금액은 7,500~12,500원 범위예요.</li><li>주말 식비는 64건 1,937,500원(건당 약 30,273원), 주중 식비는 210건 2,168,700원(건당 약 10,327원)이에요. 주말은 건수가 적지만 건당 금액이 약 3배예요.</li><li>12월 식비 중 외식성 메모는 561,800원으로 7월의 347,900원보다 높고, 연말 모임 식사 4건 239,000원이 포함돼요.</li></ul><h3 id="s8">2.5 사실과 해석의 구분</h3><p>월별 합계, 비중, 반복 주기, 건당 금액은 데이터에서 직접 계산되는 사실이에요. 반면 &quot;8월·10월의 저축률 하락이 여행과 가구 구입 때문&quot;이라는 설명은 해당 달의 큰 지출 메모에 근거한 해석이고, 다른 변동 소비의 영향을 배제하지는 못해요. 6개월치 자료로는 계절성과 일회성 변동을 완전히 분리할 수 없어요.</p></section><section><h2 id="s9">3. 사용자에게 제공할 가치가 높은 정보와 그 이유</h2><div class="table-wrap"><table><thead><tr><th class="nw">정보</th><th class="nw">내용</th><th class="nw">가치 있는 이유</th></tr></thead><tbody><tr><td class="nw">고정성 지출 구조</td><td>월 고정비 총액과 변동 지출 여유</td><td class="long">소득의 절반 가까이가 고정 지출이면 저축 여력을 판단하기 쉬워요</td></tr><tr><td>반복 결제 목록과 연간 환산</td><td>6회 반복된 구독·통신·월세 항목</td><td>월 단위로는 보이지 않는 연간 부담을 확인할 수 있어요</td></tr><tr><td>장보기와 외식성 지출 구분</td><td>장보기 47건 1,558,000원과 외식성 메모</td><td>같은 식비 안에서도 집밥과 외식의 비중을 알 수 있어요</td></tr><tr><td class="nw">주말·대형 지출 집중도</td><td>주말 건당 약 3배, 상위 10건 41.6%</td><td>거래 목록만 볼 때는 드러나지 않는 집중 구조를 보여줘요</td></tr><tr><td class="nw">저축률과 변동 요인</td><td>월별 저축률 13.8~34.3%와 일회성 지출</td><td>단순 잔액보다 왜 달라졌는지 연결해 볼 수 있어요</td></tr></tbody></table></div><p>이 정보들이 유용한 이유는 사용자가 이미 가진 기록에서 새로 계산해 내는 값이기 때문이에요. 별도 수집 없이도 이해도와 의사결정 지원에 도움이 되는 범위가 분명해요.</p></section><section><h2 id="s10">4. 일반적인 가계부 집계 기능을 넘어 추가로 제공할 수 있는 가치</h2><ul><li>기존 집계는 기간 합계를 보여 주지만, 이 분석은 &quot;무엇이 반복되는가&quot;와 &quot;얼마가 고정인가&quot;를 분리해 보여 줄 수 있어요.</li><li>연간 환산, 고정·변동 비중, 건당 평균, 지출 집중도는 사용자가 직접 계산하지 않는 파생 지표예요.</li><li>장보기와 외식성 구분, 주말과 주중 비교도 같은 기록에서 나오는 새로운 관점이에요.</li><li>다만 이번 분석은 기존 필드로 계산되는 범위까지이며, 미래 예측이나 목표 대비 달성률은 추가 검증이 필요해요.</li></ul></section><section><h2 id="s11">5. 분석 기능으로 구현할 후보와 우선순위</h2><div class="table-wrap"><table><thead><tr><th class="nw">후보</th><th class="nw">사용자 효용</th><th class="nw">계산 가능성·해석 신뢰성</th><th class="nw">우선순위</th></tr></thead><tbody><tr><td class="nw">고정비·반복 결제 요약</td><td class="nw">높음</td><td>높음, 6개월 내 반복 확인 가능</td><td class="nw">1</td></tr><tr><td>카테고리 구성 + 고정·변동 구분</td><td class="nw">높음</td><td class="nw">높음, 필드 기반</td><td class="nw">1</td></tr><tr><td class="nw">장보기 vs 외식성 구분</td><td class="nw">중간~높음</td><td>중간, 메모 규칙과 빈 memo 25건 처리 필요</td><td class="nw">2</td></tr><tr><td>대형 지출 하이라이트·급증 알림</td><td class="nw">중간</td><td>중간, 일회성·계절성과 구분 필요</td><td class="nw">2</td></tr><tr><td class="nw">요일·주말 패턴</td><td class="nw">중간</td><td>높음(사실 기반), 해석은 제한적</td><td class="nw">3</td></tr><tr><td class="nw">남은 기간 예상 소진</td><td class="nw">중간</td><td>중간, 부분월과 일회성 주의</td><td class="nw">3</td></tr><tr><td class="nw">저축 목표 대비 달성률</td><td class="nw">중간</td><td class="nw">낮음, 예산 데이터 없음</td><td class="nw">보류</td></tr><tr><td class="nw">미래 소비 예측</td><td class="nw">낮음~중간</td><td>낮음, 6개월과 일회성 다수</td><td class="nw">보류</td></tr></tbody></table></div><p>우선순위는 사용자 효용, 계산 가능성, 해석의 신뢰성을 함께 본 판단이에요. 1·2번은 현재 데이터만으로도 구현할 수 있고, 3·4번은 규칙과 기준을 정한 뒤 계산해야 해요. 7·8번은 예산 데이터나 더 긴 기간이 있어야 판단할 수 있어요.</p></section><section><h2 id="s12">6. 현재 데이터의 한계 및 추가로 필요한 정보</h2><ul><li>기간: 12월은 29일까지이고 전체 6개월이라 계절성과 장기 추세를 분리하기 어려워요.</li><li>스키마: 수입 10건에 카테고리와 결제수단이 없고, 메모가 빈 지출 25건은 소비 의도를 확인할 수 없어요.</li><li>결측: 거래가 없는 19일은 &quot;지출이 없던 날&quot;과 &quot;기록되지 않은 날&quot;을 구분할 수 없어요.</li><li>범위: 예산·목표·잔액·환불·이체·가맹점 정보가 없고, 가상 거래 데이터라 실제 소비 변동성을 대표한다고 보기 어려워요.</li><li>추가로 필요한 정보: 최소 12개월 이상의 거래, 수입과 지출의 사유·수단, 예산과 목표, 환불·이체, 구독 갱신·해지, 가능하면 실제 사용자 데이터예요.</li></ul></section>
+</main>
+<script type="text/markdown" id="report-source">
+<\!-- request: # Phase 3-A — 소비 데이터 탐색 및 분석 방향 도출 -->
+
+# 예산 데이터 탐색 및 분석 방향 (Phase 3-A)
+
+2026-07-01부터 2026-12-29까지 약 6개월간의 거래 487건(지출 477건, 수입 10건)을 분석했어요. 총지출은 11,212,400원, 총수입은 14,750,000원이며, 고정성 지출이 44.5%, 식비가 36.6%를 차지해요. 12월은 29일까지만 포함되어 있어 월별 비교에서는 기간 차이를 함께 봐야 해요. 계산 가능한 사실과 해석을 구분하고, 현재 데이터로 신뢰성 있게 제공할 수 있는 지표와 추가 데이터가 필요한 지표를 나눠 정리했어요.
+
+```kpi
+| Metric | Value | Note |
+|---|---|---|
+| 총지출 | 11,212,400원 | 약 6개월, 지출 477건 |
+| 고정성 지출 비중 | 44.5% | 월세·관리비·구독·통신 4,984,200원 |
+| 식비 비중 | 36.6% | 4,106,200원, 274건 |
+| 순저축 | 3,537,600원 | 수입 14,750,000원 − 지출 11,212,400원 |
+```
+
+## 1. 현재 데이터의 구성과 분석 가능 범위
+
+- `budget.json`은 거래 487건의 배열이고, 모든 항목이 `id`, `type`, `date`, `amount`, `memo`를 공통으로 가져요. 지출 477건에는 `category`(6개 값)와 `payment_method`(8개 값)가 더 있고, 수입 10건에는 두 필드가 없어요.
+- 기간은 2026-07-01부터 2026-12-29까지이고, 거래가 있는 날은 163일, 거래가 없는 날은 19일이에요. 3일 이상 연속 결측 구간은 없어요.
+- 분석 가능한 범위는 월별·카테고리별·결제수단별 합계, 거래 건수와 건당 금액, 요일·일자 패턴, 반복 주기와 대형 지출 식별이에요.
+- 수입 10건은 카테고리와 결제수단이 없어 수입 구성은 메모로만 확인할 수 있어요. 예산 한도나 목표, 잔액, 환불·이체, 가맹점·위치, 구독 해지 정보는 이 파일에 없고, 파일 이름과 달리 예산 항목 자체는 존재하지 않아요.
+
+## 2. 실제 데이터에서 발견한 주요 소비 패턴 및 수치적 근거
+
+### 2.1 월별 흐름
+
+```chart bar
+title: 월별 지출액
+unit: 원
+| 월 | 지출액 |
+|---|---|
+| 2026-07 | 1641400 |
+| 2026-08 | 2026500 |
+| 2026-09 | 1831400 |
+| 2026-10 | 1981100 |
+| 2026-11 | 1796500 |
+| 2026-12 | 1935500 |
+```
+
+| 월 | 거래 건수 | 지출액 | 저축액 | 저축률 |
+|---|---|---|---|---|
+| 2026-07 | 80 | 1,641,400원 | 858,600원 | 34.3% |
+| 2026-08 | 76 | 2,026,500원 | 323,500원 | 13.8% |
+| 2026-09 | 78 | 1,831,400원 | 668,600원 | 26.7% |
+| 2026-10 | 83 | 1,981,100원 | 368,900원 | 15.7% |
+| 2026-11 | 80 | 1,796,500원 | 703,500원 | 28.1% |
+| 2026-12(29일까지) | 80 | 1,935,500원 | 614,500원 | 24.1% |
+
+수입은 급여 2,350,000원이 매월 들어오고, 주말 행사 지원비 150,000원이 7월 18일·9월 18일·11월 18일에만, 중고 판매 200,000원이 12월 29일에 한 번 들어왔어요. 급여만 기준으로 하면 저축액은 2,887,600원, 저축률은 20.5%예요. 8월과 10월의 저축률이 낮은 달에는 각각 여름 여행 숙박 289,000원과 책상 의자 175,000원이 포함되어 있어요. 다만 이런 일회성 지출만이 차이를 만든 것인지 다른 변동 소비까지 함께 늘어난 것인지는 이 데이터만으로 단정할 수 없어요.
+
+### 2.2 카테고리 구성
+
+| 카테고리 | 건수 | 금액 | 비중 |
+|---|---|---|---|
+| 고정성 주거·구독·통신 | 30 | 4,984,200원 | 44.5% |
+| 식비 | 274 | 4,106,200원 | 36.6% |
+| 여가 | 41 | 1,056,000원 | 9.4% |
+| 생활용품 | 19 | 434,400원 | 3.9% |
+| 교통 | 106 | 432,600원 | 3.9% |
+| 기타 | 7 | 199,000원 | 1.8% |
+| 합계 | 477 | 11,212,400원 | 100% |
+
+고정성 지출은 월세 6건 3,960,000원, 관리비 6건 617,400원, 휴대폰 요금 6건 234,000원, 영상 구독 6건 107,400원, 음악 구독 6건 65,400원으로 구성돼요. 여가 1,056,000원에는 여름 여행 숙박 289,000원이 포함되어 있어서, 이를 제외하면 767,000원(6.8%)이에요. 기타 199,000원에는 명절 선물 120,000원이 포함돼요.
+
+### 2.3 고정비와 반복 주기
+
+| 항목 | 횟수 | 금액 | 특징 |
+|---|---|---|---|
+| 월세 | 6 | 3,960,000원 | 매월 2일, 660,000원 고정 |
+| 관리비 | 6 | 617,400원 | 매월 22일 전후, 82,400~122,800원으로 변동 |
+| 휴대폰 요금 | 6 | 234,000원 | 매월 39,000원 |
+| 영상 구독 | 6 | 107,400원 | 매월 17,900원 |
+| 음악 구독 | 6 | 65,400원 | 매월 10,900원 |
+
+월세·구독·통신 요금은 6개월 동안 매월 같은 날짜에 반복됐고, 약국도 매월 9일, 도서 구입은 매월 25일에 각각 6회씩 나타났어요. 출퇴근은 100건 모두 월~금요일에 3,000~3,200원으로 기록됐어요. 관리비는 같은 항목인데도 금액이 달랐어요.
+
+### 2.4 대형 지출 집중과 건당 금액
+
+- 상위 10건이 4,666,800원으로 전체 지출의 41.6%를 차지하고, 이 중 월세 6건이 3,960,000원(35.3%)이에요.
+- 건당 금액은 중위 10,600원, 평균 23,506원, 25백분위 3,500원, 75백분위 19,500원, 최대 660,000원이에요. 평균과 중위값의 차이가 큰 이유는 월세 같은 대형 거래가 소수 있기 때문이에요.
+- 메모가 빈 지출 25건은 241,500원(지출의 2.2%)이고, 전부 식비·체크카드이며 평일에만 발생했어요. 금액은 7,500~12,500원 범위예요.
+- 주말 식비는 64건 1,937,500원(건당 약 30,273원), 주중 식비는 210건 2,168,700원(건당 약 10,327원)이에요. 주말은 건수가 적지만 건당 금액이 약 3배예요.
+- 12월 식비 중 외식성 메모는 561,800원으로 7월의 347,900원보다 높고, 연말 모임 식사 4건 239,000원이 포함돼요.
+
+### 2.5 사실과 해석의 구분
+
+월별 합계, 비중, 반복 주기, 건당 금액은 데이터에서 직접 계산되는 사실이에요. 반면 "8월·10월의 저축률 하락이 여행과 가구 구입 때문"이라는 설명은 해당 달의 큰 지출 메모에 근거한 해석이고, 다른 변동 소비의 영향을 배제하지는 못해요. 6개월치 자료로는 계절성과 일회성 변동을 완전히 분리할 수 없어요.
+
+## 3. 사용자에게 제공할 가치가 높은 정보와 그 이유
+
+| 정보 | 내용 | 가치 있는 이유 |
+|---|---|---|
+| 고정성 지출 구조 | 월 고정비 총액과 변동 지출 여유 | 소득의 절반 가까이가 고정 지출이면 저축 여력을 판단하기 쉬워요 |
+| 반복 결제 목록과 연간 환산 | 6회 반복된 구독·통신·월세 항목 | 월 단위로는 보이지 않는 연간 부담을 확인할 수 있어요 |
+| 장보기와 외식성 지출 구분 | 장보기 47건 1,558,000원과 외식성 메모 | 같은 식비 안에서도 집밥과 외식의 비중을 알 수 있어요 |
+| 주말·대형 지출 집중도 | 주말 건당 약 3배, 상위 10건 41.6% | 거래 목록만 볼 때는 드러나지 않는 집중 구조를 보여줘요 |
+| 저축률과 변동 요인 | 월별 저축률 13.8~34.3%와 일회성 지출 | 단순 잔액보다 왜 달라졌는지 연결해 볼 수 있어요 |
+
+이 정보들이 유용한 이유는 사용자가 이미 가진 기록에서 새로 계산해 내는 값이기 때문이에요. 별도 수집 없이도 이해도와 의사결정 지원에 도움이 되는 범위가 분명해요.
+
+## 4. 일반적인 가계부 집계 기능을 넘어 추가로 제공할 수 있는 가치
+
+- 기존 집계는 기간 합계를 보여 주지만, 이 분석은 "무엇이 반복되는가"와 "얼마가 고정인가"를 분리해 보여 줄 수 있어요.
+- 연간 환산, 고정·변동 비중, 건당 평균, 지출 집중도는 사용자가 직접 계산하지 않는 파생 지표예요.
+- 장보기와 외식성 구분, 주말과 주중 비교도 같은 기록에서 나오는 새로운 관점이에요.
+- 다만 이번 분석은 기존 필드로 계산되는 범위까지이며, 미래 예측이나 목표 대비 달성률은 추가 검증이 필요해요.
+
+## 5. 분석 기능으로 구현할 후보와 우선순위
+
+| 후보 | 사용자 효용 | 계산 가능성·해석 신뢰성 | 우선순위 |
+|---|---|---|---|
+| 고정비·반복 결제 요약 | 높음 | 높음, 6개월 내 반복 확인 가능 | 1 |
+| 카테고리 구성 + 고정·변동 구분 | 높음 | 높음, 필드 기반 | 1 |
+| 장보기 vs 외식성 구분 | 중간~높음 | 중간, 메모 규칙과 빈 memo 25건 처리 필요 | 2 |
+| 대형 지출 하이라이트·급증 알림 | 중간 | 중간, 일회성·계절성과 구분 필요 | 2 |
+| 요일·주말 패턴 | 중간 | 높음(사실 기반), 해석은 제한적 | 3 |
+| 남은 기간 예상 소진 | 중간 | 중간, 부분월과 일회성 주의 | 3 |
+| 저축 목표 대비 달성률 | 중간 | 낮음, 예산 데이터 없음 | 보류 |
+| 미래 소비 예측 | 낮음~중간 | 낮음, 6개월과 일회성 다수 | 보류 |
+
+우선순위는 사용자 효용, 계산 가능성, 해석의 신뢰성을 함께 본 판단이에요. 1·2번은 현재 데이터만으로도 구현할 수 있고, 3·4번은 규칙과 기준을 정한 뒤 계산해야 해요. 7·8번은 예산 데이터나 더 긴 기간이 있어야 판단할 수 있어요.
+
+## 6. 현재 데이터의 한계 및 추가로 필요한 정보
+
+- 기간: 12월은 29일까지이고 전체 6개월이라 계절성과 장기 추세를 분리하기 어려워요.
+- 스키마: 수입 10건에 카테고리와 결제수단이 없고, 메모가 빈 지출 25건은 소비 의도를 확인할 수 없어요.
+- 결측: 거래가 없는 19일은 "지출이 없던 날"과 "기록되지 않은 날"을 구분할 수 없어요.
+- 범위: 예산·목표·잔액·환불·이체·가맹점 정보가 없고, 가상 거래 데이터라 실제 소비 변동성을 대표한다고 보기 어려워요.
+- 추가로 필요한 정보: 최소 12개월 이상의 거래, 수입과 지출의 사유·수단, 예산과 목표, 환불·이체, 구독 갱신·해지, 가능하면 실제 사용자 데이터예요.
+</script>
+</body>
+</html>
