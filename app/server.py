@@ -6,10 +6,13 @@
 """
 
 import datetime
+import hashlib
 import json
 import math
 import os
 import re
+import threading
+import uuid
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,8 +20,15 @@ BUDGET_PATH = os.path.join(ROOT, "budget.json")
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("PORT", "8770"))
 
-ALLOWED_KEYS = {"id", "date", "amount", "type", "memo", "payment_method"}
+ALLOWED_KEYS = {"id", "date", "amount", "type", "memo", "payment_method", "category"}
+CATEGORY_CODES = {"food", "transport", "leisure", "household", "housing_fixed", "other"}
 DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+WRITE_LOCK = threading.Lock()
+
+
+def fingerprint(data):
+    canonical = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def _validate_entry(entry, seen, index):
@@ -56,10 +66,15 @@ def _validate_entry(entry, seen, index):
     if type_ == "income":
         if "payment_method" in entry:
             return f"{position}번째 수입 항목에는 payment_method가 없어요."
+        if "category" in entry:
+            return f"{position}번째 수입 항목에는 category가 없어요."
     else:
         method = entry.get("payment_method")
         if not isinstance(method, str) or not method.strip():
             return f"{position}번째 지출 항목에는 payment_method가 필요해요."
+        category = entry.get("category")
+        if not isinstance(category, str) or category not in CATEGORY_CODES:
+            return f"{position}번째 지출 항목의 category는 정의된 6개 값 중 하나여야 해요."
     return ""
 
 
@@ -113,20 +128,33 @@ class BudgetHandler(SimpleHTTPRequestHandler):
             self._send_json(400, {"error": error})
             return
 
-        temporary = BUDGET_PATH + ".tmp"
-        try:
-            with open(temporary, "w", encoding="utf-8") as handle:
-                json.dump(data, handle, ensure_ascii=False, indent=2)
-                handle.write("\n")
-            os.replace(temporary, BUDGET_PATH)
-        except OSError as error:
+        base_hash = self.headers.get("X-Base-Hash")
+        with WRITE_LOCK:
             try:
-                if os.path.exists(temporary):
-                    os.remove(temporary)
-            except OSError:
-                pass
-            self._send_json(500, {"error": str(error)})
-            return
+                with open(BUDGET_PATH, encoding="utf-8") as handle:
+                    current_data = json.load(handle)
+                current_hash = fingerprint(current_data)
+            except (OSError, ValueError):
+                current_hash = None
+
+            if base_hash and current_hash != base_hash:
+                self._send_json(409, {"error": "다른 곳에서 먼저 저장됐어요. 다시 불러온 뒤 다시 시도해요."})
+                return
+
+            temporary = BUDGET_PATH + ".tmp." + str(os.getpid()) + "." + uuid.uuid4().hex
+            try:
+                with open(temporary, "w", encoding="utf-8") as handle:
+                    json.dump(data, handle, ensure_ascii=False, indent=2)
+                    handle.write("\n")
+                os.replace(temporary, BUDGET_PATH)
+            except OSError as error:
+                try:
+                    if os.path.exists(temporary):
+                        os.remove(temporary)
+                except OSError:
+                    pass
+                self._send_json(500, {"error": str(error)})
+                return
 
         self._send_json(200, {"ok": True, "count": len(data)})
 
