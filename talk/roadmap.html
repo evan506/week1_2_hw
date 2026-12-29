@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>발표 이후 로드맵 — 소비 습관 분석 가계부</title>
+<title>향후 개선 및 검증 계획 — 소비 습관 분석 가계부</title>
 <style>
   :root {
     --ink: #111418;
@@ -24,7 +24,7 @@
     background: #0d1b2a;
     color: var(--ink);
     font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    line-height: 1.45;
+    line-height: 1.4;
     word-break: keep-all;
     overflow-wrap: break-word;
   }
@@ -33,14 +33,17 @@
     height: 720px;
     flex: 0 0 auto;
     margin: auto;
-    padding: 26px 34px 14px;
+    padding: 24px 34px 18px;
     background: var(--soft);
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
     gap: 12px;
     overflow: hidden;
   }
-  .top { display: grid; gap: 4px; }
+  .top {
+    display: grid;
+    gap: 2px;
+  }
   .eyebrow {
     margin: 0;
     font-size: 24px;
@@ -49,13 +52,9 @@
   }
   h1 {
     margin: 0;
-    font-size: 36px;
+    font-size: 38px;
     line-height: 1.2;
-  }
-  .subtitle {
-    margin: 2px 0 0;
-    font-size: 24px;
-    color: var(--muted);
+    letter-spacing: -0.01em;
   }
   .roadmap {
     display: grid;
@@ -67,18 +66,19 @@
   .arrow {
     display: flex;
     align-items: center;
-    font-size: 30px;
+    font-size: 34px;
+    line-height: 1;
     color: var(--arrow);
   }
   .card {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 16px 18px 14px;
+    padding: 18px 20px 16px;
     background: #ffffff;
     border: 1px solid var(--line);
     border-top: 6px solid var(--accent);
+    border-radius: 14px;
   }
   .card-head {
     display: flex;
@@ -94,52 +94,33 @@
   }
   h2 {
     margin: 0;
-    font-size: 28px;
+    font-size: 30px;
     line-height: 1.25;
   }
+  .card-body {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    min-height: 0;
+  }
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+  }
   .label {
-    margin: 4px 0 0;
+    margin: 0;
     font-size: 24px;
     font-weight: 700;
     color: var(--accent);
   }
-  .task {
-    margin: 0;
-    font-size: 24px;
-  }
-  .task .muted { color: var(--muted); }
+  .topic,
+  .task,
   .change {
     margin: 0;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-    font-size: 24px;
-  }
-  .foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    border-top: 1px solid #b9c0c7;
-    padding-top: 10px;
-    font-size: 24px;
-    color: var(--muted);
-  }
-  .foot strong { color: var(--ink); }
-  @media (max-width: 1279px) {
-    body { align-items: flex-start; padding: 16px; }
-    .slide {
-      width: auto;
-      max-width: 100%;
-      height: auto;
-      min-height: 720px;
-      margin: 0;
-    }
-    .roadmap {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .arrow { display: none; }
+    font-size: 26px;
   }
 </style>
 </head>
@@ -147,8 +128,7 @@
 <main class="slide">
   <div class="top">
     <p class="eyebrow">발표 마지막 · 로드맵</p>
-    <h1>일주일 뒤 · 한 달 뒤 · 세 달 뒤</h1>
-    <p class="subtitle">소비 습관 분석 가계부의 현재 구현(수동 입력·검증·저장·소비 분석)과 이후 확인할 일을 구분해서 보여 줘요.</p>
+    <h1>향후 개선 및 검증 계획</h1>
   </div>
 
   <section class="roadmap" aria-label="발표 이후 세 시점의 할 일">
@@ -157,12 +137,20 @@
         <span class="dot" aria-hidden="true"></span>
         <h2 id="week-title">일주일 뒤</h2>
       </div>
-      <p class="label">할 일</p>
-      <p class="task">독립 평가에서 발견한 결제 수단 반복 입력 문제를 개선할 방법을 검토해요.<br>
-최근 사용한 결제 수단을 빠르게 선택하는 방식도 함께 검토해요.<br>
-반복 입력 횟수와 입력 단계가 어떻게 달라지는지 확인해요.</p>
-      <p class="label">달라지는 점</p>
-      <p class="change">결제 수단 입력 부담과 입력 단계가 줄어드는지 확인해요.</p>
+      <div class="card-body">
+        <div class="section">
+          <p class="label">핵심 주제</p>
+          <p class="topic">입력 편의성 개선</p>
+        </div>
+        <div class="section">
+          <p class="label">할 일</p>
+          <p class="task">최근 결제 수단을 빠르게 선택할 수 있도록 개선</p>
+        </div>
+        <div class="section">
+          <p class="label">기대하는 변화</p>
+          <p class="change">반복 입력 부담 감소</p>
+        </div>
+      </div>
     </article>
 
     <div class="arrow" aria-hidden="true">→</div>
@@ -172,11 +160,20 @@
         <span class="dot" aria-hidden="true"></span>
         <h2 id="month-title">한 달 뒤</h2>
       </div>
-      <p class="label">할 일</p>
-      <p class="task">실제 사용자의 소비 기록과 분석 과정을 관찰해요.<br>
-과제 성공률, 입력 소요 시간, 불편 사항을 확인해요.</p>
-      <p class="label">달라지는 점</p>
-      <p class="change">실제 사용에서 나온 과제를 정리해 다음 판단에 반영해요.</p>
+      <div class="card-body">
+        <div class="section">
+          <p class="label">핵심 주제</p>
+          <p class="topic">실제 사용자 검증</p>
+        </div>
+        <div class="section">
+          <p class="label">할 일</p>
+          <p class="task">실제 사용자의 기록·분석 과정 관찰</p>
+        </div>
+        <div class="section">
+          <p class="label">기대하는 변화</p>
+          <p class="change">사용자가 불편을 겪는 지점 파악</p>
+        </div>
+      </div>
     </article>
 
     <div class="arrow" aria-hidden="true">→</div>
@@ -186,18 +183,22 @@
         <span class="dot" aria-hidden="true"></span>
         <h2 id="three-title">세 달 뒤</h2>
       </div>
-      <p class="label">할 일</p>
-      <p class="task">기록 지속성과 소비 분석 기능의 실제 활용 가치를 확인해요.<br>
-기록 지속률, 분석 이용 빈도, 사용자 의견을 바탕으로 유지할 기능과 개선할 기능을 정해요.</p>
-      <p class="label">달라지는 점</p>
-      <p class="change">관찰 지표를 바탕으로 유지할 기능과 개선할 기능을 정해요.</p>
+      <div class="card-body">
+        <div class="section">
+          <p class="label">핵심 주제</p>
+          <p class="topic">지속적인 사용 가치 검증</p>
+        </div>
+        <div class="section">
+          <p class="label">할 일</p>
+          <p class="task">기록 지속률과 소비 분석 이용 빈도 확인</p>
+        </div>
+        <div class="section">
+          <p class="label">기대하는 변화</p>
+          <p class="change">유지·개선할 기능의 우선순위 결정</p>
+        </div>
+      </div>
     </article>
   </section>
-
-  <footer class="foot">
-    <p>향후 계획이에요. 현재 구현 범위는 수동 입력·검증·저장·소비 분석이고, 아래 세 시점은 독립 평가에서 나온 개선 후보를 확인할 순서예요.</p>
-    <p>기준 문서: topic.html, eval/score.html</p>
-  </footer>
 </main>
 </body>
 </html>
