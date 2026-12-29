@@ -12,193 +12,390 @@
     --line: #d8dce1;
     --soft: #eef0f3;
     --accent: #1f5f8b;
-    --arrow: #8b949e;
+    --accent-soft: #e8f0f6;
+    --line-strong: #b9cfe0;
+    --stage: #0d1b2a;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #0d1b2a;
+    background: var(--stage);
     color: var(--ink);
-    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    line-height: 1.4;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.35;
     word-break: keep-all;
-    overflow-wrap: break-word;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-  .slide {
+
+  .deck { position: fixed; inset: 0; }
+  .stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
     width: 1280px;
     height: 720px;
-    flex: 0 0 auto;
-    margin: auto;
-    padding: 24px 34px 18px;
     background: var(--soft);
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 12px;
     overflow: hidden;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
   }
-  .top {
+
+  .slide {
+    position: absolute;
+    inset: 0;
     display: grid;
-    gap: 2px;
+    grid-template-rows: auto auto 66px 1fr auto;
+    gap: 18px;
+    padding: 34px 44px 30px;
   }
-  .eyebrow {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  h1 {
-    margin: 0;
-    font-size: 38px;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-  .roadmap {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: stretch;
-    gap: 0 10px;
-    min-height: 0;
-  }
-  .arrow {
+
+  .bar {
     display: flex;
     align-items: center;
-    font-size: 34px;
-    line-height: 1;
-    color: var(--arrow);
+    justify-content: space-between;
+    gap: 24px;
+    min-width: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .brand svg {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    color: var(--accent);
+  }
+  .bar-meta {
+    margin: 0;
+    font-size: 24px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .head { min-width: 0; }
+  .head h1 {
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .core {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+    padding: 12px 22px;
+    background: var(--accent-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .core svg {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    color: var(--accent);
+  }
+
+  .timeline {
+    position: relative;
+    height: 66px;
+    min-width: 0;
+  }
+  .when {
+    position: absolute;
+    top: -12px;
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 40px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .when-1 { left: calc(100% / 6); transform: translateX(-50%); }
+  .when-2 { left: 50%; transform: translateX(-50%); }
+  .when-3 { left: calc(500% / 6); transform: translateX(-50%); }
+
+  .rail {
+    position: absolute;
+    top: 42px;
+    left: calc(100% / 6);
+    right: calc(100% / 6);
+    height: 4px;
+    background: var(--line-strong);
+    border-radius: 999px;
+  }
+  .dot {
+    position: absolute;
+    top: 34px;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 7px var(--accent-soft);
+  }
+  .dot-1 { left: calc(100% / 6); }
+  .dot-2 { left: 50%; }
+  .dot-3 { left: calc(500% / 6); }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    min-height: 0;
+    align-content: center;
   }
   .card {
+    justify-self: center;
+    width: 360px;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    padding: 18px 20px 16px;
+    gap: 12px;
+    padding: 18px 20px 20px;
     background: #ffffff;
     border: 1px solid var(--line);
     border-top: 6px solid var(--accent);
-    border-radius: 14px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(13, 27, 42, 0.06);
   }
+
   .card-head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 10px;
+    min-width: 0;
   }
-  .dot {
+  .card-index {
     flex: 0 0 auto;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--accent);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
   }
-  h2 {
+  .card-topic {
     margin: 0;
-    font-size: 30px;
+    font-size: 28px;
     line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
-  .card-body {
-    flex: 1;
-    display: grid;
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    min-height: 0;
-  }
-  .section {
+
+  .block {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    min-height: 0;
+    min-width: 0;
   }
-  .label {
+  .block-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin: 0;
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--accent);
   }
-  .topic,
-  .task,
-  .change {
+  .block-label svg {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+  }
+  .block-text {
     margin: 0;
     font-size: 26px;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .metric {
+    padding: 12px 16px 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+  }
+  .metric .block-text {
+    font-size: 26px;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .foot::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
   }
 </style>
 </head>
 <body>
-<main class="slide">
-  <div class="top">
-    <p class="eyebrow">발표 마지막 · 로드맵</p>
-    <h1>향후 개선 및 검증 계획</h1>
+<div class="deck">
+  <div class="stage" id="stage">
+
+    <section class="slide is-active" aria-label="향후 개선 및 검증 계획">
+      <header class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19V9"></path>
+            <path d="M9.5 19V5"></path>
+            <path d="M15 19v-6"></path>
+            <path d="M19.5 19V7.5"></path>
+          </svg>
+          <span>소비 습관 분석 가계부</span>
+        </div>
+        <p class="bar-meta">향후 계획 · 로드맵</p>
+      </header>
+
+      <div class="head">
+        <h1>소비 기록에서 소비 관리까지</h1>
+        <p class="core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h15"></path>
+            <path d="M14 6l6 6-6 6"></path>
+          </svg>
+          실제 사용자 평가를 바탕으로 개선 방향을 결정합니다.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <p class="when when-1">일주일 뒤</p>
+        <p class="when when-2">한 달 뒤</p>
+        <p class="when when-3">세 달 뒤</p>
+        <div class="rail"></div>
+        <span class="dot dot-1"></span>
+        <span class="dot dot-2"></span>
+        <span class="dot dot-3"></span>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-index">01</span>
+            <h2 class="card-topic">실제 사용자 평가</h2>
+          </div>
+          <div class="block">
+            <p class="block-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 3h-8v18h8"></path>
+                <path d="M13 8l5 5-5 5"></path>
+              </svg>
+              실행
+            </p>
+            <p class="block-text">테스터 대상 기록·분석 과제 및 피드백 수집</p>
+          </div>
+          <div class="metric">
+            <p class="block-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"></circle>
+                <path d="M12 8v4l3 2"></path>
+              </svg>
+              확인 지표
+            </p>
+            <p class="block-text">과제 성공률·소요 시간</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-index">02</span>
+            <h2 class="card-topic">사용자 경험 개선</h2>
+          </div>
+          <div class="block">
+            <p class="block-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 3h-8v18h8"></path>
+                <path d="M13 8l5 5-5 5"></path>
+              </svg>
+              실행
+            </p>
+            <p class="block-text">반복 입력과 분석 결과 전달 방식 개선</p>
+          </div>
+          <div class="metric">
+            <p class="block-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"></circle>
+                <path d="M12 8v4l3 2"></path>
+              </svg>
+              확인 지표
+            </p>
+            <p class="block-text">반복 입력 횟수·분석 이해도</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-index">03</span>
+            <h2 class="card-topic">소비 관리 기능 확장 검토</h2>
+          </div>
+          <div class="block">
+            <p class="block-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 3h-8v18h8"></path>
+                <path d="M13 8l5 5-5 5"></path>
+              </svg>
+              실행
+            </p>
+            <p class="block-text">다음 달 소비 목표·월간 한도 설정 및 맞춤형 안내 검토</p>
+          </div>
+          <div class="metric">
+            <p class="block-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"></circle>
+                <path d="M12 8v4l3 2"></path>
+              </svg>
+              확인 지표
+            </p>
+            <p class="block-text">목표 달성률·안내 유용성</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="foot">현재 AI 사용자 시뮬레이션 단계이며, 평가 결과에 따라 후속 기능 도입 여부를 결정합니다.</p>
+    </section>
+
   </div>
+</div>
 
-  <section class="roadmap" aria-label="발표 이후 세 시점의 할 일">
-    <article class="card" aria-labelledby="week-title">
-      <div class="card-head">
-        <span class="dot" aria-hidden="true"></span>
-        <h2 id="week-title">일주일 뒤</h2>
-      </div>
-      <div class="card-body">
-        <div class="section">
-          <p class="label">핵심 주제</p>
-          <p class="topic">입력 편의성 개선</p>
-        </div>
-        <div class="section">
-          <p class="label">할 일</p>
-          <p class="task">최근 결제 수단을 빠르게 선택할 수 있도록 개선</p>
-        </div>
-        <div class="section">
-          <p class="label">기대하는 변화</p>
-          <p class="change">반복 입력 부담 감소</p>
-        </div>
-      </div>
-    </article>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
 
-    <div class="arrow" aria-hidden="true">→</div>
+  function fit() {
+    var pad = 24;
+    var scale = Math.min(
+      (window.innerWidth - pad * 2) / 1280,
+      (window.innerHeight - pad * 2) / 720
+    );
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
 
-    <article class="card" aria-labelledby="month-title">
-      <div class="card-head">
-        <span class="dot" aria-hidden="true"></span>
-        <h2 id="month-title">한 달 뒤</h2>
-      </div>
-      <div class="card-body">
-        <div class="section">
-          <p class="label">핵심 주제</p>
-          <p class="topic">실제 사용자 검증</p>
-        </div>
-        <div class="section">
-          <p class="label">할 일</p>
-          <p class="task">실제 사용자의 기록·분석 과정 관찰</p>
-        </div>
-        <div class="section">
-          <p class="label">기대하는 변화</p>
-          <p class="change">사용자가 불편을 겪는 지점 파악</p>
-        </div>
-      </div>
-    </article>
-
-    <div class="arrow" aria-hidden="true">→</div>
-
-    <article class="card" aria-labelledby="three-title">
-      <div class="card-head">
-        <span class="dot" aria-hidden="true"></span>
-        <h2 id="three-title">세 달 뒤</h2>
-      </div>
-      <div class="card-body">
-        <div class="section">
-          <p class="label">핵심 주제</p>
-          <p class="topic">지속적인 사용 가치 검증</p>
-        </div>
-        <div class="section">
-          <p class="label">할 일</p>
-          <p class="task">기록 지속률과 소비 분석 이용 빈도 확인</p>
-        </div>
-        <div class="section">
-          <p class="label">기대하는 변화</p>
-          <p class="change">유지·개선할 기능의 우선순위 결정</p>
-        </div>
-      </div>
-    </article>
-  </section>
-</main>
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+})();
+</script>
 </body>
 </html>

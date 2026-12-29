@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>발표 도입 — 소비 습관 분석 가계부</title>
+<title>소비 습관 분석 가계부 — 발표 도입</title>
 <style>
   :root {
     --ink: #111418;
@@ -13,220 +13,667 @@
     --soft: #eef0f3;
     --accent: #1f5f8b;
     --accent-soft: #e8f0f6;
+    --line-strong: #b9cfe0;
+    --stage: #0d1b2a;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; font-size: 24px; }
+  html, body { margin: 0; }
   body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #0d1b2a;
+    background: var(--stage);
     color: var(--ink);
-    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    line-height: 1.4;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.35;
     word-break: keep-all;
-    overflow-wrap: break-word;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-  .slide {
+
+  .deck { position: fixed; inset: 0; }
+  .stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
     width: 1280px;
     height: 720px;
-    flex: 0 0 auto;
-    margin: auto;
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 10px;
-    padding: 20px 36px 14px;
     background: var(--soft);
     overflow: hidden;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
   }
-  .top {
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    grid-template-rows: auto 160px 1fr auto;
+    gap: 14px;
+    padding: 22px 44px 72px;
+  }
+  #slide-1 {
+    grid-template-rows: auto 152px 1fr auto;
+  }
+  .slide.is-active {
+    display: grid;
+    animation: slide-in 240ms ease both;
+  }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
+    min-width: 0;
   }
-  .eyebrow, .date, .subtitle, .person, .body, .stat-label,
-  .stat-value, .poc-detail, .poc-caveat, .poc-condition {
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .brand svg {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    color: var(--accent);
+  }
+  .bar-meta {
+    margin: 0;
     font-size: 24px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
   }
   .eyebrow {
     margin: 0;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 800;
     color: var(--accent);
+    letter-spacing: 0.01em;
   }
-  .date {
+  .hero-title {
     margin: 0;
+    font-size: 60px;
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .presenter {
+    margin: 0;
+    font-size: 26px;
     color: var(--muted);
   }
-  .hero { padding-top: 2px; }
-  h1 {
+  .presenter strong {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .presenter .who {
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .persona {
     margin: 0;
-    font-size: 40px;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    font-size: 24px;
+    color: var(--muted);
   }
-  .subtitle {
-    margin: 8px 0 0;
-    max-width: 1100px;
-    font-size: 26px;
-    line-height: 1.4;
+  .persona .who {
+    color: var(--accent);
+    font-weight: 800;
   }
-  .grid {
+
+  .flow {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: 460px 112px minmax(0, 1fr);
+    gap: 0;
     min-height: 0;
   }
-  .card {
+  .panel {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    padding: 16px 16px 14px;
+    padding: 16px 20px 18px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .panel-after {
+    background: var(--accent-soft);
+    border-color: var(--line-strong);
+  }
+  .panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 2px 12px;
+  }
+  .panel-tag {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .panel-after .panel-tag { color: var(--accent); }
+  .panel-note {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .steps {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .steps li {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 14px;
+    background: #f7f8fa;
+    border: 1px solid #e3e6ea;
+    border-radius: 10px;
+  }
+  .panel-after .steps li {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: #cfdfeb;
+  }
+  .num {
+    flex: 0 0 auto;
+    font-size: 24px;
+    font-weight: 800;
+    color: #8b949e;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .panel-after .num { color: var(--accent); }
+  .step {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--accent);
+  }
+  .arrow svg { width: 52px; height: 52px; }
+
+  .ai {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    padding: 12px 22px;
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 14px;
   }
-  .card h2 {
-    margin: 0 0 10px;
-    font-size: 28px;
-    line-height: 1.25;
+  .ai-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
   }
-  .person {
-    margin: 0 0 8px;
-    font-weight: 700;
-  }
-  .body {
+  .ai-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    min-width: 0;
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .card-accent {
+  .ai-list li {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tool {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .desc {
+    font-size: 24px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+
+  .nav {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(13, 27, 42, 0.16);
+  }
+  .nav button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .nav button:hover:not(:disabled) {
     background: var(--accent-soft);
-    border-color: #b9cfe0;
+    color: var(--accent);
   }
-  .poc {
+  .nav button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .nav button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .nav .counter {
+    min-width: 78px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .head {
+    min-width: 0;
+  }
+  .head h1 {
+    margin: 6px 0 8px;
+    font-size: 44px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .condition {
+    margin: 0;
+    font-size: 24px;
+    color: var(--muted);
+  }
+
+  .questions {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    min-height: 0;
+  }
+  .q {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+  }
+  .q svg {
+    width: 28px;
+    height: 28px;
+    color: var(--accent);
+  }
+  .q-text {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .result {
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 14px 22px 12px;
-    background: #ffffff;
-    border: 1px solid var(--line);
-    border-top: 5px solid var(--accent);
-    border-radius: 14px;
   }
-  .poc-head {
+  .result-head {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    align-items: baseline;
+    gap: 16px;
   }
-  .poc-head h2 {
+  .result-head h2 {
     margin: 0;
-    font-size: 28px;
+    font-size: 30px;
     line-height: 1.25;
+    letter-spacing: -0.015em;
   }
-  .poc-condition {
+  .result-head p {
     margin: 0;
+    font-size: 24px;
     color: var(--muted);
   }
-  .poc-compare {
+  .stats {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    flex: 1;
+    min-height: 0;
   }
   .stat {
     min-width: 0;
-    padding: 6px 16px;
-    background: #f7f8fa;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 22px 12px;
+    background: #ffffff;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 16px;
   }
   .stat-result {
     background: var(--accent-soft);
-    border-color: #b9cfe0;
+    border-color: var(--line-strong);
   }
   .stat-label {
     margin: 0 0 2px;
-    font-weight: 700;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
   .stat-value {
     margin: 0;
-    font-size: 60px;
-    line-height: 1.1;
+    font-size: 76px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-result .stat-value { color: var(--accent); }
+  .stat-value small {
+    font-size: 34px;
     font-weight: 800;
     letter-spacing: -0.02em;
   }
-  .stat-result .stat-value {
-    color: var(--accent);
+  .track {
+    flex: 1;
+    min-height: 10px;
+    margin-top: 8px;
+    background: #e7e9ed;
+    border-radius: 999px;
+    overflow: hidden;
   }
-  .arrow {
-    font-size: 38px;
-    line-height: 1;
+  .stat-result .track { background: #cfdfeb; }
+  .fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #8b949e;
+  }
+  .stat-result .fill { background: var(--accent); }
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px 22px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .note {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.35;
     color: var(--muted);
   }
-  .poc-detail {
-    margin: 0;
+  .note strong {
+    margin-right: 8px;
+    color: var(--ink);
+    font-weight: 800;
   }
-  .poc-detail strong {
-    color: var(--accent);
-  }
-  .poc-caveat {
-    margin: 0;
-    color: var(--muted);
-  }
+  .note .limit { color: var(--muted); }
 </style>
 </head>
 <body>
-<main class="slide">
-  <header class="top">
-    <p class="eyebrow">발표 도입 · Day 5</p>
-    <p class="date">2026-12-29</p>
-  </header>
+<div class="deck">
+  <div class="stage" id="stage">
 
-  <section class="hero">
-    <h1>소비 습관 분석 가계부</h1>
-    <p class="subtitle">지출이 얼마나 달라졌고, 어떤 거래에서 변화가 발생했는지 확인합니다.</p>
-  </section>
+    <section class="slide is-active" id="slide-1" aria-label="문제 정의와 해결 방향">
+      <header class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19V9"></path>
+            <path d="M9.5 19V5"></path>
+            <path d="M15 19v-6"></path>
+            <path d="M19.5 19V7.5"></path>
+          </svg>
+          <span>소비 습관 분석 가계부</span>
+        </div>
+        <p class="bar-meta">발표 도입 · Day 5</p>
+      </header>
 
-  <section class="grid" aria-label="현재 상황과 해결 방향">
-    <article class="card">
-      <h2>누가 사용하나요</h2>
-      <p class="person">강신욱 · AX 컨설턴트 교육생</p>
-      <p class="body">여러 결제 수단을 사용하는 개인</p>
-    </article>
-
-    <article class="card">
-      <h2>무엇이 불편했나요</h2>
-      <p class="body">여러 결제 수단에 흩어진 거래를 직접 확인하고 계산해야 합니다.</p>
-    </article>
-
-    <article class="card card-accent">
-      <h2>어떻게 해결했나요</h2>
-      <p class="body">거래를 기록하면 소비 변화를 자동으로 집계하고 관련 거래를 보여줍니다.</p>
-    </article>
-  </section>
-
-  <section class="poc" aria-labelledby="poc-title">
-    <div class="poc-head">
-      <h2 id="poc-title">소비 분석 시 평균 계산 도구 호출 횟수</h2>
-      <p class="poc-condition">가상 거래 487건 · 동일 AI 모델 · 방식별 3회 실행 / 거래 입력 이후 분석 과정 비교</p>
-    </div>
-
-    <div class="poc-compare">
-      <div class="stat">
-        <p class="stat-label">거래 목록 직접 확인</p>
-        <p class="stat-value">14회</p>
+      <div class="hero">
+        <h1 class="hero-title">이번 달, 어디에 돈을 더 썼을까?</h1>
+        <p class="presenter"><span class="who">발표자</span> <strong>강신욱</strong> · AX 컨설턴트 교육생</p>
+        <p class="persona"><span class="who">사용자</span> 여러 결제 수단을 사용하며, 매달 어디에 지출이 늘었는지 확인하고 싶은 사람</p>
       </div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="stat stat-result">
-        <p class="stat-label">가계부 앱 활용</p>
-        <p class="stat-value">0.67회</p>
-      </div>
-    </div>
 
-    <p class="poc-detail">동일한 분석 질문 5개에 두 방식 모두 15/15 정답</p>
-    <p class="poc-caveat">실제 사용자 실험이 아니라 AI 사용자 시뮬레이션이에요.</p>
-  </section>
-</main>
+      <section class="flow" aria-label="기존 상황과 해결 방식">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-tag">기존 상황</span>
+            <span class="panel-note">3단계</span>
+          </div>
+          <ol class="steps">
+            <li><span class="num">01</span><span class="step">여러 결제 수단</span></li>
+            <li><span class="num">02</span><span class="step">흩어진 거래 내역</span></li>
+            <li><span class="num">03</span><span class="step">직접 비교·계산</span></li>
+          </ol>
+        </div>
+
+        <div class="arrow">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 32h46"></path>
+            <path d="M36 14l18 18-18 18"></path>
+          </svg>
+        </div>
+
+        <div class="panel panel-after">
+          <div class="panel-head">
+            <span class="panel-tag">해결 방식</span>
+            <span class="panel-note">4단계</span>
+          </div>
+          <ol class="steps">
+            <li><span class="num">01</span><span class="step">직접 기록</span></li>
+            <li><span class="num">02</span><span class="step">규칙 기반 집계</span></li>
+            <li><span class="num">03</span><span class="step">전월 비교</span></li>
+            <li><span class="num">04</span><span class="step">근거 거래 확인</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="ai" aria-label="AI 활용 범위">
+        <p class="ai-title">AI 활용 범위</p>
+        <ul class="ai-list">
+          <li><span class="tool">Solar Works</span><span class="desc">서비스 설계·구현</span></li>
+          <li><span class="tool">Codex</span><span class="desc">일부 프롬프트 작성</span></li>
+          <li><span class="tool">Claude</span><span class="desc">가상 데이터 생성<br>사용자 시뮬레이션</span></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="slide" id="slide-2" aria-label="PoC 검증 결과">
+      <header class="head">
+        <p class="eyebrow">PoC 검증 결과</p>
+        <h1>소비 분석에 필요한 계산 작업은 얼마나 줄었을까?</h1>
+        <p class="condition">가상 거래 487건 · 동일 AI 모델 · 방식별 3회 실행</p>
+      </header>
+
+      <section class="questions" aria-label="분석 질문 5개">
+        <div class="q">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19V9"></path>
+            <path d="M9.5 19V5"></path>
+            <path d="M15 19v-6"></path>
+            <path d="M19.5 19V7.5"></path>
+          </svg>
+          <span class="q-text">이번 달 총지출</span>
+        </div>
+        <div class="q">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="16" rx="2.5"></rect>
+            <path d="M3.5 10h17"></path>
+            <path d="M8 3v4"></path>
+            <path d="M16 3v4"></path>
+          </svg>
+          <span class="q-text">전월 동일 기간<br>대비 증감</span>
+        </div>
+        <div class="q">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"></path>
+            <path d="M12 3.5V12l5.5 3.5"></path>
+          </svg>
+          <span class="q-text">식비 비중</span>
+        </div>
+        <div class="q">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 16l5-5 4 3 7-8"></path>
+            <path d="M15 9h5v5"></path>
+          </svg>
+          <span class="q-text">식비 증감</span>
+        </div>
+        <div class="q">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9h16"></path>
+            <path d="M4 15h16"></path>
+            <path d="M8 6v12"></path>
+            <path d="M16 6v12"></path>
+          </svg>
+          <span class="q-text">연말 모임 제외 후<br>식비 변화</span>
+        </div>
+      </section>
+
+      <section class="result" aria-labelledby="result-title">
+        <div class="result-head">
+          <h2 id="result-title">평균 계산 도구 호출 횟수</h2>
+          <p>방식별 3회 실행의 평균</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <p class="stat-label">거래 목록 직접 확인</p>
+            <p class="stat-value">14<small>회</small></p>
+            <div class="track"><div class="fill" style="width: 100%"></div></div>
+          </div>
+          <div class="stat stat-result">
+            <p class="stat-label">가계부 앱 활용</p>
+            <p class="stat-value">0.67<small>회</small></p>
+            <div class="track"><div class="fill" style="width: 4.8%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="notes">
+        <p class="note"><strong>보조 결과</strong>두 방식 모두 15/15 정답 (5문항 × 3회)</p>
+        <p class="note"><strong>실험 한계</strong>AI 사용자 시뮬레이션 · 거래 입력 이후 분석 과정만 비교</p>
+      </footer>
+    </section>
+
+    <nav class="nav" aria-label="슬라이드 이동">
+      <button type="button" data-step="prev" aria-label="이전 슬라이드">←</button>
+      <span class="counter" aria-live="polite">1 / 2</span>
+      <button type="button" data-step="next" aria-label="다음 슬라이드">→</button>
+    </nav>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var counter = document.querySelector('.nav .counter');
+  var prev = document.querySelector('[data-step="prev"]');
+  var next = document.querySelector('[data-step="next"]');
+  var current = 0;
+
+  function show(index) {
+    current = Math.min(Math.max(index, 0), slides.length - 1);
+    slides.forEach(function (slide, i) {
+      slide.classList.toggle('is-active', i === current);
+    });
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+  }
+
+  function move(delta) {
+    show(current + delta);
+  }
+
+  prev.addEventListener('click', function () { move(-1); });
+  next.addEventListener('click', function () { move(1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      move(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      move(-1);
+    }
+  });
+
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('button')) return;
+    var rect = stage.getBoundingClientRect();
+    var ratio = (e.clientX - rect.left) / rect.width;
+    move(ratio < 0.5 ? -1 : 1);
+  });
+
+  function fit() {
+    var pad = 24;
+    var scale = Math.min(
+      (window.innerWidth - pad * 2) / 1280,
+      (window.innerHeight - pad * 2) / 720
+    );
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+  show(0);
+})();
+</script>
 </body>
 </html>

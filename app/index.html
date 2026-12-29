@@ -1863,6 +1863,7 @@
     byId("load-banner").hidden = !loadError;
     canWrite = !loadError;
     byId("open-popup").disabled = Boolean(loadError);
+    byId("add-button").disabled = Boolean(loadError);
   }
 
   function clearLoadError() {
@@ -1870,6 +1871,7 @@
     byId("load-banner").hidden = true;
     canWrite = true;
     byId("open-popup").disabled = false;
+    byId("add-button").disabled = false;
   }
 
   var fieldErrors = { amount: "", method: "", category: "" };
@@ -2785,13 +2787,21 @@
     return label + " 지출은 같았어요. 결제 횟수가 " + bundle.prevCount + "회에서 " + bundle.curCount + "회로 바뀌었어요.";
   }
 
+  function axJosaEunNeun(label) {
+    var code = label.charAt(label.length - 1).charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      return (code - 0xAC00) % 28 === 0 ? "는" : "은";
+    }
+    return "는";
+  }
+
   function axCategorySentence(code, current, previous) {
     var cur = current.byCat.get(code) || { amount: 0, count: 0 };
     var prev = previous.byCat.get(code) || { amount: 0, count: 0 };
     var delta = cur.amount - prev.amount;
     var label = axCategoryLabel(code);
-    if (delta === 0) return label + "은 비교 기간과 금액이 같아요.";
-    return label + "은 비교 기간보다 " + axFmt(Math.abs(delta)) + " " + (delta > 0 ? "늘었어요." : "줄었어요.");
+    if (delta === 0) return label + axJosaEunNeun(label) + " 비교 기간과 금액이 같아요.";
+    return label + axJosaEunNeun(label) + " 비교 기간보다 " + axFmt(Math.abs(delta)) + " " + (delta > 0 ? "늘었어요." : "줄었어요.");
   }
 
   function axResidualSentence(bundle, current, previous) {
@@ -2800,7 +2810,7 @@
     var delta = (cur.amount - bundle.cur.amount) - (prev.amount - bundle.prev.amount);
     if (Math.abs(delta) < 1000) return null;
     var label = axCategoryLabel(bundle.category);
-    return "이 항목을 제외한 나머지 " + label + "은 비교 기간보다 " + axFmt(Math.abs(delta)) + " " + (delta > 0 ? "늘었어요." : "줄었어요.");
+    return "이 항목을 제외한 나머지 " + label + axJosaEunNeun(label) + " 비교 기간보다 " + axFmt(Math.abs(delta)) + " " + (delta > 0 ? "늘었어요." : "줄었어요.");
   }
 
   function axBuildInsights(current, previous, compareAvailable, selected) {
