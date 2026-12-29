@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>발표 도입 — 결제 문자 가계부</title>
+<title>발표 도입 — 소비 습관 분석 가계부</title>
 <style>
   :root {
     --ink: #111418;
@@ -198,59 +198,65 @@
 <main class="slide">
   <header class="top">
     <p class="eyebrow">발표 도입 · Day 5</p>
-    <p class="date">2026-12-28</p>
+    <p class="date">2026-12-29</p>
   </header>
 
   <section class="hero">
-    <p class="kicker">현재 범위: 수동 입력</p>
-    <h1>결제 문자 이미지로 가계부 만들기</h1>
-    <p class="subtitle">한 건씩 직접 입력하고, 검증한 항목만 예산(budget.json)에 남겨요.</p>
+    <p class="kicker">현재 범위: 수동 입력 · 소비 분석</p>
+    <h1>소비 습관 분석 가계부</h1>
+    <p class="subtitle">한 건씩 직접 입력한 소비를 달력으로 확인하고, 카테고리·기간 변화·근거 거래까지 봐요.</p>
   </section>
 
   <section class="grid" aria-label="현재 상황과 변화">
     <article class="card">
       <h2>누가 쓰나요</h2>
       <p class="person">강신욱 · AX 컨설턴트 교육생</p>
-      <p class="body">지금은 결제 문자를 보며 csv에 직접 옮겨 적고, 주 30분을 써요.</p>
+      <p class="body">여러 결제 수단에 흩어진 소비 내역을 직접 확인·분류·계산하던 상황이에요.</p>
     </article>
 
     <article class="card">
       <h2>무엇이 불편한가요</h2>
       <ul class="checks">
-        <li>같은 정보를 반복해서 입력해요.</li>
-        <li>빠진 항목과 오타가 생겨요.</li>
-        <li>자동 추출은 현재 범위 밖이에요.</li>
+        <li>같은 정보를 반복 입력해요.</li>
+        <li>빠진 항목과 오타·분류 오류가 생겨요.</li>
+        <li>지출이 늘면 관련 거래를 다시 찾고, 소비 변화를 직접 계산해요.</li>
       </ul>
     </article>
 
     <article class="card card-accent">
       <h2>무엇이 바뀌나요</h2>
-      <p class="flow">수동 입력 → 검증 → 예산 반영</p>
-      <p class="body">검증한 항목만 budget.json에 남기고, 달력·목록에서 확인해요.</p>
+      <p class="flow">수동 입력 → 검증·저장 → 자동 집계·분석·근거</p>
+      <p class="body">카테고리는 사용자가 직접 선택하고, 이후 집계·비교·분석은 자동으로 이어져요. 전월 대비 소비 변화와 관련 거래를 분석 화면에서 확인해요.</p>
     </article>
   </section>
 
   <section class="criteria" aria-labelledby="criteria-title">
     <div class="criteria-head">
-      <h2 id="criteria-title">성공 기준: 지금 값과 목표 값</h2>
-      <p>주제 페이지 기준 · 자동 추출은 이번 범위 제외</p>
+      <h2 id="criteria-title">독립 PoC 결과 · AI 사용자 시뮬레이션</h2>
+      <p>가상 거래 데이터 · 거래 입력 후 분석 작업만 비교</p>
     </div>
     <div class="criteria-grid">
       <article class="criterion">
-        <p class="criterion-label">5개 지표를 정확히 처리하는지</p>
-        <p class="criterion-line"><span>지금</span> 아직 · 범위 제외(수동 입력 기준)</p>
-        <p class="criterion-goal">목표 <strong>100%</strong></p>
+        <p class="criterion-label">신규 거래 저장</p>
+        <p class="criterion-line"><strong>4/4</strong> 성공</p>
       </article>
       <article class="criterion">
-        <p class="criterion-label">budget.json에 정확히 업데이트하는지</p>
-        <p class="criterion-line"><span>지금</span> 아직 · 현재 범위(수동 입력·검증·저장)</p>
-        <p class="criterion-goal">목표 <strong>100%</strong></p>
+        <p class="criterion-label">사용자 시나리오</p>
+        <p class="criterion-line"><strong>8/8</strong> 성공</p>
+      </article>
+      <article class="criterion">
+        <p class="criterion-label">소비 분석 질문 5개</p>
+        <p class="criterion-line">거래 목록 <strong>5/5</strong> · 앱 <strong>5/5</strong></p>
+      </article>
+      <article class="criterion">
+        <p class="criterion-label">별도 계산기 사용</p>
+        <p class="criterion-line">기존 <strong>8~14회</strong> → 앱 <strong>0회</strong></p>
       </article>
     </div>
-    <p class="criteria-note">지금 값은 아직 공식 측정하지 않았어요.</p>
+    <p class="criteria-note">같은 질문 5개에 두 방식 모두 정답 5/5였어요. AI 에이전트 가상 데이터 시뮬레이션으로, 거래 입력 후 분석만 비교했어요. 실제 사람의 시간 단축·만족도는 주장하지 않아요.</p>
   </section>
 
-  <footer class="foot">직접 입력의 반복을 줄이고, 검증한 항목만 예산에 남기는 가계부예요.</footer>
+  <footer class="foot">직접 입력의 반복을 줄이고, 검증한 항목만 기록으로 남기는 가계부예요. 실제 사용자 인터뷰·만족도·장기 사용 효과는 측정하지 않았어요.</footer>
 </main>
 </body>
 </html>
