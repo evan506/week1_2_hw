@@ -2087,7 +2087,11 @@
       returnFocusEl = null;
     }
     if (!target) {
-      target = byId("open-popup");
+      var floating = byId("open-popup");
+      var desktopAdd = byId("add-button");
+      target = (floating && floating.getClientRects().length)
+        ? floating
+        : (desktopAdd && desktopAdd.getClientRects().length ? desktopAdd : null);
     }
     if (target) {
       target.focus();

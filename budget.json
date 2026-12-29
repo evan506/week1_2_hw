@@ -4338,15 +4338,6 @@
     "payment_method": "카카오페이"
   },
   {
-    "id": "250a5e24-00c5-46e0-95b1-fcdb375ea293",
-    "type": "expense",
-    "date": "2026-12-29",
-    "amount": 15000,
-    "memo": "점심",
-    "category": "food",
-    "payment_method": "카카오페이머니"
-  },
-  {
     "id": "186259de-d56c-4ee7-af75-adfaa72b5fa5",
     "type": "expense",
     "date": "2026-12-29",
@@ -4361,5 +4352,14 @@
     "date": "2026-12-29",
     "amount": 200000,
     "memo": "중고 판매"
+  },
+  {
+    "id": "d2daca14-d160-4fe3-af3c-72d421db8898",
+    "date": "2026-12-29",
+    "amount": 12900,
+    "type": "expense",
+    "memo": "동태탕",
+    "payment_method": "카카오페이머니",
+    "category": "food"
   }
 ]
